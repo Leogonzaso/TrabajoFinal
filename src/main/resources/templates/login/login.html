@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+    <head>
+        <title>Portal Radiation Group</title>
+        <link rel="stylesheet" th:href="@{/css/login.css}">
+    </head>
+
+    <body>
+
+        <div class="contenedor">
+
+            <!-- PANEL IZQUIERDO -->
+
+            <div class="panel-izquierdo">
+
+                <div class="logo">
+                    <h2>RADIATION</h2>
+                    <h3>GROUP INTERNACIONAL</h3>
+                </div>
+
+                <h1>
+                    Tus gestiones,<br>
+                    en un solo lugar.
+                </h1>
+
+                <p>
+                    Cursos, trámites y certificados de tu empresa
+                    con un acceso sencillo y seguro.
+                </p>
+
+                <img th:src="@{/images/radiografia.jpg}"
+                     alt="Radiografía">
+
+                <div class="direccion">
+
+                    <strong>
+                        Radiation Group International
+                    </strong>
+
+                    <p>
+                        San Vicente, Santo Domingo, Heredia
+                    </p>
+
+                </div>
+
+                #
+                Volver al sitio web
+                </a>
+
+            </div>
+
+            <!-- PANEL DERECHO -->
+
+            <div class="panel-derecho">
+
+                <span>
+                    PORTAL RADIATION GROUP
+                </span>
+
+                <h1>
+                    Iniciar sesión
+                </h1>
+
+<!--error-->
+                <div th:if="${param.error}" class="mensaje-error">
+
+                    <h2>Revisa tus datos</h2>
+
+                    <p>
+                        Puedes corregirlos e intentar de nuevo.
+                    </p>
+
+                    <div class="alerta">
+                        El correo o la contraseña no son correctos.
+                    </div>
+
+                </div>
+
+
+                <p>
+                    Entra con el correo con el que te registraron.
+                </p>
+
+                <form th:action="@{/login}" method="post">
+
+                    <label>Correo electrónico</label>
+
+                    <input
+                        type="email"
+                        name="username"
+                        placeholder="correo@empresa.com">
+
+                    <label>Contraseña</label>
+
+                    <input
+                        type="password"
+                        name="password">
+
+                    <button type="submit">
+                        Iniciar sesión
+                    </button>
+
+                </form>
+
+                <p class="ayuda">
+                    ¿Necesitas ayuda?
+                    info@radiationgroup.com
+                </p>
+
+            </div>
+
+        </div>
+
+    </body>
+</html>
