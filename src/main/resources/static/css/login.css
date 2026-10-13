@@ -1,0 +1,132 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#ffffff;
+}
+
+.contenedor{
+    display:flex;
+    height:100vh;
+}
+
+.panel-izquierdo{
+    width:40%;
+    background:#1a1a1a;
+    color:white;
+    padding:30px;
+}
+
+.logo{
+    margin-bottom:40px;
+}
+
+.logo h2{
+    color:white;
+    font-size:26px;
+}
+
+.logo h3{
+    color:#f2c100;
+    font-size:24px;
+}
+
+.panel-izquierdo h1{
+    font-size:52px;
+    margin-bottom:20px;
+}
+
+.panel-izquierdo p{
+    margin-bottom:20px;
+}
+
+.panel-izquierdo img{
+    width:100%;
+    margin-top:30px;
+    margin-bottom:30px;
+}
+
+.direccion{
+    margin-bottom:30px;
+}
+
+.panel-izquierdo a{
+    color:#f2c100;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.panel-derecho{
+    width:60%;
+    background:#f4f4f4;
+    padding:80px;
+}
+
+.panel-derecho span{
+    color:#888;
+    font-size:12px;
+}
+
+.panel-derecho h1{
+    margin-top:20px;
+    margin-bottom:20px;
+}
+
+.panel-derecho form{
+    margin-top:30px;
+}
+
+.panel-derecho label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:5px;
+}
+
+.panel-derecho input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:4px;
+}
+
+.panel-derecho button{
+    background:#f2c100;
+    border:none;
+    padding:12px 25px;
+    margin-top:25px;
+    border-radius:4px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.ayuda{
+    margin-top:30px;
+    color:#777;
+}
+
+.mensaje-error{
+    margin-bottom:20px;
+}
+
+.mensaje-error h2{
+    color:#333;
+    margin-bottom:10px;
+}
+
+.mensaje-error p{
+    color:#666;
+    margin-bottom:15px;
+}
+
+.alerta{
+    background:#fbe4e4;
+    color:#b22222;
+    border:1px solid #f0c0c0;
+    padding:12px;
+    border-radius:5px;
+    font-size:14px;
+}
