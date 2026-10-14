@@ -15,8 +15,6 @@ public class LoginController {
     @GetMapping("/redirect")
     public String redirect(Authentication auth) {
 
-        System.out.println("ENTRO A REDIRECT");
-
         auth.getAuthorities().forEach(a
                 -> System.out.println("ROL: " + a.getAuthority()));
 
@@ -38,6 +36,6 @@ public class LoginController {
             return "redirect:/supervisor/inicio";
         }
 
-        return "redirect:/usuario/inicio";
+        return "redirect:/cliente/inicio";
     }
 }

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <body>
+
+        <div th:fragment="sidebar">
+
+            <div class="sidebar">
+
+                <div class="logo">
+
+                    <h2>RADIATION</h2>
+
+                    <h3>GROUP INTERNACIONAL</h3>
+
+                </div>
+
+                <div class="titulo-menu">
+
+                    PORTAL DE SERVICIOS
+
+                </div>
+
+                <ul>
+                    <!se cambia aca>
+                    <li>
+                        <a th:href="@{/cliente/inicio}"
+                           th:classappend="${activePage == 'inicio'} ? 'active'">
+                            Resumen
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a th:href="@{/cliente/carrito}"
+                           th:classappend="${activePage == 'carrito'} ? 'active'">
+                            Carrito
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            Mis trámites
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            Mis certificados
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            Cursos e historial
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            Reservar clase
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            Notificaciones
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            Mi cuenta
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            Cerrar sesión
+                        </a>
+                    </li>
+
+                </ul>
+
+                <div class="cliente-info">
+
+                    <strong>Cliente</strong>
+
+                    <p>Clínica Central</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </body>
+</html>
