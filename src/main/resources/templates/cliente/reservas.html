@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Reservas</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/menu.css}">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside>
+
+        <div th:replace="~{menus/sidebar-cliente :: sidebar}">
+        </div>
+
+    </aside>
+
+    <main>
+
+        <div th:replace="~{menus/header :: header}">
+        </div>
+
+        <div class="contenido">
+
+            <h1>Reservas</h1>
+
+            <p>
+                Consulte Rerservas disponibles.
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

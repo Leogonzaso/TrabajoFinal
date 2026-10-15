@@ -2,14 +2,43 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
-    <title>Técnico</title>
+
+    <title>Admin</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/menu.css}">
+
 </head>
 
 <body>
 
-    <h1>Bienvenido Técnico</h1>
+<div class="layout">
 
-    <p>Este es el panel principal del Técnico.</p>
+    <aside>
+
+        <div th:replace="~{menus/sidebar-tecnico :: sidebar}">
+        </div>
+
+    </aside>
+
+    <main>
+
+        <div th:replace="~{menus/header :: header}">
+        </div>
+
+        <div class="contenido">
+
+            <h1>Hola María</h1>
+
+            <p>
+                Aquí puedes ver lo más importante de Clínica Central.
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
 
 </body>
 </html>

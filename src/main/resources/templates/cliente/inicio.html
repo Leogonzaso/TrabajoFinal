@@ -1,44 +1,44 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 
-<head>
+    <head>
 
-    <title>Cliente</title>
+        <title>Cliente</title>
 
-    <link rel="stylesheet"
-          th:href="@{/css/menu.css}">
+        <link rel="stylesheet"
+              th:href="@{/css/menu.css}">
 
-</head>
+    </head>
 
-<body>
+    <body>
 
-<div class="layout">
+        <div class="layout">
 
-    <aside>
+            <aside>
 
-        <div th:replace="~{menus/sidebar-cliente :: sidebar}">
+                <div th:replace="~{menus/sidebar-cliente :: sidebar}">
+                </div>
+
+            </aside>
+
+            <main>
+
+                <div th:replace="~{menus/header :: header}">
+                </div>
+
+                <div class="contenido">
+
+                    <h1>Hola María</h1>
+
+                    <p>
+                        Aquí puedes ver lo más importante de Clínica Central.
+                    </p>
+
+                </div>
+
+            </main>
+
         </div>
 
-    </aside>
-
-    <main>
-
-        <div th:replace="~{menus/header :: header}">
-        </div>
-
-        <div class="contenido">
-
-            <h1>Hola María</h1>
-
-            <p>
-                Aquí puedes ver lo más importante de Clínica Central.
-            </p>
-
-        </div>
-
-    </main>
-
-</div>
-
-</body>
+    </body>
 </html>

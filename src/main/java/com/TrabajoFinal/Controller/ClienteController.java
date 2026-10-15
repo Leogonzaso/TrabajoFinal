@@ -22,6 +22,7 @@ public String inicio(Model model) {
 
 }
 
+
 @GetMapping("/carrito")
 public String carrito(Model model) {
 
@@ -30,5 +31,45 @@ public String carrito(Model model) {
     return "cliente/carrito";
 
 }
+@GetMapping("/tramites")
+public String tramites(Model model) {
+
+    model.addAttribute("activePage", "tramites");
+
+    return "cliente/tramites";
+}
+
+@GetMapping("/certificados")
+public String certificados(Model model) {
+
+    model.addAttribute("activePage", "certificados");
+
+    return "cliente/certificados";
+}
+
+@GetMapping("/cursos")
+public String cursos(Model model) {
+
+    model.addAttribute("activePage", "cursos");
+
+    return "cliente/cursos";
+}
+
+@GetMapping("/reservas")
+public String reservas(Model model) {
+
+    model.addAttribute("activePage", "reservas");
+
+    return "cliente/reservas";
+}
+
+@GetMapping("/cuenta")
+public String cuenta(Model model){
+
+    model.addAttribute("activePage", "cuenta");
+
+    return "general/cuenta";
+}
+
 
 }
