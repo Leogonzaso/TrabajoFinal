@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Mis Trámites</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/menu.css}">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside>
+
+    <div sec:authorize="hasRole('ADMIN')"
+         th:replace="~{menus/sidebar-admin :: sidebar}">
+    </div>
+
+    <div sec:authorize="hasRole('TECNICO')"
+         th:replace="~{menus/sidebar-tecnico :: sidebar}">
+    </div>
+
+    <div sec:authorize="hasRole('SUPERVISOR')"
+         th:replace="~{menus/sidebar-supervisor :: sidebar}">
+    </div>
+
+    <div sec:authorize="hasRole('USUARIO')"
+         th:replace="~{menus/sidebar-cliente :: sidebar}">
+    </div>
+
+</aside>
+
+
+    <main>
+
+        <div th:replace="~{menus/header :: header}">
+        </div>
+
+        <div class="contenido">
+
+            <h1>Carrito</h1>
+
+            <p>
+               Aqui se presenta el carrito
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

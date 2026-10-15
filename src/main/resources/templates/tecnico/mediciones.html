@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+    <head>
+
+        <title>Empresas</title>
+
+        <link rel="stylesheet"
+              th:href="@{/css/menu.css}">
+
+    </head>
+
+    <body>
+
+        <div class="layout">
+
+            <aside>
+
+                <div th:replace="~{menus/sidebar-tecnico :: sidebar}">
+                </div>
+
+            </aside>
+
+            <main>
+
+                <div th:replace="~{menus/header :: header}">
+                </div>
+
+                <div class="contenido">
+
+                    <h1>Mediciones</h1>
+
+                    <p>
+                         Gestion de mediciones
+                    </p>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </body>
+
+</html>

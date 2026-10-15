@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <body>
+
+        <div th:fragment="sidebar">
+
+            <div class="sidebar">
+
+                <div class="logo">
+
+                    <h2>RADIATION</h2>
+
+                    <h3>GROUP INTERNACIONAL</h3>
+
+                </div>
+
+                <div class="titulo-menu">
+
+                    PORTAL DE SERVICIOS
+
+                </div>
+
+                <ul>
+                    <!se cambia aca>
+                    <li>
+                        <a th:href="@{/admin/inicio}"
+                           th:classappend="${activePage == 'inicio'} ? 'active'">
+                            Resumen
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a th:href="@{/admin/empresas}"
+                           th:classappend="${activePage == 'empresas'} ? 'active'">
+                            Empresas
+                        </a>
+                    </li>
+
+                    <li>
+                        <a th:href="@{/admin/usuarios}"
+                           th:classappend="${activePage == 'usuarios'} ? 'active'">
+                            Usuario y Roles
+                        </a>
+                    </li>
+
+                    <li>
+                        <a th:href="@{/admin/certificados}"
+                           th:classappend="${activePage == 'certificados'} ? 'active'">
+                            Generar Certificados
+                        </a>
+                    </li>
+
+                    <li>
+                        <a th:href="@{/admin/cursos}"
+                           th:classappend="${activePage == 'cursos'} ? 'active'">
+                            Cursos y Capacitacion
+                        </a>
+                    </li>
+
+                    <li>
+                        <a th:href="@{/admin/inventario}"
+                           th:classappend="${activePage == 'inventario'} ? 'active'">
+                            Inventario
+                        </a>
+                    </li>
+
+                    <li>
+                        <a th:href="@{/admin/cuenta}"
+                           th:classappend="${activePage == 'cuenta'} ? 'active'">
+                            Mi cuenta
+                        </a>
+                    </li>
+
+                    <li>
+                        <form th:action="@{/logout}"
+                              method="post">
+
+                            <button class="logout-btn"
+                                    type="submit">
+
+                                Cerrar sesión
+
+                            </button>
+
+                        </form>
+                    </li>
+
+                </ul>
+
+                <div class="admin-info">
+
+                    <strong>Administrador</strong>
+
+                    <p>Radiation Group</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </body>
+</html>

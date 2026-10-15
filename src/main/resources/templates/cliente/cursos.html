@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Cursos e Historial</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/menu.css}">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside>
+
+        <div th:replace="~{menus/sidebar-cliente :: sidebar}">
+        </div>
+
+    </aside>
+
+    <main>
+
+        <div th:replace="~{menus/header :: header}">
+        </div>
+
+        <div class="contenido">
+
+            <h1>Cursos e Historial</h1>
+
+            <p>
+                Consulte los cursos matriculados y completados.
+            </p>
+
+            <div class="card-list">
+
+                <div class="card-curso">
+                    <h3>Protección Radiológica</h3>
+                    <p>Estado: Completado</p>
+                </div>
+
+                <div class="card-curso">
+                    <h3>Dosimetría Personal</h3>
+                    <p>Estado: En progreso</p>
+                </div>
+
+                <div class="card-curso">
+                    <h3>Seguridad Nuclear</h3>
+                    <p>Estado: Pendiente</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

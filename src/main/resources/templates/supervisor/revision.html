@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Supervisor</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/menu.css}">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside>
+
+        <div th:replace="~{menus/sidebar-supervisor :: sidebar}">
+        </div>
+
+    </aside>
+
+    <main>
+
+        <div th:replace="~{menus/header :: header}">
+        </div>
+
+        <div class="contenido">
+
+            <h1>Hola María</h1>
+
+            <p>
+                Aquí puedes ver lo más importante de Clínica Central.
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

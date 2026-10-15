@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <body>
+
+        <div th:fragment="sidebar">
+
+            <div class="sidebar">
+
+                <div class="logo">
+
+                    <h2>RADIATION</h2>
+
+                    <h3>GROUP INTERNACIONAL</h3>
+
+                </div>
+
+                <div class="titulo-menu">
+
+                    PORTAL DE SERVICIOS
+
+                </div>
+
+                <ul>
+                    <!se cambia aca>
+                    <li>
+                        <a th:href="@{/supervisor/inicio}"
+                           th:classappend="${activePage == 'inicio'} ? 'active'">
+                            Resumen
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a th:href="@{/supervisor/revision}"
+                           th:classappend="${activePage == 'revision'} ? 'active'">
+                            Revisar Certificados
+                        </a>
+                    </li>
+
+                    <li>
+                        <a th:href="@{/supervisor/inventario}"
+                           th:classappend="${activePage == 'inventario'} ? 'active'">
+                            Reporte de Inventario
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a th:href="@{/supervisor/cursos}"
+                           th:classappend="${activePage == 'cursos'} ? 'active'">
+                            Organizar Cursos
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a th:href="@{/supervisor/cuenta}"
+                           th:classappend="${activePage == 'cuenta'} ? 'active'">
+                            Mi cuenta
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <form th:action="@{/logout}"
+                              method="post">
+
+                            <button class="logout-btn"
+                                    type="submit">
+
+                                Cerrar sesión
+
+                            </button>
+
+                        </form>
+                    </li>
+
+                </ul>
+
+                <div class="supervisor-info">
+
+                    <strong>Supervisor</strong>
+
+                    <p>Radiation Group</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </body>
+</html>
