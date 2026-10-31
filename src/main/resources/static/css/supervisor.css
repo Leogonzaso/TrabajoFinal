@@ -1,0 +1,328 @@
+/* =========================================================
+   Módulo Supervisor - estilos complementarios a Bootstrap
+   Paleta alineada con el menú: negro #222 y dorado #e7c84b
+   ========================================================= */
+
+:root {
+    --rg-dark: #222222;
+    --rg-gold: #e7c84b;
+    --rg-gold-soft: #f5e6ad;
+    --rg-bg: #f5f5f5;
+}
+
+body {
+    background: var(--rg-bg);
+    font-family: Arial, sans-serif;
+}
+
+/* El menú lateral ocupa todo el alto aunque la página sea larga */
+.layout > aside { background: #fff; border-right: 1px solid #e5e5e5; }
+.layout > aside .sidebar { border-right: none; }
+
+/* Bootstrap no debe pisar el menú lateral */
+.sidebar h2, .sidebar h3 { margin: 0; }
+.sidebar h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: .5px; }
+.sidebar h3 { font-size: .8rem; font-weight: 400; letter-spacing: 2px; color: var(--rg-gold); margin-top: 4px; }
+.sidebar ul li a:hover { background: #faf3d6; }
+.sidebar .logout-btn { font-size: 1rem; }
+
+/* ---------- Encabezado de página ---------- */
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin: 10px 0 24px;
+}
+
+.page-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--rg-dark);
+}
+
+.page-header p {
+    margin: 4px 0 0;
+    color: #6c757d;
+}
+
+.eyebrow {
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #a68a1d;
+    font-weight: 700;
+}
+
+/* ---------- Tarjetas ---------- */
+.card {
+    border: 1px solid #ececec;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
+}
+
+.card-header {
+    background: #fff;
+    border-bottom: 1px solid #f0f0f0;
+    padding: 16px 20px;
+    font-weight: 700;
+    border-radius: 12px 12px 0 0 !important;
+}
+
+.card-header .sub {
+    font-weight: 400;
+    font-size: .85rem;
+    color: #6c757d;
+}
+
+/* ---------- KPIs ---------- */
+.kpi {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+a.kpi:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .08);
+    color: inherit;
+}
+
+.kpi-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.kpi-valor {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.kpi-label {
+    font-size: .8rem;
+    color: #6c757d;
+}
+
+.icon-gold    { background: var(--rg-gold-soft); color: #8a6d00; }
+.icon-success { background: #d1e7dd; color: #0f5132; }
+.icon-danger  { background: #f8d7da; color: #842029; }
+.icon-warning { background: #fff3cd; color: #997404; }
+.icon-dark    { background: #e9ecef; color: var(--rg-dark); }
+
+/* ---------- Tablas ---------- */
+.table-rg {
+    margin: 0;
+    font-size: .9rem;
+}
+
+.table-rg .col-producto {
+    min-width: 220px;
+}
+
+.dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
+.table-rg thead th {
+    background: #fafafa;
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #6c757d;
+    border-bottom: 1px solid #eee;
+    padding: 12px 16px;
+    white-space: nowrap;
+}
+
+.table-rg td {
+    padding: 10px 14px;
+    vertical-align: middle;
+}
+
+.table-rg .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.codigo {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 600;
+    font-size: .9rem;
+}
+
+.texto-sec {
+    font-size: .82rem;
+    color: #6c757d;
+}
+
+/* ---------- Badges de estado ---------- */
+.badge-estado {
+    font-weight: 600;
+    padding: .4em .75em;
+    border-radius: 999px;
+    font-size: .75rem;
+}
+
+/* ---------- Botones de marca ---------- */
+.btn-rg {
+    background: var(--rg-dark);
+    color: #fff;
+    border: none;
+}
+
+.btn-rg:hover, .btn-rg:focus {
+    background: #000;
+    color: var(--rg-gold);
+}
+
+.btn-outline-rg {
+    border: 1px solid #ccc;
+    background: #fff;
+    color: var(--rg-dark);
+}
+
+.btn-outline-rg:hover {
+    background: var(--rg-gold-soft);
+    border-color: var(--rg-gold);
+}
+
+/* ---------- Filtros / tabs ---------- */
+.nav-estado .nav-link {
+    color: #555;
+    border-radius: 999px;
+    padding: 6px 16px;
+}
+
+.nav-estado .nav-link.active {
+    background: var(--rg-dark);
+    color: #fff;
+}
+
+.nav-estado .nav-link .badge {
+    margin-left: 6px;
+}
+
+.filtros label {
+    font-size: .8rem;
+    color: #6c757d;
+    margin-bottom: 4px;
+}
+
+/* ---------- Valores técnicos ---------- */
+.valor-tecnico {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+    background: #fff;
+    height: 100%;
+}
+
+.valor-tecnico .etiqueta {
+    font-size: .75rem;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.valor-tecnico .cifra {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.valor-tecnico .unidad {
+    font-size: .8rem;
+    color: #6c757d;
+}
+
+.valor-tecnico.fuera {
+    border-color: #f1aeb5;
+    background: #fff5f6;
+}
+
+.valor-tecnico.fuera .cifra {
+    color: #b02a37;
+}
+
+/* ---------- Línea de tiempo (auditoría) ---------- */
+.timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: relative;
+}
+
+.timeline li {
+    position: relative;
+    padding: 0 0 18px 26px;
+}
+
+.timeline li::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    bottom: -6px;
+    width: 2px;
+    background: #eee;
+}
+
+.timeline li:last-child::before {
+    display: none;
+}
+
+.timeline .punto {
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 1px #ddd;
+}
+
+/* ---------- Barra de distribución ---------- */
+.distribucion {
+    height: 12px;
+    border-radius: 999px;
+}
+
+/* ---------- Estado vacío ---------- */
+.vacio {
+    text-align: center;
+    padding: 40px 20px;
+    color: #6c757d;
+}
+
+.vacio i {
+    font-size: 2rem;
+    color: #ccc;
+    margin-bottom: 10px;
+}
+
+@media print {
+    aside, .topbar, .no-print { display: none !important; }
+    .contenido { padding: 0 !important; }
+}

@@ -1,0 +1,226 @@
+package com.TrabajoFinal.Controller;
+
+import com.TrabajoFinal.Domain.Certificado;
+import com.TrabajoFinal.Domain.Usuario;
+import com.TrabajoFinal.Dto.FiltroInventario;
+import com.TrabajoFinal.Dto.ReporteInventario;
+import com.TrabajoFinal.Dto.VigenciaParticipante;
+import com.TrabajoFinal.Repository.CursoRepository;
+import com.TrabajoFinal.Repository.EmpresaRepository;
+import com.TrabajoFinal.Repository.UsuarioRepository;
+import com.TrabajoFinal.Service.CursoConsultaService;
+import com.TrabajoFinal.Service.ExportService;
+import com.TrabajoFinal.Service.ReporteInventarioService;
+import com.TrabajoFinal.Service.RevisionCertificadoService;
+import java.io.IOException;
+import java.time.LocalDate;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+/**
+ * Módulo Supervisor.
+ *  - Resumen
+ *  - HU-011 Revisión (aprobación / rechazo) de certificados
+ *  - HU-017 Reporte de inventario con exportación PDF / Excel
+ *  - Consulta de cursos y vencimientos (solo lectura)
+ */
+@Controller
+@RequestMapping("/supervisor")
+public class SupervisorController {
+
+    @Autowired
+    private RevisionCertificadoService revisionService;
+
+    @Autowired
+    private ReporteInventarioService inventarioService;
+
+    @Autowired
+    private ExportService exportService;
+
+    @Autowired
+    private CursoConsultaService cursoService;
+
+    @Autowired
+    private EmpresaRepository empresaRepository;
+
+    @Autowired
+    private CursoRepository cursoRepository;
+
+    @Autowired
+    private UsuarioRepository usuarioRepository;
+
+    /** Nombre del supervisor logueado, disponible en todas las vistas del módulo. */
+    @ModelAttribute("nombreUsuario")
+    public String nombreUsuario(Authentication auth) {
+        if (auth == null) {
+            return "Supervisor";
+        }
+        Usuario u = usuarioRepository.findByCorreo(auth.getName());
+        return u != null && u.getNombre() != null ? u.getNombre() : auth.getName();
+    }
+
+    /* ============================ RESUMEN ============================ */
+
+    @GetMapping("/inicio")
+    public String inicio(Model model) {
+        List<VigenciaParticipante> vigencias = cursoService.listar(null, null, null);
+
+        model.addAttribute("activePage", "inicio");
+        model.addAttribute("pendientes", revisionService.contar(Certificado.PENDIENTE));
+        model.addAttribute("aprobados", revisionService.contar(Certificado.APROBADO));
+        model.addAttribute("rechazados", revisionService.contar(Certificado.RECHAZADO));
+        model.addAttribute("ultimosPendientes", revisionService.ultimosPendientes());
+        model.addAttribute("productosCriticos", inventarioService.productosCriticos());
+        model.addAttribute("cursosPorVencer", cursoService.contar(vigencias, "POR_VENCER"));
+        model.addAttribute("cursosVencidos", cursoService.contar(vigencias, "VENCIDO"));
+        model.addAttribute("hoy", LocalDate.now());
+        return "supervisor/inicio";
+    }
+
+    /* ===================== HU-011 REVISAR CERTIFICADOS ===================== */
+
+    @GetMapping("/revision")
+    public String revision(@RequestParam(required = false) String estado,
+            @RequestParam(required = false) Long empresa,
+            Model model) {
+
+        model.addAttribute("activePage", "revision");
+        model.addAttribute("certificados", revisionService.listar(estado, empresa));
+        model.addAttribute("empresas", empresaRepository.findAllByOrderByNombreAsc());
+        model.addAttribute("estadoSel", estado == null ? "" : estado);
+        model.addAttribute("empresaSel", empresa);
+        model.addAttribute("pendientes", revisionService.contar(Certificado.PENDIENTE));
+        model.addAttribute("aprobados", revisionService.contar(Certificado.APROBADO));
+        model.addAttribute("rechazados", revisionService.contar(Certificado.RECHAZADO));
+        return "supervisor/revision";
+    }
+
+    @GetMapping("/revision/{id}")
+    public String revisionDetalle(@PathVariable Long id, Model model,
+            RedirectAttributes redirect) {
+        try {
+            Certificado certificado = revisionService.buscar(id);
+            model.addAttribute("activePage", "revision");
+            model.addAttribute("certificado", certificado);
+            model.addAttribute("medicion", certificado.getMedicion());
+            model.addAttribute("alertas", revisionService.alertasMedicion(certificado.getMedicion()));
+            model.addAttribute("fueraRango", revisionService.camposFueraDeRango(certificado.getMedicion()));
+            model.addAttribute("aprobaciones", revisionService.aprobaciones(id));
+            model.addAttribute("historial", revisionService.historial(id));
+            return "supervisor/revision-detalle";
+        } catch (IllegalArgumentException e) {
+            redirect.addFlashAttribute("error", e.getMessage());
+            return "redirect:/supervisor/revision";
+        }
+    }
+
+    @PostMapping("/revision/{id}/aprobar")
+    public String aprobar(@PathVariable Long id,
+            @RequestParam(required = false) String comentario,
+            Authentication auth, RedirectAttributes redirect) {
+        try {
+            Certificado c = revisionService.aprobar(id, comentario, auth.getName());
+            redirect.addFlashAttribute("exito",
+                    "Certificado " + c.getCodigoCertificado() + " aprobado correctamente.");
+        } catch (IllegalStateException | IllegalArgumentException e) {
+            redirect.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/supervisor/revision/" + id;
+    }
+
+    @PostMapping("/revision/{id}/rechazar")
+    public String rechazar(@PathVariable Long id,
+            @RequestParam(required = false) String comentario,
+            Authentication auth, RedirectAttributes redirect) {
+        try {
+            Certificado c = revisionService.rechazar(id, comentario, auth.getName());
+            redirect.addFlashAttribute("exito",
+                    "Certificado " + c.getCodigoCertificado() + " rechazado. Se registró el motivo.");
+        } catch (IllegalStateException | IllegalArgumentException e) {
+            redirect.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/supervisor/revision/" + id;
+    }
+
+    /* ===================== HU-017 REPORTE DE INVENTARIO ===================== */
+
+    @GetMapping("/inventario")
+    public String inventario(@ModelAttribute("filtro") FiltroInventario filtro, Model model) {
+        ReporteInventario reporte = inventarioService.generar(filtro);
+
+        model.addAttribute("activePage", "inventario");
+        model.addAttribute("reporte", reporte);
+        model.addAttribute("categorias", inventarioService.categorias());
+        model.addAttribute("ubicaciones", inventarioService.ubicaciones());
+        return "supervisor/reporte-inventario";
+    }
+
+    @GetMapping("/inventario/exportar/pdf")
+    public ResponseEntity<byte[]> exportarPdf(@ModelAttribute FiltroInventario filtro) {
+        byte[] archivo = exportService.pdf(inventarioService.generar(filtro));
+        return descarga(archivo, "reporte-inventario-" + LocalDate.now() + ".pdf",
+                MediaType.APPLICATION_PDF);
+    }
+
+    @GetMapping("/inventario/exportar/excel")
+    public ResponseEntity<byte[]> exportarExcel(@ModelAttribute FiltroInventario filtro)
+            throws IOException {
+        byte[] archivo = exportService.excel(inventarioService.generar(filtro));
+        return descarga(archivo, "reporte-inventario-" + LocalDate.now() + ".xlsx",
+                MediaType.parseMediaType(
+                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
+    }
+
+    private ResponseEntity<byte[]> descarga(byte[] archivo, String nombre, MediaType tipo) {
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + nombre + "\"")
+                .contentType(tipo)
+                .body(archivo);
+    }
+
+    /* =================== CURSOS Y VENCIMIENTOS (lectura) =================== */
+
+    @GetMapping("/cursos")
+    public String cursos(@RequestParam(required = false) Long empresa,
+            @RequestParam(required = false) Long curso,
+            @RequestParam(required = false) String estado,
+            Model model) {
+
+        List<VigenciaParticipante> todos = cursoService.listar(empresa, curso, null);
+        List<VigenciaParticipante> lista = cursoService.listar(empresa, curso, estado);
+
+        model.addAttribute("activePage", "cursos");
+        model.addAttribute("participantes", lista);
+        model.addAttribute("totalParticipantes", todos.size());
+        model.addAttribute("vigentes", cursoService.contar(todos, "VIGENTE"));
+        model.addAttribute("porVencer", cursoService.contar(todos, "POR_VENCER"));
+        model.addAttribute("vencidos", cursoService.contar(todos, "VENCIDO"));
+        model.addAttribute("empresas", empresaRepository.findAllByOrderByNombreAsc());
+        model.addAttribute("cursos", cursoRepository.findAll());
+        model.addAttribute("empresaSel", empresa);
+        model.addAttribute("cursoSel", curso);
+        model.addAttribute("estadoSel", estado == null ? "" : estado);
+        return "supervisor/cursos";
+    }
+
+    /* ============================ MI CUENTA ============================ */
+
+    @GetMapping("/cuenta")
+    public String cuenta(Model model) {
+        model.addAttribute("activePage", "cuenta");
+        return "general/cuenta";
+    }
+}
