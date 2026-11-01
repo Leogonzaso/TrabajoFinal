@@ -3,6 +3,7 @@ package com.TrabajoFinal.Service;
 import com.TrabajoFinal.Domain.Usuario;
 import com.TrabajoFinal.Repository.UsuarioRepository;
 import java.util.List;
+import java.time.LocalDateTime;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
@@ -26,6 +27,13 @@ public class UserDetailsServiceImpl implements UserDetailsService {
         if (usuario == null) {
             throw new UsernameNotFoundException(
                     "Usuario no encontrado");
+        }
+        //usuario bloqueado no puede ingresar
+        if (usuario.getBloqueoHasta() != null
+                && usuario.getBloqueoHasta().isAfter(LocalDateTime.now())) {
+
+            throw new UsernameNotFoundException(
+                    "Cuenta bloqueada temporalmente. Intente nuevamente más tarde.");
         }
 
         return new User(
