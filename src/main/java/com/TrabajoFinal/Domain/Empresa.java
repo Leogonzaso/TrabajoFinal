@@ -31,4 +31,21 @@ public class Empresa {
     @Column(length = 20)
     private String estado = "ACTIVA";
 
+    @Column(name = "nombre")
+    private String nombre;
+
+    @Column(name = "cedula_juridica")
+    private String cedulaJuridica;
+
+    @Column(name = "direccion")
+    private String direccion;
+
+    @Column(name = "telefono")
+    private String telefono;
+
+    @Column(name = "correo")
+    private String correo;
+
+    @Column(name = "estado")
+    private String estado;
 }

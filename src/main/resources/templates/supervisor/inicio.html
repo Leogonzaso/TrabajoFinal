@@ -1,13 +1,8 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
 
-<head>
-
-    <title>Admin</title>
-
-    <link rel="stylesheet"
-          th:href="@{/css/menu.css}">
-
+<head th:replace="~{supervisor/fragmentos :: head('Resumen')}">
+    <title>Resumen</title>
 </head>
 
 <body>
@@ -15,30 +10,170 @@
 <div class="layout">
 
     <aside>
-
-        <div th:replace="~{menus/sidebar-supervisor :: sidebar}">
-        </div>
-
+        <div th:replace="~{menus/sidebar-supervisor :: sidebar}"></div>
     </aside>
 
     <main>
 
-        <div th:replace="~{menus/header :: header}">
-        </div>
+        <div th:replace="~{menus/header :: header}"></div>
 
         <div class="contenido">
 
-            <h1>Hola María</h1>
+            <div class="page-header">
+                <div>
+                    <div class="eyebrow">Panel del supervisor</div>
+                    <h1>Hola, <span th:text="${nombreUsuario}">Supervisor</span></h1>
+                    <p>Esto es lo que necesita tu atención hoy,
+                        <span th:text="${#temporals.format(hoy, 'dd/MM/yyyy')}">01/01/2026</span>.</p>
+                </div>
+                <a th:href="@{/supervisor/revision(estado='PENDIENTE')}" class="btn btn-rg">
+                    <i class="fa-solid fa-clipboard-check me-1"></i> Revisar pendientes
+                </a>
+            </div>
 
-            <p>
-                Aquí puedes ver lo más importante de Clínica Central.
-            </p>
+            <!-- KPIs -->
+            <div class="row g-3 mb-4">
+                <div class="col-sm-6 col-xl">
+                    <a class="card kpi" th:href="@{/supervisor/revision(estado='PENDIENTE')}">
+                        <div class="kpi-icon icon-gold"><i class="fa-solid fa-hourglass-half"></i></div>
+                        <div>
+                            <div class="kpi-valor" th:text="${pendientes}">0</div>
+                            <div class="kpi-label">Certificados pendientes</div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl">
+                    <a class="card kpi" th:href="@{/supervisor/revision(estado='APROBADO')}">
+                        <div class="kpi-icon icon-success"><i class="fa-solid fa-circle-check"></i></div>
+                        <div>
+                            <div class="kpi-valor" th:text="${aprobados}">0</div>
+                            <div class="kpi-label">Certificados aprobados</div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl">
+                    <a class="card kpi" th:href="@{/supervisor/revision(estado='RECHAZADO')}">
+                        <div class="kpi-icon icon-danger"><i class="fa-solid fa-circle-xmark"></i></div>
+                        <div>
+                            <div class="kpi-valor" th:text="${rechazados}">0</div>
+                            <div class="kpi-label">Certificados rechazados</div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl">
+                    <a class="card kpi" th:href="@{/supervisor/inventario(nivel='CRITICO')}">
+                        <div class="kpi-icon icon-warning"><i class="fa-solid fa-boxes-stacked"></i></div>
+                        <div>
+                            <div class="kpi-valor" th:text="${#lists.size(productosCriticos)}">0</div>
+                            <div class="kpi-label">Productos en stock crítico</div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-6 col-xl">
+                    <a class="card kpi" th:href="@{/supervisor/cursos(estado='POR_VENCER')}">
+                        <div class="kpi-icon icon-dark"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div>
+                            <div class="kpi-valor" th:text="${cursosPorVencer}">0</div>
+                            <div class="kpi-label">Cursos por vencer
+                                <span th:if="${cursosVencidos > 0}" class="text-danger"
+                                      th:text="'· ' + ${cursosVencidos} + ' vencidos'">· 0 vencidos</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Pendientes de revisión -->
+                <div class="col-lg-7">
+                    <div class="card h-100">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <div>
+                                Certificados pendientes de revisión
+                                <div class="sub">Los más recientes generados por el equipo técnico</div>
+                            </div>
+                            <a th:href="@{/supervisor/revision(estado='PENDIENTE')}" class="btn btn-sm btn-outline-rg">Ver todos</a>
+                        </div>
+
+                        <div class="table-responsive" th:if="${not #lists.isEmpty(ultimosPendientes)}">
+                            <table class="table table-hover table-rg">
+                                <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Empresa</th>
+                                    <th>Equipo</th>
+                                    <th></th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="c : ${ultimosPendientes}">
+                                    <td class="codigo" th:text="${c.codigoCertificado}">CERT-002</td>
+                                    <td th:text="${c.empresa != null ? c.empresa.nombre : '-'}">Clínica Central</td>
+                                    <td>
+                                        <span th:text="${c.medicion != null ? c.medicion.equipoDescripcion : 'Sin medición'}">Mamógrafo GE Senographe</span>
+                                    </td>
+                                    <td class="text-end">
+                                        <a th:href="@{/supervisor/revision/{id}(id=${c.idCertificado})}"
+                                           class="btn btn-sm btn-rg">Revisar</a>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="vacio" th:if="${#lists.isEmpty(ultimosPendientes)}">
+                            <div><i class="fa-solid fa-mug-hot"></i></div>
+                            No hay certificados pendientes. ¡Todo al día!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventario crítico -->
+                <div class="col-lg-5">
+                    <div class="card h-100">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <div>
+                                Inventario en nivel crítico
+                                <div class="sub">Stock igual o menor al mínimo, o 5 unidades o menos</div>
+                            </div>
+                            <a th:href="@{/supervisor/inventario}" class="btn btn-sm btn-outline-rg">Reporte</a>
+                        </div>
+
+                        <ul class="list-group list-group-flush" th:if="${not #lists.isEmpty(productosCriticos)}">
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-4 py-3"
+                                th:each="p : ${productosCriticos}">
+                                <div>
+                                    <div class="fw-semibold" th:text="${p.item.nombre}">Delantal plomado</div>
+                                    <div class="texto-sec">
+                                        <span th:text="${p.item.codigo}">P002</span> ·
+                                        <span th:text="${p.ubicacion != null ? p.ubicacion : 'Sin ubicación'}">Bodega central</span>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <span class="badge-estado bg-danger-subtle text-danger-emphasis"
+                                          th:text="${p.stockActual} + ' uds'">3 uds</span>
+                                    <div class="texto-sec mt-1" th:text="'mín. ' + ${p.stockMinimo}">mín. 4</div>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <div class="vacio" th:if="${#lists.isEmpty(productosCriticos)}">
+                            <div><i class="fa-solid fa-box-open"></i></div>
+                            Ningún producto en nivel crítico.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
 
         </div>
 
     </main>
 
 </div>
+
+<th:block th:replace="~{supervisor/fragmentos :: scripts}"></th:block>
 
 </body>
 </html>
