@@ -8,58 +8,57 @@ import org.springframework.security.crypto.password.NoOpPasswordEncoder;
 import org.springframework.security.crypto.password.DelegatingPasswordEncoder;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.web.SecurityFilterChain;
+//para el bloqueo de cuentas
+import org.springframework.beans.factory.annotation.Autowired;
 
 @Configuration
 public class SecurityConfig {
+
+    //para el bloqueo de cuentas
+    @Autowired
+    private LoginFailureHandler loginFailureHandler;
+    //para el conteo de intentos 
+    @Autowired
+    private LoginSuccessHandler loginSuccessHandler;
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http)
             throws Exception {
 
         http
-            .csrf(csrf -> csrf.disable())
-
-            .authorizeHttpRequests(auth -> auth
-
-                .requestMatchers(
-                        "/",
-                        "/login",
-                        "/css/**",
-                        "/js/**",
-                        "/images/**",
-                        "/webjars/**"
+                .csrf(csrf -> csrf.disable())
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(
+                                "/",
+                                "/login",
+                                "/css/**",
+                                "/js/**",
+                                "/images/**",
+                                "/webjars/**"
+                        )
+                        .permitAll()
+                        .requestMatchers("/admin/**")
+                        .hasRole("ADMIN")
+                        .requestMatchers("/tecnico/**")
+                        .hasRole("TECNICO")
+                        .requestMatchers("/supervisor/**")
+                        .hasRole("SUPERVISOR")
+                        .requestMatchers("/cliente/**")
+                        .hasRole("USUARIO")
+                        .anyRequest()
+                        .authenticated()
                 )
-                .permitAll()
+                //bloqueo de cuentas
 
-                .requestMatchers("/admin/**")
-                .hasRole("ADMIN")
-
-                .requestMatchers("/tecnico/**")
-                .hasRole("TECNICO")
-
-                .requestMatchers("/supervisor/**")
-                .hasRole("SUPERVISOR")
-
-                .requestMatchers("/cliente/**")
-                .hasRole("USUARIO")
-
-                .anyRequest()
-                .authenticated()
-            )
-
-            .formLogin(form -> form
-
-                .loginPage("/login")
-
-                .defaultSuccessUrl("/redirect", true)
-
-                .permitAll()
-            )
-
-            .logout(logout -> logout
-
-                .logoutSuccessUrl("/login")
-            );
+                .formLogin(form -> form
+                        .loginPage("/login")
+                        .successHandler(loginSuccessHandler)
+                        .failureHandler(loginFailureHandler)
+                        .permitAll()
+                )
+                .logout(logout -> logout
+                        .logoutSuccessUrl("/login")
+                );
 
         return http.build();
     }
@@ -67,9 +66,8 @@ public class SecurityConfig {
     @Bean
     public PasswordEncoder passwordEncoder() {
 
-        DelegatingPasswordEncoder codificador =
-                (DelegatingPasswordEncoder)
-                PasswordEncoderFactories
+        DelegatingPasswordEncoder codificador
+                = (DelegatingPasswordEncoder) PasswordEncoderFactories
                         .createDelegatingPasswordEncoder();
 
         codificador.setDefaultPasswordEncoderForMatches(

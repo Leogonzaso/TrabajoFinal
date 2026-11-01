@@ -2,6 +2,7 @@ package com.TrabajoFinal.Domain;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import java.time.LocalDateTime;
 
 @Data
 @Entity
@@ -21,6 +22,11 @@ public class Usuario {
 
     @Column(length = 255)
     private String password;
+    @Column(name = "intentos_fallidos")
+    private Integer intentosFallidos = 0;
+
+    @Column(name = "bloqueo_hasta")
+    private LocalDateTime bloqueoHasta;
 
     @ManyToOne
     @JoinColumn(name = "id_rol")
