@@ -40,7 +40,7 @@ public class SecurityConfig {
                 .requestMatchers("/supervisor/**")
                 .hasRole("SUPERVISOR")
 
-                .requestMatchers("/usuario/**")
+                .requestMatchers("/cliente/**")
                 .hasRole("USUARIO")
 
                 .anyRequest()

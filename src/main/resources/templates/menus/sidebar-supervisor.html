@@ -21,7 +21,7 @@
                 </div>
 
                 <ul>
-                    <!se cambia aca>
+                    <!-- Menú del módulo Supervisor -->
                     <li>
                         <a th:href="@{/supervisor/inicio}"
                            th:classappend="${activePage == 'inicio'} ? 'active'">
@@ -48,7 +48,7 @@
                     <li>
                         <a th:href="@{/supervisor/cursos}"
                            th:classappend="${activePage == 'cursos'} ? 'active'">
-                            Organizar Cursos
+                            Cursos y vencimientos
                         </a>
                     </li>
 
@@ -79,9 +79,9 @@
 
                 <div class="supervisor-info">
 
-                    <strong>Supervisor</strong>
+                    <strong th:text="${nombreUsuario != null ? nombreUsuario : 'Supervisor'}">Supervisor</strong>
 
-                    <p>Radiation Group</p>
+                    <p>Supervisor · Radiation Group</p>
 
                 </div>
 

@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head th:replace="~{supervisor/fragmentos :: head('Mi cuenta')}">
+    <title>Mi cuenta</title>
+</head>
+
+<body>
+<div class="layout">
+
+    <aside>
+        <div th:replace="~{menus/sidebar-supervisor :: sidebar}"></div>
+    </aside>
+
+    <main>
+        <div th:replace="~{menus/header :: header}"></div>
+
+        <div class="contenido">
+
+            <div class="page-header">
+                <div>
+                    <div class="eyebrow">Portal de servicios</div>
+                    <h1>Mi cuenta</h1>
+                    <p>Datos del supervisor que ha iniciado sesión.</p>
+                </div>
+
+                <a class="btn btn-outline-rg"
+                   th:href="@{/supervisor/inicio}">
+                    Volver al resumen
+                </a>
+            </div>
+
+            <div class="alert alert-warning"
+                 th:if="${supervisor == null}">
+                No fue posible cargar los datos del usuario.
+            </div>
+
+            <div class="row g-3" th:if="${supervisor != null}">
+
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header">
+                            Información de mi cuenta
+                        </div>
+
+                        <div class="card-body p-4">
+                            <dl class="row mb-0">
+
+                                <dt class="col-sm-4">Nombre</dt>
+                                <dd class="col-sm-8"
+                                    th:text="${supervisor.nombre}">
+                                    Supervisor
+                                </dd>
+
+                                <dt class="col-sm-4">Correo</dt>
+                                <dd class="col-sm-8"
+                                    th:text="${supervisor.correo}">
+                                    correo@ejemplo.com
+                                </dd>
+
+                                <dt class="col-sm-4">Rol</dt>
+                                <dd class="col-sm-8">
+                                    <span class="badge text-bg-primary"
+                                          th:text="${supervisor.rol != null ? supervisor.rol.nombre : 'Sin rol'}">
+                                        SUPERVISOR
+                                    </span>
+                                </dd>
+
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header">Accesos rápidos</div>
+
+                        <div class="card-body d-grid gap-2">
+                            <a class="btn btn-rg"
+                               th:href="@{/supervisor/revision}">
+                                Revisar certificados
+                            </a>
+
+                            <a class="btn btn-outline-rg"
+                               th:href="@{/supervisor/inventario}">
+                                Ver inventario
+                            </a>
+
+                            <a class="btn btn-outline-rg"
+                               th:href="@{/supervisor/cursos}">
+                                Cursos y vencimientos
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+</div>
+
+<th:block th:replace="~{supervisor/fragmentos :: scripts}"></th:block>
+
+</body>
+</html>

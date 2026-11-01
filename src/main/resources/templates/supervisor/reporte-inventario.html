@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head th:replace="~{supervisor/fragmentos :: head('Reporte de inventario')}">
+    <title>Reporte de inventario</title>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside>
+        <div th:replace="~{menus/sidebar-supervisor :: sidebar}"></div>
+    </aside>
+
+    <main>
+
+        <div th:replace="~{menus/header :: header}"></div>
+
+        <div class="contenido">
+
+            <div class="page-header">
+                <div>
+                    <div class="eyebrow">HU-017 · Reportes de inventario</div>
+                    <h1>Reporte de inventario</h1>
+                    <p>
+                        Estado del stock y rotación del
+                        <span th:text="${#temporals.format(reporte.periodoDesde, 'dd/MM/yyyy')}">01/10/2026</span> al
+                        <span th:text="${#temporals.format(reporte.periodoHasta, 'dd/MM/yyyy')}">30/10/2026</span>.
+                    </p>
+                </div>
+                <div class="d-flex gap-2 no-print">
+                    <a class="btn btn-outline-rg"
+                       th:href="@{/supervisor/inventario/exportar/excel(categoria=${filtro.categoria},ubicacion=${filtro.ubicacion},nivel=${filtro.nivel},desde=${filtro.desde},hasta=${filtro.hasta})}">
+                        <i class="fa-regular fa-file-excel text-success me-1"></i> Excel
+                    </a>
+                    <a class="btn btn-rg"
+                       th:href="@{/supervisor/inventario/exportar/pdf(categoria=${filtro.categoria},ubicacion=${filtro.ubicacion},nivel=${filtro.nivel},desde=${filtro.desde},hasta=${filtro.hasta})}">
+                        <i class="fa-regular fa-file-pdf me-1"></i> PDF
+                    </a>
+                </div>
+            </div>
+
+            <!-- Filtros -->
+            <form class="card mb-4 no-print" method="get" th:action="@{/supervisor/inventario}" th:object="${filtro}">
+                <div class="card-body p-3 filtros">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-6 col-xl-2">
+                            <label for="categoria">Categoría</label>
+                            <select id="categoria" th:field="*{categoria}" class="form-select form-select-sm">
+                                <option value="">Todas</option>
+                                <option th:each="c : ${categorias}" th:value="${c}" th:text="${c}">Protección</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 col-xl-2">
+                            <label for="ubicacion">Ubicación</label>
+                            <select id="ubicacion" th:field="*{ubicacion}" class="form-select form-select-sm">
+                                <option value="">Todas</option>
+                                <option th:each="u : ${ubicaciones}" th:value="${u}" th:text="${u}">Bodega central</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 col-xl-2">
+                            <label for="nivel">Nivel de stock</label>
+                            <select id="nivel" th:field="*{nivel}" class="form-select form-select-sm">
+                                <option value="">Todos</option>
+                                <option value="CRITICO">Crítico</option>
+                                <option value="BAJO">Stock bajo</option>
+                                <option value="OPTIMO">Óptimo</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 col-xl-2">
+                            <label for="desde">Desde</label>
+                            <input id="desde" type="date" th:field="*{desde}" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-4 col-xl-2">
+                            <label for="hasta">Hasta</label>
+                            <input id="hasta" type="date" th:field="*{hasta}" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-xl-2 d-flex gap-2">
+                            <button type="submit" class="btn btn-sm btn-rg flex-fill">
+                                <i class="fa-solid fa-filter me-1"></i> Filtrar
+                            </button>
+                            <a th:href="@{/supervisor/inventario}" class="btn btn-sm btn-outline-rg">Limpiar</a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Métricas -->
+            <div class="row g-3 mb-4">
+                <div class="col-sm-6 col-xl-3">
+                    <div class="card kpi">
+                        <div class="kpi-icon icon-danger"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div>
+                            <div class="kpi-valor" th:text="${reporte.criticos}">2</div>
+                            <div class="kpi-label">Productos críticos</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="card kpi">
+                        <div class="kpi-icon icon-warning"><i class="fa-solid fa-arrow-trend-down"></i></div>
+                        <div>
+                            <div class="kpi-valor" th:text="${reporte.bajos}">1</div>
+                            <div class="kpi-label">Stock bajo</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="card kpi">
+                        <div class="kpi-icon icon-success"><i class="fa-solid fa-circle-check"></i></div>
+                        <div>
+                            <div class="kpi-valor" th:text="${reporte.optimos}">5</div>
+                            <div class="kpi-label">Stock óptimo</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="card kpi">
+                        <div class="kpi-icon icon-gold"><i class="fa-solid fa-coins"></i></div>
+                        <div>
+                            <div class="kpi-valor"
+                                 th:text="'₡' + ${#numbers.formatDecimal(reporte.valorTotal, 1, 'COMMA', 0, 'POINT')}">₡1,250,000</div>
+                            <div class="kpi-label" th:text="${reporte.unidadesTotales} + ' unidades en inventario'">101 unidades en inventario</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla del reporte -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div>
+                            Detalle por producto
+                            <div class="sub" th:text="${reporte.totalProductos} + ' productos en el reporte'">8 productos en el reporte</div>
+                        </div>
+                        <div class="small text-secondary d-flex gap-3">
+                            <span><span class="dot bg-danger"></span> Crítico: stock ≤ mínimo o ≤ 5</span>
+                            <span><span class="dot bg-warning"></span> Bajo: ≤ 2× mínimo</span>
+                            <span><span class="dot bg-success"></span> Óptimo</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-stacked distribucion mt-3" th:if="${reporte.totalProductos > 0}">
+                        <div class="progress" role="progressbar" aria-label="Críticos"
+                             th:style="'width: ' + ${reporte.porcentajeCriticos} + '%'">
+                            <div class="progress-bar bg-danger"></div>
+                        </div>
+                        <div class="progress" role="progressbar" aria-label="Stock bajo"
+                             th:style="'width: ' + ${reporte.porcentajeBajos} + '%'">
+                            <div class="progress-bar bg-warning"></div>
+                        </div>
+                        <div class="progress" role="progressbar" aria-label="Óptimos"
+                             th:style="'width: ' + ${reporte.porcentajeOptimos} + '%'">
+                            <div class="progress-bar bg-success"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive" th:if="${reporte.totalProductos > 0}">
+                    <table class="table table-hover table-rg">
+                        <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th class="col-producto">Producto</th>
+                            <th>Categoría</th>
+                            <th>Ubicación</th>
+                            <th class="num">Stock</th>
+                            <th class="num">Mínimo</th>
+                            <th class="num">Entradas</th>
+                            <th class="num">Salidas</th>
+                            <th>Nivel</th>
+                            <th>Actualizado</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="f : ${reporte.filas}">
+                            <td class="codigo" th:text="${f.producto.item.codigo}">P002</td>
+                            <td>
+                                <div class="fw-semibold" th:text="${f.producto.item.nombre}">Delantal plomado</div>
+                                <div class="texto-sec" th:text="${f.producto.item.descripcion}">Delantal de protección 0.5 mm Pb</div>
+                            </td>
+                            <td th:text="${f.producto.item.categoria != null ? f.producto.item.categoria : '-'}">Protección</td>
+                            <td class="text-nowrap" th:text="${f.producto.ubicacion != null ? f.producto.ubicacion : '-'}">Bodega central</td>
+                            <td class="num fw-semibold" th:text="${f.producto.stockActual}">3</td>
+                            <td class="num" th:text="${f.producto.stockMinimo}">4</td>
+                            <td class="num text-success" th:text="${f.entradas > 0} ? '+' + ${f.entradas} : '0'">0</td>
+                            <td class="num text-danger" th:text="${f.salidas > 0} ? '−' + ${f.salidas} : '0'">−4</td>
+                            <td>
+                                <span class="badge-estado"
+                                      th:classappend="'bg-' + ${f.nivelColor} + '-subtle text-' + ${f.nivelColor} + '-emphasis'"
+                                      th:text="${f.nivelTexto}">Crítico</span>
+                            </td>
+                            <td class="texto-sec" th:text="${#temporals.format(f.producto.fechaActualizacion, 'dd/MM/yyyy')}">28/10/2026</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="vacio" th:if="${reporte.totalProductos == 0}">
+                    <div><i class="fa-solid fa-magnifying-glass"></i></div>
+                    No hay productos con los filtros seleccionados.
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<th:block th:replace="~{supervisor/fragmentos :: scripts}"></th:block>
+
+</body>
+</html>
