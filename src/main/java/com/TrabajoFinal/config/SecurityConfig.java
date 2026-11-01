@@ -1,14 +1,12 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.TrabajoFinal.Config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.crypto.password.NoOpPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.crypto.password.NoOpPasswordEncoder;
+import org.springframework.security.crypto.password.DelegatingPasswordEncoder;
+import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
@@ -27,7 +25,9 @@ public class SecurityConfig {
                         "/",
                         "/login",
                         "/css/**",
-                        "/images/**"
+                        "/js/**",
+                        "/images/**",
+                        "/webjars/**"
                 )
                 .permitAll()
 
@@ -40,7 +40,7 @@ public class SecurityConfig {
                 .requestMatchers("/supervisor/**")
                 .hasRole("SUPERVISOR")
 
-                .requestMatchers("/usuario/**")
+                .requestMatchers("/cliente/**")
                 .hasRole("USUARIO")
 
                 .anyRequest()
@@ -48,13 +48,17 @@ public class SecurityConfig {
             )
 
             .formLogin(form -> form
-                    .loginPage("/login")
-                    .defaultSuccessUrl("/redirect", true)
-                    .permitAll()
+
+                .loginPage("/login")
+
+                .defaultSuccessUrl("/redirect", true)
+
+                .permitAll()
             )
 
             .logout(logout -> logout
-                    .logoutSuccessUrl("/login")
+
+                .logoutSuccessUrl("/login")
             );
 
         return http.build();
@@ -62,6 +66,16 @@ public class SecurityConfig {
 
     @Bean
     public PasswordEncoder passwordEncoder() {
-        return NoOpPasswordEncoder.getInstance();
+
+        DelegatingPasswordEncoder codificador =
+                (DelegatingPasswordEncoder)
+                PasswordEncoderFactories
+                        .createDelegatingPasswordEncoder();
+
+        codificador.setDefaultPasswordEncoderForMatches(
+                NoOpPasswordEncoder.getInstance());
+
+        return codificador;
     }
+
 }

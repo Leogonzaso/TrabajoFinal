@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+              content="width=device-width, initial-scale=1.0">
+
+        <title>Formulario de Empresa - Radiation Group</title>
+
+        <!-- Bootstrap -->
+        <link rel="stylesheet"
+              th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+
+        <!-- Estilos del proyecto -->
+        <link rel="stylesheet"
+              th:href="@{/css/menu.css}">
+    </head>
+
+    <body>
+
+        <div class="layout">
+
+            <!-- Menu lateral -->
+            <aside>
+                <div th:replace="~{menus/sidebar-admin :: sidebar}">
+                </div>
+            </aside>
+
+            <main>
+
+                <!-- Encabezado -->
+                <div th:replace="~{menus/header :: header}">
+                </div>
+
+                <div class="contenido">
+
+                    <!-- Titulo del formulario -->
+                    <div class="mb-4">
+
+                        <a th:href="@{/admin/empresas}"
+                           class="btn btn-outline-secondary btn-sm mb-3">
+                            Volver a empresas
+                        </a>
+
+                        <h1 th:text="${empresa.idEmpresa == null}
+                            ? 'Registrar empresa'
+                            : 'Modificar empresa'">
+                            Registrar empresa
+                        </h1>
+
+                        <p class="text-secondary">
+                            Complete la información correspondiente
+                            a la empresa.
+                        </p>
+
+                    </div>
+
+                    <!-- Formulario -->
+                    <div class="card shadow-sm">
+
+                        <div class="card-header bg-white py-3">
+                            <h5 class="mb-0">
+                                Información de la empresa
+                            </h5>
+                        </div>
+
+                        <div class="card-body p-4">
+
+                            <form th:action="@{/admin/empresas/guardar}"
+                                  th:object="${empresa}"
+                                  method="post">
+
+                                <!-- ID oculto para modificaciones -->
+                                <input type="hidden"
+                                       th:field="*{idEmpresa}">
+
+                                <div class="row g-3">
+
+                                    <!-- Nombre -->
+                                    <div class="col-md-6">
+
+                                        <label for="nombre"
+                                               class="form-label">
+                                            Nombre de la empresa
+                                        </label>
+
+                                        <input type="text"
+                                               id="nombre"
+                                               class="form-control"
+                                               th:field="*{nombre}"
+                                               maxlength="100"
+                                               placeholder="Ingrese el nombre"
+                                               required>
+
+                                    </div>
+
+                                    <!-- Cedula juridica -->
+                                    <div class="col-md-6">
+
+                                        <label for="cedulaJuridica"
+                                               class="form-label">
+                                            Cédula jurídica
+                                        </label>
+
+                                        <input type="text"
+                                               id="cedulaJuridica"
+                                               class="form-control"
+                                               th:field="*{cedulaJuridica}"
+                                               maxlength="50"
+                                               placeholder="Ej.: 3101123456">
+
+                                    </div>
+
+                                    <!-- Direccion -->
+                                    <div class="col-12">
+
+                                        <label for="direccion"
+                                               class="form-label">
+                                            Dirección
+                                        </label>
+
+                                        <input type="text"
+                                               id="direccion"
+                                               class="form-control"
+                                               th:field="*{direccion}"
+                                               maxlength="200"
+                                               placeholder="Ingrese la dirección">
+
+                                    </div>
+
+                                    <!-- Telefono -->
+                                    <div class="col-md-6">
+
+                                        <label for="telefono"
+                                               class="form-label">
+                                            Teléfono
+                                        </label>
+
+                                        <input type="text"
+                                               id="telefono"
+                                               class="form-control"
+                                               th:field="*{telefono}"
+                                               maxlength="30"
+                                               placeholder="Ej.: 22223333">
+
+                                    </div>
+
+                                    <!-- Correo -->
+                                    <div class="col-md-6">
+
+                                        <label for="correo"
+                                               class="form-label">
+                                            Correo electrónico
+                                        </label>
+
+                                        <input type="email"
+                                               id="correo"
+                                               class="form-control"
+                                               th:field="*{correo}"
+                                               maxlength="100"
+                                               placeholder="correo@empresa.com">
+
+                                    </div>
+
+                                    <!-- Estado -->
+                                    <div class="col-md-6">
+
+                                        <label for="estado"
+                                               class="form-label">
+                                            Estado
+                                        </label>
+
+                                        <select id="estado"
+                                                class="form-select"
+                                                th:field="*{estado}">
+
+                                            <option value="ACTIVA">
+                                                Activa
+                                            </option>
+
+                                            <option value="INACTIVA">
+                                                Inactiva
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- Botones -->
+                                <div class="d-flex justify-content-end
+                                            gap-2 mt-4">
+
+                                    <a th:href="@{/admin/empresas}"
+                                       class="btn btn-outline-secondary">
+                                        Cancelar
+                                    </a>
+
+                                    <button type="submit"
+                                            class="btn btn-primary">
+
+                                        <span th:text="${empresa.idEmpresa == null}
+                                              ? 'Registrar empresa'
+                                              : 'Guardar cambios'">
+                                            Registrar empresa
+                                        </span>
+
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </main>
+
+        </div>
+
+        <!-- Bootstrap JavaScript -->
+        <script th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}">
+        </script>
+
+    </body>
+
+</html>
