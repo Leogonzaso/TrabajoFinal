@@ -32,15 +32,7 @@ public class TecnicoController {
 
         return "tecnico/cursos";
     }
-
-    @GetMapping("/mediciones")
-    public String usuarios(Model model) {
-
-        model.addAttribute("activePage", "mediciones");
-
-        return "tecnico/mediciones";
-    }
-
+   
     @GetMapping("/certificados")
     public String certificados(Model model) {
 
@@ -48,7 +40,6 @@ public class TecnicoController {
 
         return "tecnico/certificados";
     }
-
 
     @GetMapping("/inventario")
     public String inventario(Model model) {

@@ -187,3 +187,9 @@ VALUES
 (2, 'Diego Herrera',  'diego@test.com',  CURDATE() - INTERVAL 30 MONTH, CURDATE() - INTERVAL 6 MONTH, 'ACTIVO');
 
 SET SQL_SAFE_UPDATES = 1;
+
+ALTER TABLE usuario
+ADD COLUMN intentos_fallidos INT DEFAULT 0;
+
+ALTER TABLE usuario
+ADD COLUMN bloqueo_hasta DATETIME NULL;
