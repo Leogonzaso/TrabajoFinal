@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+    <head>
+
+        <meta charset="UTF-8">
+
+        <meta name="viewport"
+              content="width=device-width, initial-scale=1.0">
+
+        <title>Formulario de Usuario - Radiation Group</title>
+
+        <!-- Bootstrap -->
+        <link rel="stylesheet"
+              th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+
+        <!-- Estilos del proyecto -->
+        <link rel="stylesheet"
+              th:href="@{/css/menu.css}">
+
+    </head>
+
+    <body>
+
+        <div class="layout">
+
+            <!-- Menu lateral -->
+            <aside>
+
+                <div th:replace="~{menus/sidebar-admin :: sidebar}">
+                </div>
+
+            </aside>
+
+            <main>
+
+                <!-- Encabezado -->
+                <div th:replace="~{menus/header :: header}">
+                </div>
+
+                <div class="contenido">
+
+                    <!-- Volver al listado -->
+                    <div class="mb-4">
+
+                        <a th:href="@{/admin/usuarios}"
+                           class="btn btn-outline-secondary btn-sm mb-3">
+
+                            Volver a usuarios
+
+                        </a>
+
+                        <h1 th:text="${usuario.idUsuario == null}
+                                ? 'Registrar usuario'
+                                : 'Modificar usuario'">
+
+                            Registrar usuario
+
+                        </h1>
+
+                        <p class="text-secondary">
+
+                            Complete los datos del usuario
+                            y seleccione su empresa y rol.
+
+                        </p>
+
+                    </div>
+
+                    <!-- Formulario de usuario -->
+                    <div class="card shadow-sm">
+
+                        <div class="card-header bg-white py-3">
+
+                            <h5 class="mb-0">
+                                Información del usuario
+                            </h5>
+
+                        </div>
+
+                        <div class="card-body p-4">
+
+                            <form th:action="@{/admin/usuarios/guardar}"
+                                  th:object="${usuario}"
+                                  method="post">
+
+                                <!-- ID para distinguir registro y edicion -->
+                                <input type="hidden"
+                                       th:field="*{idUsuario}">
+
+                                <div class="row g-3">
+
+                                    <!-- Nombre completo -->
+                                    <div class="col-md-6">
+
+                                        <label for="nombre"
+                                               class="form-label">
+
+                                            Nombre completo
+
+                                        </label>
+
+                                        <input type="text"
+                                               id="nombre"
+                                               class="form-control"
+                                               th:field="*{nombre}"
+                                               maxlength="100"
+                                               placeholder="Ingrese el nombre"
+                                               required>
+
+                                    </div>
+
+                                    <!-- Correo electronico -->
+                                    <div class="col-md-6">
+
+                                        <label for="correo"
+                                               class="form-label">
+
+                                            Correo electrónico
+
+                                        </label>
+
+                                        <input type="email"
+                                               id="correo"
+                                               class="form-control"
+                                               th:field="*{correo}"
+                                               maxlength="100"
+                                               placeholder="usuario@correo.com"
+                                               required>
+
+                                    </div>
+
+                                    <!-- Empresa -->
+                                    <div class="col-md-6">
+
+                                        <label for="idEmpresa"
+                                               class="form-label">
+
+                                            Empresa
+
+                                        </label>
+
+                                        <select id="idEmpresa"
+                                                name="idEmpresa"
+                                                class="form-select"
+                                                required>
+
+                                            <option value=""
+                                                    th:selected="${idEmpresaSeleccionada == null}">
+
+                                                Seleccione una empresa
+
+                                            </option>
+
+                                            <option th:each="empresa : ${empresas}"
+                                                    th:value="${empresa.idEmpresa}"
+                                                    th:text="${empresa.nombre}"
+                                                    th:selected="${idEmpresaSeleccionada == empresa.idEmpresa}"
+                                                    th:disabled="${empresa.estado != 'ACTIVA'}">
+
+                                                Nombre de la empresa
+
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                    <!-- Rol -->
+                                    <div class="col-md-6">
+
+                                        <label for="idRol"
+                                               class="form-label">
+
+                                            Rol del usuario
+
+                                        </label>
+
+                                        <select id="idRol"
+                                                name="idRol"
+                                                class="form-select"
+                                                required>
+
+                                            <option value=""
+                                                    th:selected="${idRolSeleccionado == null}">
+
+                                                Seleccione un rol
+
+                                            </option>
+
+                                            <option th:each="rol : ${roles}"
+                                                    th:value="${rol.idRol}"
+                                                    th:text="${rol.nombre}"
+                                                    th:selected="${idRolSeleccionado == rol.idRol}">
+
+                                                ADMIN
+
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                    <!-- Contrasena -->
+                                    <div class="col-md-6">
+
+                                        <label for="nuevaPassword"
+                                               class="form-label">
+
+                                            <span th:text="${usuario.idUsuario == null}
+                                                    ? 'Contraseña'
+                                                    : 'Nueva contraseña'">
+
+                                                Contraseña
+
+                                            </span>
+
+                                        </label>
+
+                                        <input type="password"
+                                               id="nuevaPassword"
+                                               name="nuevaPassword"
+                                               class="form-control"
+                                               minlength="8"
+                                               autocomplete="new-password"
+                                               placeholder="Mínimo 8 caracteres"
+                                               th:required="${usuario.idUsuario == null}">
+
+                                        <div class="form-text"
+                                             th:if="${usuario.idUsuario == null}">
+
+                                            Debe contener al menos
+                                            8 caracteres, letras y números.
+
+                                        </div>
+
+                                        <div class="form-text"
+                                             th:if="${usuario.idUsuario != null}">
+
+                                            Deje este campo vacío
+                                            para conservar la contraseña actual.
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- Informacion adicional -->
+                                <div class="alert alert-info mt-4"
+                                     role="alert">
+
+                                    <strong>Importante:</strong>
+
+                                    El usuario tendrá acceso a las
+                                    funciones correspondientes al
+                                    rol que se le asigne.
+
+                                </div>
+
+                                <!-- Botones del formulario -->
+                                <div class="d-flex justify-content-end
+                                            gap-2 mt-4">
+
+                                    <a th:href="@{/admin/usuarios}"
+                                       class="btn btn-outline-secondary">
+
+                                        Cancelar
+
+                                    </a>
+
+                                    <button type="submit"
+                                            class="btn btn-primary">
+
+                                        <span th:text="${usuario.idUsuario == null}
+                                                ? 'Registrar usuario'
+                                                : 'Guardar cambios'">
+
+                                            Registrar usuario
+
+                                        </span>
+
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </main>
+
+        </div>
+
+        <!-- Bootstrap JavaScript -->
+        <script th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}">
+        </script>
+
+    </body>
+
+</html>
