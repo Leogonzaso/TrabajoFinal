@@ -114,6 +114,7 @@
                                                 <a th:if="${cert == null}"
                                                    class="btn btn-success btn-sm"
                                                    th:href="@{/tecnico/certificados/crear/{id}(id=${m.idMedicion})}">
+
                                                     Crear Certificado
                                                 </a>
                                                 <a th:if="${cert != null and cert.estado == 'RECHAZADO'}"
@@ -121,6 +122,7 @@
                                                    th:href="@{/tecnico/certificados/crear/{id}(id=${m.idMedicion})}">
 
                                                     Generar Nuevo
+
                                                 </a>
 
                                             </td>

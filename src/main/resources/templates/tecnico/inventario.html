@@ -120,106 +120,7 @@
                         </div>
                         <div class="card shadow mt-4">
 
-                            <div class="card shadow mb-4">
-
-                                <div class="card-header bg-success text-white">
-
-                                    Gestión de Inventario
-
-                                </div>
-
-                                <div class="card-body">
-
-                                    <form th:action="@{/tecnico/inventario/guardar}"
-                                          th:object="${item}"
-                                          method="post">
-
-                                        <input type="hidden"
-                                               th:field="*{idItem}">
-
-                                        <div class="row">
-
-                                            <div class="col-md-3 mb-3">
-
-                                                <label class="form-label">
-                                                    Código
-                                                </label>
-
-                                                <input type="text"
-                                                       class="form-control"
-                                                       th:field="*{codigo}"
-                                                       required>
-
-                                            </div>
-
-                                            <div class="col-md-3 mb-3">
-
-                                                <label class="form-label">
-                                                    Nombre
-                                                </label>
-
-                                                <input type="text"
-                                                       class="form-control"
-                                                       th:field="*{nombre}"
-                                                       required>
-
-                                            </div>
-
-                                            <div class="col-md-3 mb-3">
-
-                                                <label class="form-label">
-                                                    Categoría
-                                                </label>
-
-                                                <input type="text"
-                                                       class="form-control"
-                                                       th:field="*{categoria}"
-                                                       required>
-
-                                            </div>
-
-                                            <div class="col-md-3 mb-3">
-
-                                                <label class="form-label">
-                                                    Precio
-                                                </label>
-
-                                                <input type="number"
-                                                       step="0.01"
-                                                       class="form-control"
-                                                       th:field="*{precio}">
-                                            </div>
-
-                                            <div class="col-md-12 mb-3">
-
-                                                <label class="form-label">
-                                                    Descripción
-                                                </label>
-
-                                                <textarea class="form-control"
-                                                          rows="3"
-                                                          th:field="*{descripcion}">
-                                                </textarea>
-
-                                            </div>
-
-                                        </div>
-
-                                        <button type="submit"
-                                                class="btn btn-success">
-
-                                            Guardar Inventario
-
-                                        </button>
-
-                                    </form>
-
-                                </div>
-
-                            </div>
-
-
-
+                           
                             <div class="card-header bg-primary text-white">
 
                                 Inventario Completo
@@ -240,7 +141,7 @@
                                             <th>Stock Mínimo</th>
                                             <th>Ubicación</th>
                                             <th>Estado</th>
-                                            <th>Acciones</th>
+                                            <th>Ajuste</th>
                                         </tr>
 
                                     </thead>
@@ -286,32 +187,7 @@
                                                     Stock
                                                 </a>
 
-                                                <a class="btn btn-warning btn-sm"
-                                                   th:href="@{/tecnico/inventario/editar/{id}(id=${p.item.idItem})}">
-                                                    Modificar
-                                                </a>
-
-                                                <form th:action="@{/tecnico/inventario/estado/{id}(id=${p.item.idItem})}"
-                                                      method="post"
-                                                      style="display:inline;">
-
-                                                    <button th:if="${p.item.estado == 'ACTIVO'}"
-                                                            type="submit"
-                                                            class="btn btn-danger btn-sm">
-
-                                                        Inactivar
-
-                                                    </button>
-
-                                                    <button th:if="${p.item.estado == 'INACTIVO'}"
-                                                            type="submit"
-                                                            class="btn btn-success btn-sm">
-
-                                                        Activar
-
-                                                    </button>
-
-                                                </form>
+ 
 
                                             </td>
 

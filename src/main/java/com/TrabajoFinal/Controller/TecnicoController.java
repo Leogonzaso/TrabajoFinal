@@ -46,6 +46,25 @@ public class TecnicoController {
 
         model.addAttribute("activePage", "inicio");
 
+        model.addAttribute(
+                "totalMediciones",
+                medicionRepository.findAll().size());
+
+        model.addAttribute(
+                "totalProductos",
+                productoRepository.findAll().size());
+
+        model.addAttribute(
+                "alertas",
+                productoRepository.findByStockActualLessThanEqual(5));
+
+        model.addAttribute(
+                "totalCertificados",
+                certificadoRepository.findAll().size());
+        
+        model.addAttribute(
+        "mediciones",
+        medicionRepository.findAll());
         return "tecnico/inicio";
     }
 
