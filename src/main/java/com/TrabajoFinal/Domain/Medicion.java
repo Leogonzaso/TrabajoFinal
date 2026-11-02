@@ -6,8 +6,8 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * Valores técnicos medidos por el técnico en un equipo de rayos X (HU-009).
- * El supervisor los consulta al revisar un certificado (HU-011).
+ * Valores técnicos medidos por el técnico en un equipo de rayos X (HU-009). El
+ * supervisor los consulta al revisar un certificado (HU-011).
  */
 @Data
 @Entity
@@ -26,6 +26,10 @@ public class Medicion {
     @ManyToOne
     @JoinColumn(name = "id_tecnico")
     private Usuario tecnico;
+
+    @ManyToOne
+    @JoinColumn(name = "id_equipo")
+    private Equipo equipo;
 
     @Column(name = "equipo_descripcion")
     private String equipoDescripcion;

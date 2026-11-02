@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import com.TrabajoFinal.Domain.Equipo;
+import com.TrabajoFinal.Repository.EquipoRepository;
 
 @Controller
 @RequestMapping("/admin")
@@ -26,6 +28,9 @@ public class AdminController {
     @Autowired
     private UsuarioService usuarioService;
 
+    @Autowired
+    private EquipoRepository equipoRepository;
+
     @GetMapping("/inicio")
     public String inicio(Model model) {
 
@@ -33,7 +38,6 @@ public class AdminController {
 
         return "admin/inicio";
     }
-
 
     @GetMapping("/empresas")
     public String empresas(Model model) {
@@ -254,14 +258,146 @@ public class AdminController {
         return "redirect:/admin/usuarios";
     }
 
-    @GetMapping("/certificados")
-    public String certificados(Model model) {
+    @GetMapping("/equipos")
+    public String equipos(Model model) {
 
-        model.addAttribute("activePage", "certificados");
+        model.addAttribute(
+                "activePage",
+                "equipos");
 
-        return "admin/certificados";
+        model.addAttribute(
+                "equipo",
+                new Equipo());
+
+        model.addAttribute(
+                "equipos",
+                equipoRepository.findAll());
+
+        model.addAttribute(
+                "empresas",
+                empresaService.listar());
+
+        return "admin/equipos";
     }
 
+    @GetMapping("/equipos/editar/{id}")
+    public String editarEquipo(
+            @PathVariable Long id,
+            Model model,
+            RedirectAttributes redirect) {
+
+        try {
+
+            Equipo equipo = equipoRepository
+                    .findById(id)
+                    .orElseThrow();
+
+            model.addAttribute(
+                    "activePage",
+                    "equipos");
+
+            model.addAttribute(
+                    "equipo",
+                    equipo);
+
+            model.addAttribute(
+                    "equipos",
+                    equipoRepository.findAll());
+
+            model.addAttribute(
+                    "empresas",
+                    empresaService.listar());
+
+            return "admin/equipos";
+
+        } catch (Exception e) {
+
+            redirect.addFlashAttribute(
+                    "error",
+                    "Equipo no encontrado");
+
+            return "redirect:/admin/equipos";
+        }
+    }
+
+    @PostMapping("/equipos/inactivar/{id}")
+    public String inactivarEquipo(
+            @PathVariable Long id,
+            RedirectAttributes redirect) {
+
+        try {
+
+            Equipo equipo = equipoRepository
+                    .findById(id)
+                    .orElseThrow();
+
+            equipo.setEstado("INACTIVO");
+
+            equipoRepository.save(equipo);
+
+            redirect.addFlashAttribute(
+                    "exito",
+                    "Equipo inactivado correctamente.");
+
+        } catch (Exception e) {
+
+            redirect.addFlashAttribute(
+                    "error",
+                    "No fue posible inactivar el equipo.");
+        }
+
+        return "redirect:/admin/equipos";
+    }
+
+    @PostMapping("/equipos/guardar")
+    public String guardarEquipo(
+            @ModelAttribute Equipo equipo,
+            RedirectAttributes redirect) {
+
+        try {
+
+            if (equipo.getEstado() == null) {
+                equipo.setEstado("ACTIVO");
+            }
+
+            if (equipo.getIdEquipo() == null) {
+
+                if (equipoRepository.existsByIdentificador(
+                        equipo.getIdentificador())) {
+
+                    redirect.addFlashAttribute(
+                            "error",
+                            "Ya existe un equipo con ese identificador");
+
+                    return "redirect:/admin/equipos";
+                }
+
+                if (equipoRepository.existsByNumeroSerie(
+                        equipo.getNumeroSerie())) {
+
+                    redirect.addFlashAttribute(
+                            "error",
+                            "Ya existe un equipo con ese número de serie");
+
+                    return "redirect:/admin/equipos";
+                }
+            }
+
+            equipoRepository.save(equipo);
+
+            redirect.addFlashAttribute(
+                    "exito",
+                    "Equipo guardado correctamente");
+
+        } catch (Exception e) {
+
+            redirect.addFlashAttribute(
+                    "error",
+                    "Error al guardar equipo");
+        }
+
+        return "redirect:/admin/equipos";
+    }
 
     @GetMapping("/cursos")
     public String cursos(Model model) {
@@ -271,7 +407,6 @@ public class AdminController {
         return "admin/cursos";
     }
 
-
     @GetMapping("/inventario")
     public String inventario(Model model) {
 
@@ -279,7 +414,6 @@ public class AdminController {
 
         return "general/inventario";
     }
-
 
     @GetMapping("/cuenta")
     public String cuenta(Model model) {
