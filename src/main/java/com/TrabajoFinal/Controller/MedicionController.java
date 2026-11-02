@@ -7,6 +7,7 @@ package com.TrabajoFinal.Controller;
 import com.TrabajoFinal.Domain.Medicion;
 import com.TrabajoFinal.Domain.Usuario;
 import com.TrabajoFinal.Repository.EmpresaRepository;
+import com.TrabajoFinal.Repository.EquipoRepository;
 import com.TrabajoFinal.Repository.MedicionRepository;
 import com.TrabajoFinal.Repository.UsuarioRepository;
 import java.time.LocalDateTime;
@@ -32,25 +33,35 @@ public class MedicionController {
     private EmpresaRepository empresaRepository;
     @Autowired
     private UsuarioRepository usuarioRepository;
+    @Autowired
+    private EquipoRepository equipoRepository;
 
     @GetMapping(
             "")
     public String listado(Model model) {
+     
+       {
 
-        model.addAttribute("activePage", "mediciones");
+    model.addAttribute("activePage", "mediciones");
 
-        model.addAttribute(
-                "medicion",
-                new Medicion());
+            model.addAttribute(
+                    "medicion",
+                    new Medicion());
 
-        model.addAttribute(
-                "mediciones",
-                medicionRepository.findAll());
-        model.addAttribute(
-                "empresas",
-                empresaRepository.findAllByOrderByNombreAsc());
+            model.addAttribute(
+                    "mediciones",
+                    medicionRepository.findAll());
 
-        return "tecnico/mediciones";
+            model.addAttribute(
+                    "empresas",
+                    empresaRepository.findAllByOrderByNombreAsc());
+
+            model.addAttribute(
+                    "equipos",
+                    equipoRepository.findAll());
+
+            return "tecnico/mediciones";
+        }
     }
 
     @PostMapping(

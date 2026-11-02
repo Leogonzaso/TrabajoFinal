@@ -193,3 +193,66 @@ ADD COLUMN intentos_fallidos INT DEFAULT 0;
 
 ALTER TABLE usuario
 ADD COLUMN bloqueo_hasta DATETIME NULL;
+
+select * from medicion;
+
+
+ALTER TABLE certificado
+ADD COLUMN id_usuario_creador INT;
+
+ALTER TABLE certificado
+ADD CONSTRAINT fk_certificado_usuario
+FOREIGN KEY (id_usuario_creador)
+REFERENCES usuario(id_usuario);
+
+ALTER TABLE certificado
+ADD COLUMN fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP;
+
+SELECT *
+FROM certificado
+ORDER BY id_certificado DESC;
+
+
+CREATE TABLE equipo(
+    id_equipo INT AUTO_INCREMENT PRIMARY KEY,
+
+    id_empresa INT NOT NULL,
+
+    identificador VARCHAR(50) NOT NULL UNIQUE,
+
+    fabricante VARCHAR(100) NOT NULL,
+
+    modelo VARCHAR(100) NOT NULL,
+
+    numero_serie VARCHAR(100) NOT NULL UNIQUE,
+
+    ubicacion VARCHAR(150),
+
+    estado VARCHAR(20) DEFAULT 'ACTIVO',
+
+    FOREIGN KEY(id_empresa)
+        REFERENCES empresa(id_empresa)
+);
+
+INSERT INTO equipo
+(id_empresa, identificador, fabricante, modelo,
+ numero_serie, ubicacion, estado)
+VALUES
+(1,'EQ-001','Siemens','Multix Fusion',
+ 'SMX-44821','Radiología 1','ACTIVO'),
+
+(1,'EQ-002','GE','Senographe',
+ 'GES-11902','Mamografía','ACTIVO'),
+
+(2,'EQ-003','Philips','Ingenuity CT',
+ 'PHI-90021','Tomografía','ACTIVO');
+ 
+ ALTER TABLE medicion
+ADD COLUMN id_equipo INT;
+
+ALTER TABLE medicion
+ADD CONSTRAINT fk_medicion_equipo
+FOREIGN KEY (id_equipo)
+REFERENCES equipo(id_equipo);
+
+Select * from equipo;
