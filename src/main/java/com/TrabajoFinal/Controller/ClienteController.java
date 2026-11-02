@@ -8,11 +8,19 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.ui.Model;
+import com.TrabajoFinal.Repository.UsuarioRepository;
+import com.TrabajoFinal.Service.CertificadoService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
 
 @Controller
+@RequiredArgsConstructor
 @RequestMapping("/cliente")
 public class ClienteController {
 
+    private final CertificadoService certificadoService;
+    private final UsuarioRepository usuarioRepository;
+    
 @GetMapping("/inicio")
 public String inicio(Model model) {
 
@@ -40,10 +48,13 @@ public String tramites(Model model) {
 }
 
 @GetMapping("/certificados")
-public String certificados(Model model) {
-
+public String certificados(Model model, Authentication auth) {
+    var usuario = usuarioRepository.findByCorreo(auth.getName());
+    var certificados = certificadoService.getCertificados(usuario.getEmpresa());
+    model.addAttribute("certificados", certificados);
+    model.addAttribute("totalCertificados", certificados.size());
     model.addAttribute("activePage", "certificados");
-
+    
     return "cliente/certificados";
 }
 
