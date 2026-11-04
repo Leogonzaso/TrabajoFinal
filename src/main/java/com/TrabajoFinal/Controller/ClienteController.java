@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.TrabajoFinal.controller;
 
 import org.springframework.stereotype.Controller;
@@ -23,15 +19,18 @@ public class ClienteController {
     private final UsuarioRepository usuarioRepository;
     private final CursoConsultaService cursoConsultaService;
     
-@GetMapping("/inicio")
-public String inicio(Model model) {
-
-    model.addAttribute("activePage", "inicio");
-
-    return "cliente/inicio";
-
-}
-
+    @GetMapping("/inicio")
+    public String inicio(Model model, Authentication auth) {
+        var usuario = usuarioRepository.findByCorreo(auth.getName());
+        var certificados = certificadoService.getCertificados(usuario.getEmpresa());
+        var participantes = cursoConsultaService.listar(usuario.getEmpresa().getIdEmpresa(), null, null);
+        model.addAttribute("usuario", usuario);
+        model.addAttribute("totalCertificados", certificados.size());
+        model.addAttribute("totalParticipantes", participantes.size());
+        model.addAttribute("porVencer", cursoConsultaService.contar(participantes, "POR_VENCER"));
+        model.addAttribute("activePage", "inicio");
+        return "cliente/inicio";
+    }
 
 @GetMapping("/carrito")
 public String carrito(Model model) {
