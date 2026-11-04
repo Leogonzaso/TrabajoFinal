@@ -1,63 +1,77 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
 
-<head>
+    <head>
+        <meta charset="UTF-8">
+        <title>Cursos e historial</title>
+        <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+        <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.min.css}">
+        <link rel="stylesheet" th:href="@{/css/menu.css}">
+    </head>
 
-    <title>Cursos e Historial</title>
+    <body>
+        <div class="layout">
 
-    <link rel="stylesheet"
-          th:href="@{/css/menu.css}">
+            <aside>
+                <div th:replace="~{menus/sidebar-cliente :: sidebar}"></div>
+            </aside>
 
-</head>
+            <main>
+                <div th:replace="~{menus/header :: header}"></div>
 
-<body>
+                <div class="contenido">
 
-<div class="layout">
+                    <h1>Historial académico</h1>
+                    <p class="text-muted">Cursos y certificaciones del personal de tu empresa.</p>
 
-    <aside>
+                    <div class="card mb-4" style="max-width: 250px;">
+                        <div class="card-body">
+                            <h6 class="text-muted">Participantes</h6>
+                            <h2 th:text="${totalParticipantes}">0</h2>
+                            <small>Registrados en cursos</small>
+                        </div>
+                    </div>
 
-        <div th:replace="~{menus/sidebar-cliente :: sidebar}">
-        </div>
+                    <div class="card">
+                        <div class="card-body">
 
-    </aside>
+                            <div th:if="${participantes.isEmpty()}" class="alert alert-info">
+                                Tu empresa todavía no tiene participantes en cursos.
+                            </div>
 
-    <main>
+                            <table th:unless="${participantes.isEmpty()}" class="table table-striped table-hover">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Participante</th>
+                                        <th>Correo</th>
+                                        <th>Curso</th>
+                                        <th>Emisión</th>
+                                        <th>Vencimiento</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="v : ${participantes}">
+                                        <td th:text="${v.participante.nombreParticipante}"></td>
+                                        <td th:text="${v.participante.correo}"></td>
+                                        <td th:text="${v.participante.curso.descripcion}"></td>
+                                        <td th:text="${v.participante.fechaEmision}"></td>
+                                        <td th:text="${v.vencimiento}"></td>
+                                        <td>
+                                            <span class="badge" th:classappend="'bg-' + ${v.estadoColor}"
+                                                  th:text="${v.estadoTexto}"></span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
 
-        <div th:replace="~{menus/header :: header}">
-        </div>
+                        </div>
+                    </div>
 
-        <div class="contenido">
-
-            <h1>Cursos e Historial</h1>
-
-            <p>
-                Consulte los cursos matriculados y completados.
-            </p>
-
-            <div class="card-list">
-
-                <div class="card-curso">
-                    <h3>Protección Radiológica</h3>
-                    <p>Estado: Completado</p>
                 </div>
-
-                <div class="card-curso">
-                    <h3>Dosimetría Personal</h3>
-                    <p>Estado: En progreso</p>
-                </div>
-
-                <div class="card-curso">
-                    <h3>Seguridad Nuclear</h3>
-                    <p>Estado: Pendiente</p>
-                </div>
-
-            </div>
+            </main>
 
         </div>
-
-    </main>
-
-</div>
-
-</body>
+        <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+    </body>
 </html>
