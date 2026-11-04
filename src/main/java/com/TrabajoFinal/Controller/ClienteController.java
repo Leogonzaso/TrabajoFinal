@@ -13,6 +13,8 @@ import com.TrabajoFinal.Service.CotizacionService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import com.TrabajoFinal.Service.CursoService;
+
 
 @Controller
 @RequiredArgsConstructor
@@ -23,6 +25,8 @@ public class ClienteController {
     private final UsuarioRepository usuarioRepository;
     private final CursoConsultaService cursoConsultaService;
     private final CotizacionService cotizacionService;
+    private final CursoService cursoService;
+    
     
     @GetMapping("/inicio")
     public String inicio(Model model, Authentication auth) {
@@ -65,15 +69,35 @@ public String certificados(Model model, Authentication auth) {
 }
 
     @GetMapping("/cursos")
-    public String cursos(Model model, Authentication auth) {
-        var usuario = usuarioRepository.findByCorreo(auth.getName());
-        var participantes = cursoConsultaService.listar(usuario.getEmpresa().getIdEmpresa(), null, null);
-        model.addAttribute("participantes", participantes);
-        model.addAttribute("totalParticipantes", participantes.size());
-        model.addAttribute("activePage", "cursos");
-        return "cliente/cursos";
+public String cursos(@RequestParam(required = false) Long idCurso,
+        @RequestParam(required = false) String estado,
+        Model model, Authentication auth) {
+    var usuario = usuarioRepository.findByCorreo(auth.getName());
+    var participantes = cursoConsultaService.listar(usuario.getEmpresa().getIdEmpresa(), idCurso, estado);
+    model.addAttribute("participantes", participantes);
+    model.addAttribute("totalParticipantes", participantes.size());
+    model.addAttribute("cursosEmpresa", cursoService.getCursosPorEmpresa(usuario.getEmpresa()));
+    model.addAttribute("idCursoSel", idCurso);
+    model.addAttribute("estadoSel", estado);
+    model.addAttribute("activePage", "cursos");
+    return "cliente/cursos";
 }
 
+    @GetMapping("/cursos/reporte")
+public String reporteCursos(@RequestParam(required = false) Long idCurso,
+        @RequestParam(required = false) String estado,
+        Model model, Authentication auth) {
+    
+    var usuario = usuarioRepository.findByCorreo(auth.getName());
+    var participantes = cursoConsultaService.listar(usuario.getEmpresa().getIdEmpresa(), idCurso, estado);
+    model.addAttribute("usuario", usuario);
+    model.addAttribute("participantes", participantes);
+    model.addAttribute("vigentes", cursoConsultaService.contar(participantes, "VIGENTE"));
+    model.addAttribute("porVencer", cursoConsultaService.contar(participantes, "POR_VENCER"));
+    model.addAttribute("vencidos", cursoConsultaService.contar(participantes, "VENCIDO"));
+    model.addAttribute("fechaGenerado", java.time.LocalDate.now());
+    return "cliente/reporte-historial";
+}
 
 @GetMapping("/reservas")
 public String reservas(Model model) {

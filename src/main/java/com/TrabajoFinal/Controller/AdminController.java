@@ -399,13 +399,14 @@ public class AdminController {
         return "redirect:/admin/equipos";
     }
 
-    @GetMapping("/cursos")
-    public String cursos(Model model) {
-
-        model.addAttribute("activePage", "cursos");
-
-        return "admin/cursos";
-    }
+    //    @GetMapping("/cursos")
+//    public String cursos(Model model) {
+//
+//        model.addAttribute("activePage", "cursos");
+//
+//        return "admin/cursos";
+//    }
+    
 
     @GetMapping("/inventario")
     public String inventario(Model model) {

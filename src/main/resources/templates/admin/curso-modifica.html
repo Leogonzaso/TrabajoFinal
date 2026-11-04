@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Modificar curso</title>
+        <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+        <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.min.css}">
+        <link rel="stylesheet" th:href="@{/css/menu.css}">
+    </head>
+
+    <body>
+        <div class="layout">
+
+            <aside>
+                <div th:replace="~{menus/sidebar-admin :: sidebar}"></div>
+            </aside>
+
+            <main>
+                <div th:replace="~{menus/header :: header}"></div>
+
+                <div class="contenido">
+
+                    <h1>Modificar curso</h1>
+                    <p class="text-muted" th:text="'Curso #' + ${curso.idCurso}"></p>
+
+                    <div class="card" style="max-width: 700px;">
+                        <div class="card-body">
+                            <form th:action="@{/admin/cursos/guardar}" method="post">
+
+                                <input type="hidden" name="idCurso" th:value="${curso.idCurso}">
+
+                                <div class="mb-3">
+                                    <label class="form-label">Descripción</label>
+                                    <input type="text" name="descripcion" class="form-control" maxlength="200"
+                                           th:value="${curso.descripcion}" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Empresa</label>
+                                    <select name="empresa.idEmpresa" class="form-select" required>
+                                        <option th:each="e : ${empresas}" th:value="${e.idEmpresa}" th:text="${e.nombre}"
+                                                th:selected="${curso.empresa != null and e.idEmpresa == curso.empresa.idEmpresa}"></option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Responsable</label>
+                                    <select name="responsable.idUsuario" class="form-select" required>
+                                        <option th:each="u : ${usuarios}" th:value="${u.idUsuario}" th:text="${u.nombre}"
+                                                th:selected="${curso.responsable != null and u.idUsuario == curso.responsable.idUsuario}"></option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Vigencia (meses)</label>
+                                    <input type="number" name="vigenciaMeses" class="form-control" min="1"
+                                           th:value="${curso.vigenciaMeses}" required>
+                                </div>
+
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-check"></i> Guardar cambios
+                                </button>
+                                <a th:href="@{/admin/cursos}" class="btn btn-secondary">Volver</a>
+
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+
+        </div>
+        <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+    </body>
+</html>
