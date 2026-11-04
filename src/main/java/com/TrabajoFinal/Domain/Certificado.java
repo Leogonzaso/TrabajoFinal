@@ -3,6 +3,8 @@ package com.TrabajoFinal.Domain;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import lombok.Data;
+//para la fecha de creacion de certificado
+import java.time.LocalDateTime;
 
 @Data
 @Entity
@@ -46,5 +48,12 @@ public class Certificado {
 
     public boolean isPendiente() {
         return PENDIENTE.equals(estado);
+
     }
+    @ManyToOne
+    @JoinColumn(name = "id_usuario_creador")
+    private Usuario usuarioCreador;
+
+    @Column(name = "fecha_creacion")
+    private LocalDateTime fechaCreacion;
 }
