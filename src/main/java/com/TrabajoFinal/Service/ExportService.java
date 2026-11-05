@@ -36,6 +36,7 @@ public class ExportService {
     private static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final DateTimeFormatter FECHA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
+    // Mismas columnas para el PDF y el Excel
     private static final String[] COLUMNAS = {
         "Código", "Producto", "Categoría", "Ubicación", "Stock",
         "Mínimo", "Entradas", "Salidas", "Nivel"
@@ -44,6 +45,7 @@ public class ExportService {
     /* ============================ EXCEL ============================ */
 
     public byte[] excel(ReporteInventario reporte) throws IOException {
+        // try-with-resources para que el libro y el stream se cierren solos
         try (Workbook libro = new XSSFWorkbook();
                 ByteArrayOutputStream salida = new ByteArrayOutputStream()) {
 
@@ -52,6 +54,7 @@ public class ExportService {
             org.apache.poi.ss.usermodel.Font negrita = libro.createFont();
             negrita.setBold(true);
 
+            // ---- Estilos de las celdas ----
             CellStyle titulo = libro.createCellStyle();
             org.apache.poi.ss.usermodel.Font fuenteTitulo = libro.createFont();
             fuenteTitulo.setBold(true);
@@ -66,10 +69,12 @@ public class ExportService {
             encabezado.setFillForegroundColor(IndexedColors.GREY_80_PERCENT.getIndex());
             encabezado.setFillPattern(FillPatternType.SOLID_FOREGROUND);
 
+            // Colores tipo semáforo para la columna Nivel
             CellStyle critico = estiloRelleno(libro, IndexedColors.ROSE);
             CellStyle bajo = estiloRelleno(libro, IndexedColors.LIGHT_YELLOW);
             CellStyle optimo = estiloRelleno(libro, IndexedColors.LIGHT_GREEN);
 
+            // r lleva el número de fila donde vamos escribiendo
             int r = 0;
             Row filaTitulo = hoja.createRow(r++);
             Cell celdaTitulo = filaTitulo.createCell(0);
@@ -87,6 +92,7 @@ public class ExportService {
             metricas.createCell(4).setCellValue("Óptimos: " + reporte.getOptimos());
             r++;
 
+            // Encabezados de la tabla
             Row cabecera = hoja.createRow(r++);
             for (int i = 0; i < COLUMNAS.length; i++) {
                 Cell c = cabecera.createCell(i);
@@ -94,6 +100,7 @@ public class ExportService {
                 c.setCellStyle(encabezado);
             }
 
+            // Una fila de Excel por cada producto del reporte
             for (FilaInventario fila : reporte.getFilas()) {
                 Producto p = fila.getProducto();
                 Row row = hoja.createRow(r++);
@@ -119,6 +126,7 @@ public class ExportService {
                 }
             }
 
+            // Ajusta el ancho de cada columna al contenido
             for (int i = 0; i < COLUMNAS.length; i++) {
                 hoja.autoSizeColumn(i);
             }
@@ -139,10 +147,12 @@ public class ExportService {
 
     public byte[] pdf(ReporteInventario reporte) {
         ByteArrayOutputStream salida = new ByteArrayOutputStream();
+        // Hoja A4 horizontal (rotate) porque la tabla tiene muchas columnas
         Document documento = new Document(PageSize.A4.rotate(), 36, 36, 36, 36);
         PdfWriter.getInstance(documento, salida);
         documento.open();
 
+        // Fuentes del documento
         Font fTitulo = new Font(Font.HELVETICA, 16, Font.BOLD, new Color(34, 34, 34));
         Font fSub = new Font(Font.HELVETICA, 10, Font.NORMAL, new Color(100, 100, 100));
         Font fEncabezado = new Font(Font.HELVETICA, 9, Font.BOLD, Color.WHITE);
@@ -159,6 +169,7 @@ public class ExportService {
                 + "    Óptimos: " + reporte.getOptimos(), fSub));
         documento.add(new Paragraph(" "));
 
+        // Tabla con una columna por cada elemento de COLUMNAS
         PdfPTable tabla = new PdfPTable(COLUMNAS.length);
         tabla.setWidthPercentage(100);
         tabla.setWidths(new float[]{1.1f, 2.6f, 1.6f, 1.8f, 0.8f, 0.8f, 0.9f, 0.9f, 1.2f});
@@ -181,6 +192,7 @@ public class ExportService {
             tabla.addCell(celda(String.valueOf(fila.getEntradas()), fCelda, null));
             tabla.addCell(celda(String.valueOf(fila.getSalidas()), fCelda, null));
 
+            // La celda del nivel se pinta según el color del semáforo
             Color fondo;
             switch (fila.getNivel()) {
                 case "CRITICO":

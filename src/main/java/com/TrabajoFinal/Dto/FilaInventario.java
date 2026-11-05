@@ -21,6 +21,7 @@ public class FilaInventario {
 
     private final int salidas;
 
+    // Texto bonito para mostrar en la tabla
     public String getNivelTexto() {
         switch (nivel) {
             case "CRITICO":
@@ -32,6 +33,7 @@ public class FilaInventario {
         }
     }
 
+    // Color de Bootstrap según el nivel (danger = rojo, warning = amarillo, success = verde)
     public String getNivelColor() {
         switch (nivel) {
             case "CRITICO":

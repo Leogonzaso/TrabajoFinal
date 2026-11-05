@@ -23,6 +23,7 @@ public class Medicion {
     @JoinColumn(name = "id_empresa")
     private Empresa empresa;
 
+    // Técnico que hizo la medición
     @ManyToOne
     @JoinColumn(name = "id_tecnico")
     private Usuario tecnico;
@@ -37,6 +38,7 @@ public class Medicion {
     @Column(name = "numero_serie")
     private String numeroSerie;
 
+    // Valores técnicos medidos en el equipo
     @Column(name = "kvp")
     private BigDecimal kvp;
 

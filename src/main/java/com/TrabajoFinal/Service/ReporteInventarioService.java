@@ -41,19 +41,23 @@ public class ReporteInventarioService {
     @Transactional(readOnly = true)
     public ReporteInventario generar(FiltroInventario filtro) {
 
+        // Si el usuario no escoge fechas, se toman los últimos 30 días
         LocalDate hasta = filtro.getHasta() != null ? filtro.getHasta() : LocalDate.now();
         LocalDate desde = filtro.getDesde() != null
                 ? filtro.getDesde()
                 : hasta.minusDays(DIAS_PERIODO_DEFECTO);
 
-        // Rotación: entradas y salidas por producto dentro del periodo
+        // Rotación: entradas y salidas por producto dentro del periodo.
+        // El mapa guarda idProducto -> [entradas, salidas]
         Map<Long, int[]> rotacion = new HashMap<>();
         List<MovInventario> movimientos = movInventarioRepository.findByFechaMovimientoBetween(
+                // plusDays(1) para que incluya todo el día "hasta"
                 desde.atStartOfDay(), hasta.plusDays(1).atStartOfDay());
         for (MovInventario mov : movimientos) {
             if (mov.getProducto() == null || mov.getCantidad() == null) {
                 continue;
             }
+            // Si el producto todavía no está en el mapa se crea con [0, 0]
             int[] totales = rotacion.computeIfAbsent(
                     mov.getProducto().getIdProducto(), k -> new int[2]);
             if (MovInventario.ENTRADA.equalsIgnoreCase(mov.getTipoMovimiento())) {
@@ -63,6 +67,7 @@ public class ReporteInventarioService {
             }
         }
 
+        // Variables para las métricas de arriba del reporte
         List<FilaInventario> filas = new ArrayList<>();
         long criticos = 0;
         long bajos = 0;
@@ -71,10 +76,12 @@ public class ReporteInventarioService {
         BigDecimal valor = BigDecimal.ZERO;
 
         for (Producto p : productoRepository.findAllConItem()) {
+            // Se salta el producto si no cumple categoría, ubicación o fechas
             if (!cumpleFiltros(p, filtro)) {
                 continue;
             }
             String nivel = calcularNivel(p);
+            // El filtro de nivel se aplica después porque primero hay que calcularlo
             if (filtro.tieneTexto(filtro.getNivel()) && !filtro.getNivel().equals(nivel)) {
                 continue;
             }
@@ -93,6 +100,7 @@ public class ReporteInventarioService {
                     optimos++;
             }
 
+            // Valor del inventario = precio del item * unidades en stock
             int stock = valorSeguro(p.getStockActual());
             unidades += stock;
             if (p.getItem().getPrecio() != null) {
@@ -130,6 +138,7 @@ public class ReporteInventarioService {
         int stock = valorSeguro(p.getStockActual());
         int minimo = valorSeguro(p.getStockMinimo());
 
+        // Primero se revisa crítico, luego bajo; si no entra en ninguno es óptimo
         if (stock <= minimo || stock <= UMBRAL_CRITICO) {
             return "CRITICO";
         }
@@ -151,6 +160,7 @@ public class ReporteInventarioService {
                 && !f.getUbicacion().equals(p.getUbicacion())) {
             return false;
         }
+        // Filtro de fechas sobre la última actualización del producto
         LocalDateTime act = p.getFechaActualizacion();
         if (f.getDesde() != null && act != null && act.toLocalDate().isBefore(f.getDesde())) {
             return false;
@@ -161,6 +171,7 @@ public class ReporteInventarioService {
         return true;
     }
 
+    // Evita NullPointerException si en la BD el stock viene null
     private int valorSeguro(Integer valor) {
         return valor == null ? 0 : valor;
     }

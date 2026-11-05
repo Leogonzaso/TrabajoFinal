@@ -3,6 +3,7 @@ package com.TrabajoFinal.Domain;
 import jakarta.persistence.*;
 import lombok.Data;
 
+// Curso de capacitación asignado a una empresa
 @Data
 @Entity
 @Table(name = "curso")
@@ -24,6 +25,7 @@ public class Curso {
     @Column(name = "descripcion")
     private String descripcion;
 
+    // Cuántos meses dura vigente el curso desde que se emite
     @Column(name = "vigencia_meses")
     private Integer vigenciaMeses;
 }

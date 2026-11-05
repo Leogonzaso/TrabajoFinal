@@ -3,6 +3,7 @@ package com.TrabajoFinal.Domain;
 import jakarta.persistence.*;
 import lombok.Data;
 
+// Empresa cliente (clínica u hospital)
 @Data
 @Entity
 @Table(name = "empresa")
