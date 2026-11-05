@@ -6,5 +6,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface EmpresaRepository extends JpaRepository<Empresa, Long> {
 
+    // Empresas en orden alfabético para los combos
     List<Empresa> findAllByOrderByNombreAsc();
 }

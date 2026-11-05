@@ -48,6 +48,7 @@ public class ReporteInventario {
         return 100 - getPorcentajeCriticos() - getPorcentajeBajos();
     }
 
+    // Porcentaje sobre el total de productos, para la barra de distribución
     private int porcentaje(long cantidad) {
         if (filas.isEmpty()) {
             return 0;

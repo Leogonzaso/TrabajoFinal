@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import lombok.Data;
 
+// Entradas y salidas de inventario, se usan para la rotación del reporte
 @Data
 @Entity
 @Table(name = "mov_inventario")

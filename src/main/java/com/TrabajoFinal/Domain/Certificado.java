@@ -9,6 +9,7 @@ import lombok.Data;
 @Table(name = "certificado")
 public class Certificado {
 
+    // Estados posibles del certificado (columna estado)
     public static final String PENDIENTE = "PENDIENTE";
     public static final String APROBADO = "APROBADO";
     public static final String RECHAZADO = "RECHAZADO";
@@ -18,6 +19,7 @@ public class Certificado {
     @Column(name = "id_certificado")
     private Long idCertificado;
 
+    // Empresa cliente dueña del equipo
     @ManyToOne
     @JoinColumn(name = "id_empresa")
     private Empresa empresa;
@@ -40,10 +42,12 @@ public class Certificado {
     @Column(name = "estado")
     private String estado;
 
+    // Medición del técnico en la que se basa el certificado
     @ManyToOne
     @JoinColumn(name = "id_medicion")
     private Medicion medicion;
 
+    // Método de ayuda para las vistas: ${c.pendiente}
     public boolean isPendiente() {
         return PENDIENTE.equals(estado);
     }

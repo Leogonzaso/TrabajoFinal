@@ -24,6 +24,7 @@ public class FiltroInventario {
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate hasta;
 
+    // true si el filtro trae algo escrito (no null y no vacío)
     public boolean tieneTexto(String valor) {
         return valor != null && !valor.isBlank();
     }

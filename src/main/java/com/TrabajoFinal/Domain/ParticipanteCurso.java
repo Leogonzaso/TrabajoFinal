@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 import lombok.Data;
 
+// Persona que llevó un curso, con sus fechas de emisión y vencimiento
 @Data
 @Entity
 @Table(name = "participante_curso")
