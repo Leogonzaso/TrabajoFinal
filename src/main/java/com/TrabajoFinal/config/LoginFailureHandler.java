@@ -70,7 +70,6 @@ public class LoginFailureHandler
             usuarioRepository.save(usuario);
         }
 
-        System.out.println("REDIRIGIENDO A LOGIN");
 
         response.sendRedirect(
                 request.getContextPath()

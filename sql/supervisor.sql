@@ -5,17 +5,13 @@
 --  HU-017 Reportes de inventario
 --  + Consulta de cursos y vencimientos (solo lectura)
 --
---  Ejecutar UNA sola vez sobre la BD "radiationgroup", DESPUÉS del
---  script base de Leo (rol, empresa, usuario, certificado, item,
---  producto, mov_inventario, curso, participante_curso).
+
 -- =====================================================================
 
 SET SQL_SAFE_UPDATES = 0;
 
 -- ---------------------------------------------------------------------
--- 1. MEDICION  (valores técnicos del equipo de rayos X - HU-009)
---    Propuesta para que el módulo Técnico la use. Si el compañero ya
---    tiene su propia tabla, se ajusta el FK de certificado.id_medicion.
+-- 1. MEDICION  
 -- ---------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS medicion(
     id_medicion INT AUTO_INCREMENT PRIMARY KEY,
@@ -44,14 +40,13 @@ ALTER TABLE certificado
         FOREIGN KEY(id_medicion) REFERENCES medicion(id_medicion);
 
 -- ---------------------------------------------------------------------
--- 3. APROBACION_CERTIFICADO: comentario del supervisor
+-- 3. APROBACION_CERTIFICADO: 
 -- ---------------------------------------------------------------------
 ALTER TABLE aprobacion_certificado
     ADD COLUMN comentario VARCHAR(500);
 
 -- ---------------------------------------------------------------------
--- 4. HISTORIAL_CERTIFICADO (auditoría - viene del diagrama ER)
--- ---------------------------------------------------------------------
+-- 4. HISTORIAL_CERTIFICADO -- ---------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS historial_certificado(
     id_historial_certificado INT AUTO_INCREMENT PRIMARY KEY,
     id_certificado INT NOT NULL,
@@ -64,8 +59,7 @@ CREATE TABLE IF NOT EXISTS historial_certificado(
 );
 
 -- ---------------------------------------------------------------------
--- 5. INVENTARIO: categoría y ubicación para los filtros del reporte
--- ---------------------------------------------------------------------
+-- 5. INVENTARIO: -- ---------------------------------------------------------------------
 ALTER TABLE item
     ADD COLUMN categoria VARCHAR(50);
 
