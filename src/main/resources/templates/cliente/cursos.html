@@ -23,6 +23,40 @@
 
                     <h1>Historial académico</h1>
                     <p class="text-muted">Cursos y certificaciones del personal de tu empresa.</p>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <form th:action="@{/cliente/cursos}" method="get" class="row">
+                                <div class="col-md-4 mb-2">
+                                    <label class="form-label">Curso</label>
+                                    <select name="idCurso" class="form-select">
+                                        <option value="">Todos</option>
+                                        <option th:each="c : ${cursosEmpresa}" th:value="${c.idCurso}"
+                                                th:text="${c.descripcion}"
+                                                th:selected="${c.idCurso == idCursoSel}"></option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 mb-2">
+                                    <label class="form-label">Estado</label>
+                                    <select name="estado" class="form-select">
+                                        <option value="">Todos</option>
+                                        <option value="VIGENTE" th:selected="${estadoSel == 'VIGENTE'}">Vigente</option>
+                                        <option value="POR_VENCER" th:selected="${estadoSel == 'POR_VENCER'}">Por vencer</option>
+                                        <option value="VENCIDO" th:selected="${estadoSel == 'VENCIDO'}">Vencido</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-5 mb-2 d-flex align-items-end gap-2">
+                                    <button type="submit" class="btn btn-dark">
+                                        <i class="fas fa-filter"></i> Aplicar filtros
+                                    </button>
+                                    <a th:href="@{/cliente/cursos}" class="btn btn-outline-secondary">Limpiar</a>
+                                    <a th:href="@{/cliente/cursos/reporte(idCurso=${idCursoSel},estado=${estadoSel})}"
+                                       class="btn btn-outline-dark">
+                                        <i class="fas fa-file-pdf"></i> Ver reporte PDF
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
 
                     <div class="card mb-4" style="max-width: 250px;">
                         <div class="card-body">

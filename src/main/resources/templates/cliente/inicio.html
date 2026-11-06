@@ -1,44 +1,78 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+    
+        <head>
+            <meta charset="UTF-8">
+            <title>Resumen</title>
+            <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+            <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.min.css}">
+            <link rel="stylesheet" th:href="@{/css/menu.css}">
+        </head>
 
-    <head>
+        <body>
+            <div class="layout">
 
-        <title>Cliente</title>
+                <aside>
+                    <div th:replace="~{menus/sidebar-cliente :: sidebar}"></div>
+                </aside>
 
-        <link rel="stylesheet"
-              th:href="@{/css/menu.css}">
+                <main>
+                    <div th:replace="~{menus/header :: header}"></div>
 
-    </head>
+                    <div class="contenido">
 
-    <body>
+                        <h1 th:text="'Hola, ' + ${usuario.nombre}">Hola</h1>
+                        <p class="text-muted" th:text="${usuario.empresa.nombre} + ' · Tu formación y certificación, en un solo lugar.'"></p>
 
-        <div class="layout">
+                        <div class="alert alert-warning" th:if="${porVencer > 0}">
+                            <i class="fas fa-triangle-exclamation"></i>
+                            Tienes <strong th:text="${porVencer}">0</strong> certificación(es) por vencer en los próximos 6 meses.
+                            Planifica la renovación con anticipación.
+                        </div>
 
-            <aside>
+                        <div class="row">
 
-                <div th:replace="~{menus/sidebar-cliente :: sidebar}">
-                </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h6 class="text-muted">Certificados</h6>
+                                        <h2 th:text="${totalCertificados}">0</h2>
+                                        <p>Aprobados y disponibles</p>
+                                        <a th:href="@{/cliente/certificados}" class="btn btn-dark btn-sm">Ver certificados</a>
+                                    </div>
+                                </div>
+                            </div>
 
-            </aside>
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h6 class="text-muted">Cursos</h6>
+                                        <h2 th:text="${totalParticipantes}">0</h2>
+                                        <p>Participantes registrados</p>
+                                        <a th:href="@{/cliente/cursos}" class="btn btn-dark btn-sm">Ver historial académico</a>
+                                    </div>
+                                </div>
+                            </div>
 
-            <main>
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h6 class="text-muted">Por vencer</h6>
+                                        <h2 th:text="${porVencer}">0</h2>
+                                        <p>En los próximos 6 meses</p>
+                                        <a th:href="@{/cliente/cursos}" class="btn btn-outline-dark btn-sm">Revisar vigencias</a>
+                                    </div>
+                                </div>
+                            </div>
 
-                <div th:replace="~{menus/header :: header}">
-                </div>
+                        </div>
 
-                <div class="contenido">
+                        <p class="text-muted small mt-3" th:text="'Solo ves los datos y documentos de ' + ${usuario.empresa.nombre} + '.'"></p>
 
-                    <h1>Hola María</h1>
+                    </div>
+                </main>
 
-                    <p>
-                        Aquí puedes ver lo más importante de Clínica Central.
-                    </p>
-
-                </div>
-
-            </main>
-
-        </div>
-
-    </body>
-</html>
+            </div>
+            <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+        </body>
+    </html>

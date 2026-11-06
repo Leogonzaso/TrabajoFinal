@@ -4,10 +4,7 @@
  */
 package com.TrabajoFinal.Controller;
 
-/*
- *
- * @author leogo
- */
+
 import com.TrabajoFinal.Domain.Certificado;
 import com.TrabajoFinal.Domain.Medicion;
 import com.TrabajoFinal.Domain.Usuario;

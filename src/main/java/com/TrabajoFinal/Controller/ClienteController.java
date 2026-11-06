@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.TrabajoFinal.controller;
 
 import org.springframework.stereotype.Controller;
@@ -13,6 +9,12 @@ import com.TrabajoFinal.Service.CertificadoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
 import com.TrabajoFinal.Service.CursoConsultaService;
+import com.TrabajoFinal.Service.CotizacionService;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import com.TrabajoFinal.Service.CursoService;
+
 
 @Controller
 @RequiredArgsConstructor
@@ -22,16 +24,22 @@ public class ClienteController {
     private final CertificadoService certificadoService;
     private final UsuarioRepository usuarioRepository;
     private final CursoConsultaService cursoConsultaService;
+    private final CotizacionService cotizacionService;
+    private final CursoService cursoService;
     
-@GetMapping("/inicio")
-public String inicio(Model model) {
-
-    model.addAttribute("activePage", "inicio");
-
-    return "cliente/inicio";
-
-}
-
+    
+    @GetMapping("/inicio")
+    public String inicio(Model model, Authentication auth) {
+        var usuario = usuarioRepository.findByCorreo(auth.getName());
+        var certificados = certificadoService.getCertificados(usuario.getEmpresa());
+        var participantes = cursoConsultaService.listar(usuario.getEmpresa().getIdEmpresa(), null, null);
+        model.addAttribute("usuario", usuario);
+        model.addAttribute("totalCertificados", certificados.size());
+        model.addAttribute("totalParticipantes", participantes.size());
+        model.addAttribute("porVencer", cursoConsultaService.contar(participantes, "POR_VENCER"));
+        model.addAttribute("activePage", "inicio");
+        return "cliente/inicio";
+    }
 
 @GetMapping("/carrito")
 public String carrito(Model model) {
@@ -61,15 +69,35 @@ public String certificados(Model model, Authentication auth) {
 }
 
     @GetMapping("/cursos")
-    public String cursos(Model model, Authentication auth) {
-        var usuario = usuarioRepository.findByCorreo(auth.getName());
-        var participantes = cursoConsultaService.listar(usuario.getEmpresa().getIdEmpresa(), null, null);
-        model.addAttribute("participantes", participantes);
-        model.addAttribute("totalParticipantes", participantes.size());
-        model.addAttribute("activePage", "cursos");
-        return "cliente/cursos";
+public String cursos(@RequestParam(required = false) Long idCurso,
+        @RequestParam(required = false) String estado,
+        Model model, Authentication auth) {
+    var usuario = usuarioRepository.findByCorreo(auth.getName());
+    var participantes = cursoConsultaService.listar(usuario.getEmpresa().getIdEmpresa(), idCurso, estado);
+    model.addAttribute("participantes", participantes);
+    model.addAttribute("totalParticipantes", participantes.size());
+    model.addAttribute("cursosEmpresa", cursoService.getCursosPorEmpresa(usuario.getEmpresa()));
+    model.addAttribute("idCursoSel", idCurso);
+    model.addAttribute("estadoSel", estado);
+    model.addAttribute("activePage", "cursos");
+    return "cliente/cursos";
 }
 
+    @GetMapping("/cursos/reporte")
+public String reporteCursos(@RequestParam(required = false) Long idCurso,
+        @RequestParam(required = false) String estado,
+        Model model, Authentication auth) {
+    
+    var usuario = usuarioRepository.findByCorreo(auth.getName());
+    var participantes = cursoConsultaService.listar(usuario.getEmpresa().getIdEmpresa(), idCurso, estado);
+    model.addAttribute("usuario", usuario);
+    model.addAttribute("participantes", participantes);
+    model.addAttribute("vigentes", cursoConsultaService.contar(participantes, "VIGENTE"));
+    model.addAttribute("porVencer", cursoConsultaService.contar(participantes, "POR_VENCER"));
+    model.addAttribute("vencidos", cursoConsultaService.contar(participantes, "VENCIDO"));
+    model.addAttribute("fechaGenerado", java.time.LocalDate.now());
+    return "cliente/reporte-historial";
+}
 
 @GetMapping("/reservas")
 public String reservas(Model model) {
@@ -87,5 +115,53 @@ public String cuenta(Model model){
     return "general/cuenta";
 }
 
+    @GetMapping("/cotizaciones")
+    public String cotizaciones(Model model, Authentication auth) {
+        var usuario = usuarioRepository.findByCorreo(auth.getName());
+        var cotizaciones = cotizacionService.getCotizaciones(usuario.getEmpresa());
+        model.addAttribute("cotizaciones", cotizaciones);
+        model.addAttribute("totalCotizaciones", cotizaciones.size());
+        model.addAttribute("servicios", cotizacionService.getServicios());
+        model.addAttribute("activePage", "cotizaciones");
+        return "cliente/cotizaciones";
+    }
 
+    @PostMapping("/cotizaciones/guardar")
+    public String guardarCotizacion(@RequestParam Long idItem, @RequestParam Integer cantidad,
+            Authentication auth, RedirectAttributes redirectAttributes) {
+        var usuario = usuarioRepository.findByCorreo(auth.getName());
+        if (cantidad == null || cantidad < 1) {
+            redirectAttributes.addFlashAttribute("error", "La cantidad debe ser mayor a 0.");
+        } else {
+            cotizacionService.save(usuario.getEmpresa(), idItem, cantidad);
+            redirectAttributes.addFlashAttribute("exito", "Solicitud de cotización enviada.");
+        }
+        return "redirect:/cliente/cotizaciones";
+    }
+
+    @PostMapping("/cotizaciones/estado")
+    public String cambiarEstadoCotizacion(@RequestParam Long idCotizacion, @RequestParam String estado,
+            Authentication auth, RedirectAttributes redirectAttributes) {
+        var usuario = usuarioRepository.findByCorreo(auth.getName());
+        if (estado.equals("ACEPTADA") || estado.equals("RECHAZADA")) {
+            cotizacionService.cambiarEstado(idCotizacion, estado, usuario.getEmpresa());
+            redirectAttributes.addFlashAttribute("exito", "Tu decisión quedó registrada.");
+        } else {
+            redirectAttributes.addFlashAttribute("error", "Estado no válido.");
+        }
+        return "redirect:/cliente/cotizaciones";
+    }
+
+    @PostMapping("/cotizaciones/eliminar")
+    public String eliminarCotizacion(@RequestParam Long idCotizacion,
+            Authentication auth, RedirectAttributes redirectAttributes) {
+        var usuario = usuarioRepository.findByCorreo(auth.getName());
+        try {
+            cotizacionService.delete(idCotizacion, usuario.getEmpresa());
+            redirectAttributes.addFlashAttribute("exito", "Cotización cancelada.");
+        } catch (IllegalStateException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/cliente/cotizaciones";
+    }
 }

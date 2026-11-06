@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Reporte de historial académico</title>
+        <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+        <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.min.css}">
+    </head>
+
+    <body class="bg-white">
+        <div class="container py-4">
+
+            <div class="d-print-none mb-4 d-flex gap-2">
+                <a th:href="@{/cliente/cursos}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Volver al historial
+                </a>
+                <button type="button" class="btn btn-dark" onclick="window.print()">
+                    <i class="fas fa-file-pdf"></i> Descargar PDF
+                </button>
+            </div>
+
+            <div class="border-bottom pb-3 mb-4">
+                <h3 class="mb-0">RADIATION GROUP INTERNACIONAL</h3>
+                <h4 class="text-muted">Reporte de historial académico</h4>
+                <p class="mb-0">
+                    <strong>Empresa:</strong> <span th:text="${usuario.empresa.nombre}"></span> ·
+                    <strong>Solicitado por:</strong> <span th:text="${usuario.nombre}"></span> ·
+                    <strong>Generado:</strong> <span th:text="${fechaGenerado}"></span>
+                </p>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h6>Vigentes</h6>
+                            <h3 class="text-success" th:text="${vigentes}">0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h6>Por vencer</h6>
+                            <h3 class="text-warning" th:text="${porVencer}">0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h6>Vencidos</h6>
+                            <h3 class="text-danger" th:text="${vencidos}">0</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Participante</th>
+                        <th>Correo</th>
+                        <th>Curso</th>
+                        <th>Emisión</th>
+                        <th>Vencimiento</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="v : ${participantes}">
+                        <td th:text="${v.participante.nombreParticipante}"></td>
+                        <td th:text="${v.participante.correo}"></td>
+                        <td th:text="${v.participante.curso.descripcion}"></td>
+                        <td th:text="${v.participante.fechaEmision}"></td>
+                        <td th:text="${v.vencimiento}"></td>
+                        <td th:text="${v.estadoTexto}"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="text-muted small mt-4">
+                Vigencia de 2 años desde la emisión. Alerta a 6 meses del vencimiento.<br>
+                Firma digital: vista de demostración · Sin validez oficial.
+            </p>
+
+        </div>
+    </body>
+</html>
