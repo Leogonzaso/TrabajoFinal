@@ -31,6 +31,8 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/",
                                 "/login",
+                                "/recuperar",
+                                 "/recuperar/**",
                                 "/css/**",
                                 "/js/**",
                                 "/images/**",
