@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+    <head>
+        <title>Portal Radiation Group</title>
+        <link rel="stylesheet" th:href="@{/css/login.css}">
+    </head>
+
+    <body>
+
+        <div class="contenedor">
+
+            <!-- PANEL IZQUIERDO -->
+
+            <div class="panel-izquierdo">
+
+                <div class="logo">
+                    <h2>RADIATION</h2>
+                    <h3>GROUP INTERNACIONAL</h3>
+                </div>
+
+                <h1>
+                    Tus gestiones,<br>
+                    en un solo lugar.
+                </h1>
+
+                <p>
+                    Cursos, trámites y certificados de tu empresa
+                    con un acceso sencillo y seguro.
+                </p>
+
+                <img th:src="@{/images/radiografia.jpg}"
+                     alt="Radiografía">
+
+                <div class="direccion">
+
+                    <strong>
+                        Radiation Group International
+                    </strong>
+
+                    <p>
+                        San Vicente, Santo Domingo, Heredia
+                    </p>
+
+                </div>
+
+                #
+                Volver al sitio web
+                </a>
+
+            </div>
+
+            <!-- PANEL DERECHO -->
+
+            <div class="panel-derecho">
+
+                <span>
+                    PORTAL RADIATION GROUP
+                </span>
+
+                <h1>
+                    Iniciar sesión
+                </h1>
+
+                <h1>
+                    Recuperar contraseña
+                </h1>
+
+                <p>
+                    Ingresa el correo electrónico asociado a tu cuenta.
+                </p>
+
+                <form th:action="@{/recuperar}" method="post">
+
+                    <label>Correo electrónico</label>
+
+                    <input
+                        type="email"
+                        name="correo"
+                        placeholder="correo@empresa.com"
+                        required>
+
+                    <button type="submit">
+                        Recuperar contraseña
+                    </button>
+
+                </form>
+
+                <div th:if="${mensaje}" class="mensaje-error">
+                    <div class="alerta">
+                        [[${mensaje}]]
+                    </div>
+                </div>
+
+                <div class="recuperar-password">
+                    <a th:href="@{/login}">
+                        Volver al inicio de sesión
+                    </a>
+                </div>
+
+
+                <p class="ayuda">
+                    ¿Necesitas ayuda?
+                    info@radiationgroup.com
+                </p>
+
+            </div>
+
+        </div>
+
+    </body>
+</html>

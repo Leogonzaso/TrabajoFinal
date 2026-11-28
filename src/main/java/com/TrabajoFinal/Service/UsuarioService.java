@@ -7,6 +7,7 @@ import com.TrabajoFinal.Repository.EmpresaRepository;
 import com.TrabajoFinal.Repository.RolRepository;
 import com.TrabajoFinal.Repository.UsuarioRepository;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -151,8 +152,8 @@ public class UsuarioService {
                         + "8 caracteres, letras y numeros.");
             }
 
-            BCryptPasswordEncoder cifrador =
-                    new BCryptPasswordEncoder();
+            BCryptPasswordEncoder cifrador
+                    = new BCryptPasswordEncoder();
 
             usuario.setPassword(
                     "{bcrypt}" + cifrador.encode(nuevaPassword));
@@ -168,6 +169,24 @@ public class UsuarioService {
         usuario.setCorreo(correo);
         usuario.setEmpresa(empresa);
         usuario.setRol(rol);
+
+        usuarioRepository.save(usuario);
+    }
+
+    public Usuario obtenerPorCorreo(String correo) {
+        return usuarioRepository.findByCorreo(correo);
+    }
+//        se utiliza para recuperar contrasena
+    @Transactional
+    public void actualizarPassword(
+            Usuario usuario,
+            String nuevaPassword) {
+
+        BCryptPasswordEncoder cifrador
+                = new BCryptPasswordEncoder();
+
+        usuario.setPassword(
+                "{bcrypt}" + cifrador.encode(nuevaPassword));
 
         usuarioRepository.save(usuario);
     }
