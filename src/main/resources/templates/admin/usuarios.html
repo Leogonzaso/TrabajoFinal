@@ -188,11 +188,15 @@
 
                                             <th>[[#{tabla.nombre}]]</th>
 
+                                            <th th:text="#{usuario.apellidos}">Apellidos</th>
+
                                             <th>[[#{empresa.correo}]]</th>
 
                                             <th>[[#{tabla.empresa}]]</th>
 
                                             <th>[[#{usuario.rolSimple}]]</th>
+
+                                            <th th:text="#{usuario.activo}">Activo</th>
 
                                             <th>[[#{tabla.accion}]]</th>
 
@@ -212,6 +216,8 @@
                                             <td th:text="${usuario.nombre}">
                                                 Administrador
                                             </td>
+
+                                            <td th:text="${usuario.apellidos}"></td>
 
                                             <td th:text="${usuario.correo}">
                                                 admin@correo.com
@@ -238,6 +244,15 @@
 
                                             </td>
 
+                                            <!-- Estado del usuario -->
+                                            <td>
+                                                <span class="badge"
+                                                      th:classappend="${usuario.activo} ? 'text-bg-success' : 'text-bg-secondary'"
+                                                      th:text="${usuario.activo} ? #{usuario.activo} : #{usuario.inactivo}">
+                                                    Activo
+                                                </span>
+                                            </td>
+
                                             <!-- Acciones -->
                                             <td>
 
@@ -255,7 +270,7 @@
                                         <!-- Cuando no existen usuarios -->
                                         <tr th:if="${#lists.isEmpty(usuarios)}">
 
-                                            <td colspan="6"
+                                            <td colspan="8"
                                                 class="text-center text-secondary py-4">
 
                                                 [[#{usuario.vacio}]]

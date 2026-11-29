@@ -42,4 +42,7 @@ public class Usuario {
     @Column(length = 100)
     private String apellidos;
 
+    @Column(nullable = false)
+    private boolean activo = true;
+
 }

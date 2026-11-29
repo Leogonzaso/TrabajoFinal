@@ -18,13 +18,14 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     @Autowired
     private UsuarioRepository usuarioRepository;
 
+    //Este método carga una cuenta activa y comprueba si está bloqueada.
     @Override
     public UserDetails loadUserByUsername(String correo)
             throws UsernameNotFoundException {
 
         Usuario usuario = usuarioRepository.findByCorreo(correo);
 
-        if (usuario == null) {
+        if (usuario == null || !usuario.isActivo()) {
             throw new UsernameNotFoundException(
                     "Usuario no encontrado");
         }
