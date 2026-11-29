@@ -3,7 +3,8 @@
 
     <head>
 
-        <title>Empresas</title>
+        <title>[[#{mediciones.titulo}]]</title>
+
 
         <link rel="stylesheet"
               th:href="@{/css/menu.css}">
@@ -33,12 +34,12 @@
 
                     <div class="container-fluid mt-4">
 
-                        <h1 class="mb-4">Gestión de Mediciones</h1>
+                        <h1 class="mb-4">[[#{mediciones.gestion}]]</h1>
 
                         <div class="card shadow">
 
                             <div class="card-header bg-primary text-white">
-                                Registrar Medición
+                                [[#{mediciones.registrar}]]
                             </div>
 
                             <div class="card-body">
@@ -50,7 +51,7 @@
                                     <div class="row">
 
                                         <div class="col-md-6 mb-3">
-                                            <label class="form-label">Empresa</label>
+                                            <label class="form-label">[[#{tabla.empresa}]]</label>
 
                                             <select id="empresa"
                                                     class="form-select"
@@ -58,7 +59,7 @@
                                                     required>
 
                                                 <option value="">
-                                                    Seleccione una empresa
+                                                    [[#{mediciones.seleccioneEmpresa}]]
                                                 </option>
 
                                                 <option th:each="e : ${empresas}"
@@ -72,14 +73,15 @@
                                         <div class="col-md-6 mb-3">
 
                                             <label class="form-label">
-                                                Equipo Registrado
+                                                [[#{mediciones.equipoRegistrado}]]
                                             </label>
 
                                             <select id="equipo"
                                                     class="form-select">
 
                                                 <option value="">
-                                                    Seleccione un equipo
+                                                    [[#{mediciones.seleccioneEquipo}]]
+
                                                 </option>
 
                                                 <option th:each="e : ${equipos}"
@@ -96,7 +98,7 @@
 
                                         <div class="col-md-6 mb-3">
                                             <label class="form-label">
-                                                Equipo
+                                                [[#{tabla.equipo}]]
                                             </label>
                                             <!Para asociar el equipo>
 
@@ -104,13 +106,13 @@
                                                    id="equipoDescripcion"
                                                    class="form-control"
                                                    th:field="*{equipoDescripcion}"
-                                                   placeholder="Rayos X Siemens"
+                                                   placeholder="#{mediciones.place*olderEquipo}"
                                                    required>
                                         </div>
 
                                         <div class="col-md-6 mb-3">
                                             <label class="form-label">
-                                                Número de Serie
+                                                [[#{mediciones.numeroSerie}]]
                                             </label>
                                             <!Para asociar el equipo>
 
@@ -146,7 +148,7 @@
 
                                         <div class="col-md-6 mb-3">
                                             <label class="form-label">
-                                                Tiempo de Exposición
+                                                [[#{mediciones.tiempoExposicion}]]
                                             </label>
 
                                             <input type="number"
@@ -160,7 +162,7 @@
 
                                         <div class="col-md-6 mb-3">
                                             <label class="form-label">
-                                                Dosis
+                                                [[#{certificados.dosis}]]
                                             </label>
 
                                             <input type="number"
@@ -174,7 +176,7 @@
 
                                         <div class="col-md-12 mb-3">
                                             <label class="form-label">
-                                                Observaciones
+                                                [[#{mediciones.observaciones}]]
                                             </label>
 
                                             <textarea class="form-control"
@@ -188,7 +190,8 @@
                                     <button class="btn btn-success"
                                             type="submit">
 
-                                        Guardar Medición
+                                        [[#{mediciones.guardar}]]
+
 
                                     </button>
 
@@ -201,7 +204,8 @@
                         <div class="card shadow mt-4">
 
                             <div class="card-header bg-dark text-white">
-                                Mediciones Registradas
+                                [[#{mediciones.registradas}]]
+
                             </div>
 
                             <div class="card-body">
@@ -211,15 +215,15 @@
                                     <thead>
 
                                         <tr>
-                                            <th>ID</th>
-                                            <th>Empresa</th>
-                                            <th>Equipo</th>
-                                            <th>Serie</th>
+                                            <th>[[#{tabla.id}]]</th>
+                                            <th>[[#{tabla.empresa}]]</th>
+                                            <th>[[#{tabla.equipo}]]</th>
+                                            <th>[[#{certificados.serie}]]</th>
                                             <th>kVp</th>
                                             <th>mA</th>
-                                            <th>Tiempo Exp.(ms)</th>
-                                            <th>Dosis(uGy)</th>
-                                            <th>Observaciones</th>
+                                            <th>[[#{mediciones.tiempoTabla}]]</th>
+                                            <th>[[#{certificados.dosis}]]</th>
+                                            <th>[[#{mediciones.observaciones}]]</th>
                                         </tr>
 
                                     </thead>

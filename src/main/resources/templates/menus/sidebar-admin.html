@@ -16,59 +16,58 @@
 
                 <div class="titulo-menu">
 
-                    PORTAL DE SERVICIOS
+                    [[#{sidebar.portal}]]
 
                 </div>
 
                 <ul>
-                    <!se cambia aca>
+
                     <li>
                         <a th:href="@{/admin/inicio}"
                            th:classappend="${activePage == 'inicio'} ? 'active'">
-                            Resumen
+                            [[#{sidebar.resumen}]]
                         </a>
                     </li>
-
 
                     <li>
                         <a th:href="@{/admin/empresas}"
                            th:classappend="${activePage == 'empresas'} ? 'active'">
-                            Empresas
+                            [[#{sidebar.empresas}]]
                         </a>
                     </li>
 
                     <li>
                         <a th:href="@{/admin/usuarios}"
                            th:classappend="${activePage == 'usuarios'} ? 'active'">
-                            Usuario y Roles
+                            [[#{sidebar.usuarios}]]
                         </a>
                     </li>
 
                     <li>
                         <a th:href="@{/admin/equipos}"
                            th:classappend="${activePage == 'equipos'} ? 'active'">
-                            Equipos
+                            [[#{sidebar.equipos}]]
                         </a>
                     </li>
 
                     <li>
                         <a th:href="@{/admin/cursos}"
                            th:classappend="${activePage == 'cursos'} ? 'active'">
-                            Cursos y Capacitacion
+                            [[#{sidebar.cursos}]]
                         </a>
                     </li>
 
                     <li>
                         <a th:href="@{/admin/inventario}"
                            th:classappend="${activePage == 'inventario'} ? 'active'">
-                            Inventario
+                            [[#{sidebar.inventario}]]
                         </a>
                     </li>
 
                     <li>
                         <a th:href="@{/admin/cuenta}"
                            th:classappend="${activePage == 'cuenta'} ? 'active'">
-                            Mi cuenta
+                            [[#{header.micuenta}]]
                         </a>
                     </li>
 
@@ -79,7 +78,7 @@
                             <button class="logout-btn"
                                     type="submit">
 
-                                Cerrar sesión
+                                [[#{sidebar.logout}]]
 
                             </button>
 
@@ -90,7 +89,7 @@
 
                 <div class="admin-info">
 
-                    <strong>Administrador</strong>
+                    <strong>[[#{sidebar.rol.admin}]]</strong>
 
                     <p>Radiation Group</p>
 

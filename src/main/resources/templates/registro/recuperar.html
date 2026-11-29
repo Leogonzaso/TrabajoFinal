@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
     <head>
-        <title>Portal Radiation Group</title>
+        <title>[[#{recuperar.pagina.titulo}]]</title>
         <link rel="stylesheet" th:href="@{/css/login.css}">
     </head>
 
@@ -17,16 +17,20 @@
                 <div class="logo">
                     <h2>RADIATION</h2>
                     <h3>GROUP INTERNACIONAL</h3>
+
+                    <div class="idioma-selector">
+                        <a th:href="@{/recuperar(lang='es')}">ES</a> |
+                        <a th:href="@{/recuperar(lang='en')}">EN</a>
+                    </div>
                 </div>
 
                 <h1>
-                    Tus gestiones,<br>
-                    en un solo lugar.
+                    [[#{login.slogan.titulo1}]]<br>
+                    [[#{login.slogan.titulo2}]]
                 </h1>
 
                 <p>
-                    Cursos, trámites y certificados de tu empresa
-                    con un acceso sencillo y seguro.
+                    [[#{login.descripcion}]]
                 </p>
 
                 <img th:src="@{/images/radiografia.jpg}"
@@ -39,7 +43,7 @@
                     </strong>
 
                     <p>
-                        San Vicente, Santo Domingo, Heredia
+                        [[#{login.direccion}]]
                     </p>
 
                 </div>
@@ -55,33 +59,31 @@
             <div class="panel-derecho">
 
                 <span>
-                    PORTAL RADIATION GROUP
+                    [[#{login.portal}]]
                 </span>
 
                 <h1>
-                    Iniciar sesión
-                </h1>
-
-                <h1>
-                    Recuperar contraseña
+                    [[#{recuperar.titulo}]]
                 </h1>
 
                 <p>
-                    Ingresa el correo electrónico asociado a tu cuenta.
+                    [[#{recuperar.descripcion}]]
                 </p>
 
                 <form th:action="@{/recuperar}" method="post">
 
-                    <label>Correo electrónico</label>
+                    <label>
+                        [[#{login.correo}]]
+                    </label>
 
                     <input
                         type="email"
                         name="correo"
-                        placeholder="correo@empresa.com"
+                        th:placeholder="#{login.correo.placeholder}"
                         required>
 
                     <button type="submit">
-                        Recuperar contraseña
+                        [[#{recuperar.boton}]]
                     </button>
 
                 </form>
@@ -94,13 +96,12 @@
 
                 <div class="recuperar-password">
                     <a th:href="@{/login}">
-                        Volver al inicio de sesión
+                        [[#{recuperar.volver}]]
                     </a>
                 </div>
 
-
                 <p class="ayuda">
-                    ¿Necesitas ayuda?
+                    [[#{login.ayuda}]]
                     info@radiationgroup.com
                 </p>
 
