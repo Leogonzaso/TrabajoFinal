@@ -1,95 +1,91 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-    <body>
+<body>
 
-        <div th:fragment="sidebar">
+    <div th:fragment="sidebar">
 
-            <div class="sidebar">
+        <div class="sidebar">
 
-                <div class="logo">
+            <div class="logo">
 
-                    <h2>RADIATION</h2>
+                <h2>RADIATION</h2>
 
-                    <h3>GROUP INTERNACIONAL</h3>
-
-                </div>
-
-                <div class="titulo-menu">
-
-                    PORTAL DE SERVICIOS
-
-                </div>
-
-                <ul>
-                    <!se cambia aca>
-                    <li>
-                        <a th:href="@{/cliente/inicio}"
-                           th:classappend="${activePage == 'inicio'} ? 'active'">
-                            Resumen
-                        </a>
-                    </li>
-
-
-                    <li>
-                        <a th:href="@{/cliente/carrito}"
-                           th:classappend="${activePage == 'carrito'} ? 'active'">
-                            Carrito
-                        </a>
-                    </li>
-
-                    <li>
-                        <a th:href="@{/cliente/tramites}"
-                           th:classappend="${activePage == 'tramites'} ? 'active'">
-                            Mis trámites
-                        </a>
-                    </li>
-
-                    <li>
-                        <a th:href="@{/cliente/certificados}"
-                           th:classappend="${activePage == 'certificados'} ? 'active'">
-                            Mis certificados
-                        </a>
-                    </li>
-
-                    <li>
-                        <a th:href="@{/cliente/cursos}"
-                           th:classappend="${activePage == 'cursos'} ? 'active'">
-                            Cursos e historial
-                        </a>
-                    </li>
-
-                    <li>
-                        <a th:href="@{/cliente/reservas}"
-                           th:classappend="${activePage == 'reservas'} ? 'active'">
-                            Reservar clase
-                        </a>
-                    </li>
-
-                    <li>
-                        <a th:href="@{/cliente/cuenta}"
-                           th:classappend="${activePage == 'cuenta'} ? 'active'">
-                            Mi cuenta
-                        </a>
-                    </li>
-
-                    <li>
-                        <form th:action="@{/logout}"
-                              method="post">
-
-                            <button class="logout-btn"
-                                    type="submit">
-
-                                Cerrar sesión
-
-                            </button>
-
-                        </form>
-                    </li>
-
-                </ul>
-
+                <h3>GROUP INTERNACIONAL</h3>
 
             </div>
+
+            <div class="titulo-menu">
+
+                [[#{sidebar.portal}]]
+
+            </div>
+
+            <ul>
+
+                <li>
+                    <a th:href="@{/cliente/inicio}"
+                       th:classappend="${activePage == 'inicio'} ? 'active'">
+                        [[#{sidebar.resumen}]]
+                    </a>
+                </li>
+
+                <li>
+                    <a th:href="@{/cliente/carrito}"
+                       th:classappend="${activePage == 'carrito'} ? 'active'">
+                        [[#{cliente.carrito}]]
+                    </a>
+                </li>
+
+                <li>
+                    <a th:href="@{/cliente/tramites}"
+                       th:classappend="${activePage == 'tramites'} ? 'active'">
+                        [[#{cliente.tramites}]]
+                    </a>
+                </li>
+
+                <li>
+                    <a th:href="@{/cliente/certificados}"
+                       th:classappend="${activePage == 'certificados'} ? 'active'">
+                        [[#{cliente.certificados}]]
+                    </a>
+                </li>
+
+                <li>
+                    <a th:href="@{/cliente/cursos}"
+                       th:classappend="${activePage == 'cursos'} ? 'active'">
+                        [[#{cliente.cursos}]]
+                    </a>
+                </li>
+
+                <li>
+                    <a th:href="@{/cliente/reservas}"
+                       th:classappend="${activePage == 'reservas'} ? 'active'">
+                        [[#{cliente.reservas}]]
+                    </a>
+                </li>
+
+                <li>
+                    <a th:href="@{/cliente/cuenta}"
+                       th:classappend="${activePage == 'cuenta'} ? 'active'">
+                        [[#{header.micuenta}]]
+                    </a>
+                </li>
+
+                <li>
+                    <form th:action="@{/logout}"
+                          method="post">
+
+                        <button class="logout-btn"
+                                type="submit">
+
+                            [[#{sidebar.logout}]]
+
+                        </button>
+
+                    </form>
+                </li>
+
+            </ul>
 
         </div>
 

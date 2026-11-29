@@ -1,35 +1,38 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<body>
+<script th:src="@{/js/idioma.js}"></script>
+    <body>
 
-<div th:fragment="header">
+        <div th:fragment="header">
 
-    <div class="topbar">
+            <div class="topbar">
 
-        <div class="empresa">
-            Clínica Central · Mi empresa
+                <div class="empresa">
+                    [[#{header.empresa}]]
+                </div>
+
+                <div class="topbar-actions">
+
+                    <a href="#">
+                        [[#{header.notificaciones}]]
+                    </a>
+
+                    <a href="#">
+                        [[#{header.micuenta}]]
+                    </a>
+
+                    <div class="idioma-selector">
+                        <select class="idioma" onchange="cambiarIdioma(this.value)">
+                            <option value="es">ES</option>
+                            <option value="en">EN</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="topbar-actions">
-
-            <a href="#">
-                Notificaciones
-            </a>
-
-            <a href="#">
-                Mi cuenta
-            </a>
-
-            <select class="idioma">
-                <option value="es">ES</option>
-                <option value="en">EN</option>
-            </select>
-
-        </div>
-
-    </div>
-
-</div>
-
-</body>
+    </body>
 </html>

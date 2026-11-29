@@ -16,54 +16,51 @@
 
                 <div class="titulo-menu">
 
-                    PORTAL DE SERVICIOS
+                    [[#{sidebar.portal}]]
 
                 </div>
 
                 <ul>
-                    <!se cambia aca>
+
                     <li>
                         <a th:href="@{/tecnico/inicio}"
                            th:classappend="${activePage == 'inicio'} ? 'active'">
-                            Resumen
+                            [[#{sidebar.resumen}]]
                         </a>
                     </li>
-
 
                     <li>
                         <a th:href="@{/tecnico/mediciones}"
                            th:classappend="${activePage == 'mediciones'} ? 'active'">
-                            Registrar mediciones
+                            [[#{tecnico.mediciones}]]
                         </a>
                     </li>
 
                     <li>
                         <a th:href="@{/tecnico/inventario}"
                            th:classappend="${activePage == 'inventario'} ? 'active'">
-                            Inventario
+                            [[#{sidebar.inventario}]]
                         </a>
                     </li>
-
 
                     <li>
                         <a th:href="@{/tecnico/cursos}"
                            th:classappend="${activePage == 'cursos'} ? 'active'">
-                            Cursos
+                            [[#{tecnico.cursos}]]
                         </a>
                     </li>
-
 
                     <li>
                         <a th:href="@{/tecnico/cuenta}"
                            th:classappend="${activePage == 'cuenta'} ? 'active'">
-                            Mi cuenta
+                            [[#{header.micuenta}]]
                         </a>
                     </li>
 
                     <li>
                         <a th:href="@{/tecnico/certificados}"
                            th:classappend="${activePage == 'certificados'} ? 'active'">
-                            Generar Certificados
+                            [[#{tecnico.certificados}]]
                         </a>
                     </li>
 
@@ -74,7 +71,7 @@
                             <button class="logout-btn"
                                     type="submit">
 
-                                Cerrar sesión
+                                [[#{sidebar.logout}]]
 
                             </button>
 
@@ -85,7 +82,7 @@
 
                 <div class="tecnico-info">
 
-                    <strong>Tecnico</strong>
+                    <strong>[[#{tecnico.rol}]]</strong>
 
                     <p>Radiation Group</p>
 

@@ -3,7 +3,7 @@
 
     <head>
 
-        <title>Empresas</title>
+        <title>[[#{certificados.titulo}]]</title>
 
         <link rel="stylesheet"
               th:href="@{/css/menu.css}">
@@ -32,12 +32,12 @@
 
                     <div class="container-fluid mt-4">
 
-                        <h1 class="mb-4">Gestión de Certificados</h1>
+                        <h1 class="mb-4">[[#{certificados.gestion}]]</h1>
 
                         <div class="card shadow">
 
                             <div class="card-header bg-primary text-white">
-                                Mediciones Disponibles para Certificación
+                                [[#{certificados.medicionesDisponibles}]]
                             </div>
 
                             <div class="card-body">
@@ -47,14 +47,14 @@
                                     <thead>
 
                                         <tr>
-                                            <th>ID</th>
-                                            <th>Empresa</th>
-                                            <th>Equipo</th>
-                                            <th>Serie</th>
-                                            <th>Fecha Medición</th>
-                                            <th>Dosis</th>
-                                            <th>Estado</th>
-                                            <th>Acción</th>
+                                            <th>[[#{tabla.id}]]</th>
+                                            <th>[[#{tabla.empresa}]]</th>
+                                            <th>[[#{tabla.estado}]]</th>
+                                            <th>[[#{certificados.equipo}]]</th>
+                                            <th>[[#{certificados.serie}]]</th>
+                                            <th>[[#{certificados.fechaMedicion}]]</th>
+                                            <th>[[#{certificados.dosis}]]</th>
+                                            <th>[[#{certificados.accion}]]</th>
                                         </tr>
 
                                     </thead>
@@ -82,28 +82,29 @@
                                                 <span th:if="${cert == null}"
                                                       class="badge bg-secondary">
 
-                                                    Sin Certificado
+                                                    [[#{certificados.sinCertificado}]]
 
                                                 </span>
 
                                                 <span th:if="${cert != null and cert.estado == 'PENDIENTE'}"
                                                       class="badge bg-warning">
 
-                                                    Pendiente
+                                                    [[#{certificados.pendiente}]]
+
 
                                                 </span>
 
                                                 <span th:if="${cert != null and cert.estado == 'APROBADO'}"
                                                       class="badge bg-success">
 
-                                                    Aprobado
+                                                    [[#{certificados.aprobado}]]
 
                                                 </span>
 
                                                 <span th:if="${cert != null and cert.estado == 'RECHAZADO'}"
                                                       class="badge bg-danger">
 
-                                                    Rechazado
+                                                    [[#{certificados.rechazado}]]
 
                                                 </span>
 
@@ -115,13 +116,13 @@
                                                    class="btn btn-success btn-sm"
                                                    th:href="@{/tecnico/certificados/crear/{id}(id=${m.idMedicion})}">
 
-                                                    Crear Certificado
+                                                    [[#{certificados.crear}]]
                                                 </a>
                                                 <a th:if="${cert != null and cert.estado == 'RECHAZADO'}"
                                                    class="btn btn-danger btn-sm"
                                                    th:href="@{/tecnico/certificados/crear/{id}(id=${m.idMedicion})}">
 
-                                                    Generar Nuevo
+                                                    [[#{certificados.generarNuevo}]]
 
                                                 </a>
 

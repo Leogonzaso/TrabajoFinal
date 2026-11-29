@@ -1,135 +1,134 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 
-    <head>
-        <title>Portal Radiation Group</title>
-        <link rel="stylesheet" th:href="@{/css/login.css}">
-    </head>
+<head>
+    <title>[[#{login.pagina.titulo}]]</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
 
-    <body>
+<body>
 
-        <div class="contenedor">
+    <div class="contenedor">
 
-            <!-- PANEL IZQUIERDO -->
+        <!-- PANEL IZQUIERDO -->
 
-            <div class="panel-izquierdo">
+        <div class="panel-izquierdo">
 
-                <div class="logo">
-                    <h2>RADIATION</h2>
-                    <h3>GROUP INTERNACIONAL</h3>
+            <div class="logo">
+                <h2>RADIATION</h2>
+                <h3>GROUP INTERNACIONAL</h3>
+
+                <div class="idioma-selector">
+                    <a th:href="@{/login(lang='es')}">ES</a> |
+                    <a th:href="@{/login(lang='en')}">EN</a>
                 </div>
-
-                <h1>
-                    Tus gestiones,<br>
-                    en un solo lugar.
-                </h1>
-
-                <p>
-                    Cursos, trámites y certificados de tu empresa
-                    con un acceso sencillo y seguro.
-                </p>
-
-                <img th:src="@{/images/radiografia.jpg}"
-                     alt="Radiografía">
-
-                <div class="direccion">
-
-                    <strong>
-                        Radiation Group International
-                    </strong>
-
-                    <p>
-                        San Vicente, Santo Domingo, Heredia
-                    </p>
-
-                </div>
-
-                #
-                Volver al sitio web
-                </a>
-
             </div>
 
-            <!-- PANEL DERECHO -->
+            <h1>
+                [[#{login.slogan.titulo1}]]<br>
+                [[#{login.slogan.titulo2}]]
+            </h1>
 
-            <div class="panel-derecho">
+            <p>
+                [[#{login.descripcion}]]
+            </p>
 
-                <span>
-                    PORTAL RADIATION GROUP
-                </span>
+            <img th:src="@{/images/radiografia.jpg}"
+                 alt="Radiografía">
 
-                <h1>
-                    Iniciar sesión
-                </h1>
+            <div class="direccion">
 
-                <!--error-->
-                <div th:if="${param.error}" class="mensaje-error">
-
-                    <h2>Revisa tus datos</h2>
-
-                    <p>
-                        Puedes corregirlos e intentar de nuevo.
-                    </p>
-
-                    <div class="alerta">
-                        El correo o la contraseña no son correctos.
-                    </div>
-
-                </div>
-                <div th:if="${param.bloqueado}" class="mensaje-error">
-
-                    <h2>Cuenta bloqueada</h2>
-
-                    <p>
-                        Has superado el número máximo de intentos.
-                    </p>
-
-                    <div class="alerta">
-                        La cuenta ha sido bloqueada durante 10 minutos.
-                    </div>
-
-                </div>
-
+                <strong>
+                    Radiation Group International
+                </strong>
 
                 <p>
-                    Entra con la nueva contraseña.
-                </p>
-
-                <form th:action="@{/login}" method="post">
-
-                    <label>Correo electrónico</label>
-
-                    <input
-                        type="email"
-                        name="username"
-                        placeholder="correo@empresa.com">
-
-                    <label>Contraseña</label>
-
-                    <input
-                        type="password"
-                        name="password">
-
-                    <button type="submit">
-                        Iniciar sesión
-                    </button>
-
-                    <div class="recuperar-password">
-                        <a th:href="@{/recuperar}">
-                            ¿Has olvidado tu contraseña?
-                        </a>
-                    </div>
-
-                </form>
-
-                <p class="ayuda">
-                    ¿Necesitas ayuda?
-                    info@radiationgroup.com
+                    [[#{login.direccion}]]
                 </p>
 
             </div>
 
         </div>
 
-    </body>
+        <!-- PANEL DERECHO -->
+
+        <div class="panel-derecho">
+
+            <span>
+                [[#{login.portal}]]
+            </span>
+
+            <h1>
+                [[#{login.titulo}]]
+            </h1>
+
+            <div th:if="${param.error}" class="mensaje-error">
+
+                <h2>[[#{login.error.titulo}]]</h2>
+
+                <p>
+                    [[#{login.error.descripcion}]]
+                </p>
+
+                <div class="alerta">
+                    [[#{login.error.credenciales}]]
+                </div>
+
+            </div>
+
+            <div th:if="${param.bloqueado}" class="mensaje-error">
+
+                <h2>[[#{login.bloqueado.titulo}]]</h2>
+
+                <p>
+                    [[#{login.bloqueado.descripcion}]]
+                </p>
+
+                <div class="alerta">
+                    [[#{login.bloqueado.alerta}]]
+                </div>
+
+            </div>
+
+            <p>
+                [[#{login.password.nueva}]]
+            </p>
+
+            <form th:action="@{/login}" method="post">
+
+                <label>[[#{login.correo}]]</label>
+
+                <input
+                    type="email"
+                    name="username"
+                    th:placeholder="#{login.correo.placeholder}">
+
+                <label>[[#{login.password}]]</label>
+
+                <input
+                    type="password"
+                    name="password">
+
+                <button type="submit">
+                    [[#{login.boton}]]
+                </button>
+
+                <div class="recuperar-password">
+                    <a th:href="@{/recuperar}">
+                        [[#{login.recuperar}]]
+                    </a>
+                </div>
+
+            </form>
+
+            <p class="ayuda">
+                [[#{login.ayuda}]]
+                info@radiationgroup.com
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
 </html>

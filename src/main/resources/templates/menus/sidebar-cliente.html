@@ -16,59 +16,60 @@
 
                 <div class="titulo-menu">
 
-                    PORTAL DE SERVICIOS
+                    [[#{sidebar.portal}]]
 
                 </div>
 
                 <ul>
-                    <!se cambia aca>
+
                     <li>
                         <a th:href="@{/cliente/inicio}"
                            th:classappend="${activePage == 'inicio'} ? 'active'">
-                            Resumen
+                            [[#{sidebar.resumen}]]
                         </a>
                     </li>
-
 
                     <li>
                         <a th:href="@{/cliente/cotizaciones}"
                            th:classappend="${activePage == 'cotizaciones'} ? 'active'">
-                            Cotizaciones
+                            [[#{cliente.cotizaciones}]]
                         </a>
                     </li>
 
-                 <!--   <li>
+                    <!--
+                    <li>
                         <a th:href="@{/cliente/tramites}"
                            th:classappend="${activePage == 'tramites'} ? 'active'">
-                            Mis trámites
+                            [[#{cliente.tramites}]]
                         </a>
-                    </li>  -->
+                    </li>
+                    -->
 
                     <li>
                         <a th:href="@{/cliente/certificados}"
                            th:classappend="${activePage == 'certificados'} ? 'active'">
-                            Mis certificados
+                            [[#{cliente.certificados}]]
                         </a>
                     </li>
 
                     <li>
                         <a th:href="@{/cliente/cursos}"
                            th:classappend="${activePage == 'cursos'} ? 'active'">
-                            Cursos e historial
+                            [[#{cliente.cursos}]]
                         </a>
                     </li>
 
                     <li>
                         <a th:href="@{/cliente/reservas}"
                            th:classappend="${activePage == 'reservas'} ? 'active'">
-                            Reservar clase
+                            [[#{cliente.reservas}]]
                         </a>
                     </li>
 
                     <li>
                         <a th:href="@{/cliente/cuenta}"
                            th:classappend="${activePage == 'cuenta'} ? 'active'">
-                            Mi cuenta
+                            [[#{header.micuenta}]]
                         </a>
                     </li>
 
@@ -79,7 +80,7 @@
                             <button class="logout-btn"
                                     type="submit">
 
-                                Cerrar sesión
+                                [[#{sidebar.logout}]]
 
                             </button>
 
@@ -90,9 +91,8 @@
 
                 <div class="cliente-info">
 
-                    <strong>Cliente</strong>
+                    <strong>[[#{cliente.rol}]]</strong>
 
-                    <p>Clínica Central</p>
 
                 </div>
 
