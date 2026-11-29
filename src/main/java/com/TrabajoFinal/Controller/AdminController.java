@@ -16,7 +16,16 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.TrabajoFinal.Domain.Equipo;
+import com.TrabajoFinal.Dto.FiltroInventario;
+import com.TrabajoFinal.Dto.ReporteInventario;
 import com.TrabajoFinal.Repository.EquipoRepository;
+import com.TrabajoFinal.Service.ExportService;
+import com.TrabajoFinal.Service.ReporteInventarioService;
+import java.io.IOException;
+import java.time.LocalDate;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 
 @Controller
 @RequestMapping("/admin")
@@ -30,6 +39,13 @@ public class AdminController {
 
     @Autowired
     private EquipoRepository equipoRepository;
+    
+    @Autowired
+    private ReporteInventarioService inventarioService;
+    
+    @Autowired
+    private ExportService exportService;
+
 
     @GetMapping("/inicio")
     public String inicio(Model model) {
@@ -408,20 +424,65 @@ public class AdminController {
 //    }
     
 
+//    @GetMapping("/inventario")
+//    public String inventario(Model model) {
+//
+//        model.addAttribute("activePage", "inventario");
+//
+//        return "general/inventario";
+//    }
+//
+//    @GetMapping("/cuenta")
+//    public String cuenta(Model model) {
+//
+//        model.addAttribute("activePage", "cuenta");
+//
+//        return "general/cuenta";
+//    }
     @GetMapping("/inventario")
-    public String inventario(Model model) {
+public String inventario(@ModelAttribute("filtro") FiltroInventario filtro,
+                         Model model) {
 
-        model.addAttribute("activePage", "inventario");
+    ReporteInventario reporte = inventarioService.generar(filtro);
 
-        return "general/inventario";
-    }
+    model.addAttribute("activePage", "inventario");
+    model.addAttribute("reporte", reporte);
+    model.addAttribute("categorias", inventarioService.categorias());
+    model.addAttribute("ubicaciones", inventarioService.ubicaciones());
 
-    @GetMapping("/cuenta")
-    public String cuenta(Model model) {
+    return "supervisor/reporte-inventario";
+}
 
-        model.addAttribute("activePage", "cuenta");
+@GetMapping("/inventario/exportar/pdf")
+public ResponseEntity<byte[]> exportarPdf(@ModelAttribute FiltroInventario filtro) {
+    byte[] archivo = exportService.pdf(inventarioService.generar(filtro));
+    return descarga(archivo,
+            "reporte-inventario-" + LocalDate.now() + ".pdf",
+            MediaType.APPLICATION_PDF);
+}
 
-        return "general/cuenta";
-    }
+@GetMapping("/inventario/exportar/excel")
+public ResponseEntity<byte[]> exportarExcel(@ModelAttribute FiltroInventario filtro)
+        throws IOException {
+
+    byte[] archivo = exportService.excel(inventarioService.generar(filtro));
+
+    return descarga(
+            archivo,
+            "reporte-inventario-" + LocalDate.now() + ".xlsx",
+            MediaType.parseMediaType(
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
+}private ResponseEntity<byte[]> descarga(byte[] archivo,
+        String nombre,
+        MediaType tipo) {
+
+    return ResponseEntity.ok()
+            .header(HttpHeaders.CONTENT_DISPOSITION,
+                    "attachment; filename=\"" + nombre + "\"")
+            .contentType(tipo)
+            .body(archivo);
+}
+
+
 
 }
