@@ -1,135 +1,140 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="es">
 
-<head th:replace="~{supervisor/fragmentos :: head('Revisar certificados')}">
-    <title>Revisar certificados</title>
-</head>
+    <head th:replace="~{supervisor/fragmentos :: head(#{supervisor.revision.titulo})}">
+        <title>[[#{supervisor.revision.titulo}]]</title>
+    </head>
 
-<body>
+    <body>
 
-<div class="layout">
+        <div class="layout">
 
-    <aside>
-        <div th:replace="~{menus/sidebar-supervisor :: sidebar}"></div>
-    </aside>
+            <aside>
+                <div th:replace="~{menus/sidebar-supervisor :: sidebar}"></div>
+            </aside>
 
-    <main>
+            <main>
 
-        <div th:replace="~{menus/header :: header}"></div>
+                <div th:replace="~{menus/header :: header}"></div>
 
-        <div class="contenido">
+                <div class="contenido">
 
-            <div class="page-header">
-                <div>
-                    <div class="eyebrow">HU-011 · Flujo de aprobación</div>
-                    <h1>Revisar certificados</h1>
-                    <p>Certificados de buen funcionamiento de equipos de rayos X generados para los clientes.</p>
+                    <div class="page-header">
+                        <div>
+                            <div class="eyebrow">[[#{supervisor.revision.eyebrow}]]</div>
+
+                            <h1>[[#{supervisor.revision.titulo}]]</h1>
+                            <p>[[#{supervisor.revision.descripcion}]]</p>
+                        </div>
+                    </div>
+
+                    <div th:replace="~{supervisor/fragmentos :: alertas}"></div>
+
+                    <div class="card">
+
+                        <!-- Pestañas por estado + filtro por empresa -->
+                        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+                            <ul class="nav nav-estado gap-1">
+                                <li class="nav-item">
+                                    <a class="nav-link" th:classappend="${estadoSel == ''} ? 'active'"
+                                       th:href="@{/supervisor/revision(empresa=${empresaSel})}">[[#{supervisor.filtro.todos}]]</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" th:classappend="${estadoSel == 'PENDIENTE'} ? 'active'"
+                                       th:href="@{/supervisor/revision(estado='PENDIENTE',empresa=${empresaSel})}">
+                                        [[#{supervisor.estado.pendiente}]]
+                                        <span class="badge text-bg-warning" th:text="${pendientes}">3</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" th:classappend="${estadoSel == 'APROBADO'} ? 'active'"
+                                       th:href="@{/supervisor/revision(estado='APROBADO',empresa=${empresaSel})}">
+                                        [[#{supervisor.estado.aprobados}]]<span class="badge text-bg-light" th:text="${aprobados}">1</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" th:classappend="${estadoSel == 'RECHAZADO'} ? 'active'"
+                                       th:href="@{/supervisor/revision(estado='RECHAZADO',empresa=${empresaSel})}">
+                                        [[#{supervisor.estado.rechazados}]]<span class="badge text-bg-light" th:text="${rechazados}">1</span>
+                                    </a>
+                                </li>
+                            </ul>
+
+                            <form class="d-flex gap-2 align-items-center" method="get" th:action="@{/supervisor/revision}">
+                                <input type="hidden" name="estado" th:value="${estadoSel}">
+                                <select name="empresa" class="form-select form-select-sm" style="min-width: 210px"
+                                        onchange="this.form.submit()" th:attr="aria-label=#{supervisor.revision.filtroEmpresa}">
+                                    <option value="">[[#{supervisor.revision.todasEmpresas}]]</option>
+                                    <option th:each="e : ${empresas}"
+                                            th:value="${e.idEmpresa}"
+                                            th:text="${e.nombre}"
+                                            th:selected="${empresaSel != null and empresaSel == e.idEmpresa}">Clínica Central</option>
+                                </select>
+                            </form>
+                        </div>
+
+                        <div class="table-responsive" th:if="${not #lists.isEmpty(certificados)}">
+                            <table class="table table-hover table-rg">
+                                <thead>
+                                    <tr>
+                                        <th>[[#{tabla.codigo}]]</th>
+                                        <th>[[#{tabla.empresa}]]</th>
+                                        <th>[[#{tabla.equipo}]]</th>
+                                        <th>[[#{tabla.tipo}]]</th>
+                                        <th>[[#{supervisor.cursosv.emision}]]</th>
+                                        <th>[[#{supervisor.revision.vence}]]</th>
+                                        <th>[[#{tabla.estado}]]</th>
+                                        <th class="text-end">[[#{tabla.accion}]]</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="c : ${certificados}">
+                                        <td class="codigo" th:text="${c.codigoCertificado}">CERT-002</td>
+                                        <td th:text="${c.empresa != null ? c.empresa.nombre : '-'}">Clínica Central</td>
+                                        <td>
+                                            <div th:text="${c.medicion != null ? c.medicion.equipoDescripcion : #messages.msg('supervisor.revision.sinMedicion')}">Mamógrafo GE Senographe</div>
+                                            <div class="texto-sec" th:if="${c.medicion != null}"
+                                                 th:text="'Serie ' + ${c.medicion.numeroSerie}">Serie GES-11902</div>
+                                        </td>
+                                        <td th:text="${c.tipoCertificado}">Buen Funcionamiento</td>
+                                        <td th:text="${#temporals.format(c.fechaEmision, 'dd/MM/yyyy')}">30/10/2026</td>
+                                        <td th:text="${#temporals.format(c.fechaVencimiento, 'dd/MM/yyyy')}">30/10/2027</td>
+                                        <td>
+                                            <span class="badge-estado"
+                                                  th:classappend="${c.estado == 'APROBADO'} ? 'bg-success-subtle text-success-emphasis'
+                                                  : (${c.estado == 'RECHAZADO'} ? 'bg-danger-subtle text-danger-emphasis'
+                                                  : 'bg-warning-subtle text-warning-emphasis')"
+                                                  th:text="${c.estado}">PENDIENTE</span>
+                                        </td>
+                                        <td class="text-end">
+                                            <a th:href="@{/supervisor/revision/{id}(id=${c.idCertificado})}"
+                                               class="btn btn-sm"
+                                               th:classappend="${c.pendiente} ? 'btn-rg' : 'btn-outline-rg'"
+                                               th:text="${c.pendiente} ? #{supervisor.revision.revisar} : #{supervisor.revision.verDetalle}">
+                                                Revisar
+                                            </a>
+                                        </td>
+
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="vacio" th:if="${#lists.isEmpty(certificados)}">
+                            <div><i class="fa-solid fa-file-circle-check"></i></div>
+                            [[#{supervisor.revision.vacio}]]
+                        </div>
+
+                    </div>
+
                 </div>
-            </div>
 
-            <div th:replace="~{supervisor/fragmentos :: alertas}"></div>
-
-            <div class="card">
-
-                <!-- Pestañas por estado + filtro por empresa -->
-                <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-3">
-
-                    <ul class="nav nav-estado gap-1">
-                        <li class="nav-item">
-                            <a class="nav-link" th:classappend="${estadoSel == ''} ? 'active'"
-                               th:href="@{/supervisor/revision(empresa=${empresaSel})}">Todos</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" th:classappend="${estadoSel == 'PENDIENTE'} ? 'active'"
-                               th:href="@{/supervisor/revision(estado='PENDIENTE',empresa=${empresaSel})}">
-                                Pendientes <span class="badge text-bg-warning" th:text="${pendientes}">3</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" th:classappend="${estadoSel == 'APROBADO'} ? 'active'"
-                               th:href="@{/supervisor/revision(estado='APROBADO',empresa=${empresaSel})}">
-                                Aprobados <span class="badge text-bg-light" th:text="${aprobados}">1</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" th:classappend="${estadoSel == 'RECHAZADO'} ? 'active'"
-                               th:href="@{/supervisor/revision(estado='RECHAZADO',empresa=${empresaSel})}">
-                                Rechazados <span class="badge text-bg-light" th:text="${rechazados}">1</span>
-                            </a>
-                        </li>
-                    </ul>
-
-                    <form class="d-flex gap-2 align-items-center" method="get" th:action="@{/supervisor/revision}">
-                        <input type="hidden" name="estado" th:value="${estadoSel}">
-                        <select name="empresa" class="form-select form-select-sm" style="min-width: 210px"
-                                onchange="this.form.submit()" aria-label="Filtrar por empresa">
-                            <option value="">Todas las empresas</option>
-                            <option th:each="e : ${empresas}"
-                                    th:value="${e.idEmpresa}"
-                                    th:text="${e.nombre}"
-                                    th:selected="${empresaSel != null and empresaSel == e.idEmpresa}">Clínica Central</option>
-                        </select>
-                    </form>
-                </div>
-
-                <div class="table-responsive" th:if="${not #lists.isEmpty(certificados)}">
-                    <table class="table table-hover table-rg">
-                        <thead>
-                        <tr>
-                            <th>Código</th>
-                            <th>Empresa</th>
-                            <th>Equipo</th>
-                            <th>Tipo</th>
-                            <th>Emisión</th>
-                            <th>Vence</th>
-                            <th>Estado</th>
-                            <th class="text-end">Acción</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr th:each="c : ${certificados}">
-                            <td class="codigo" th:text="${c.codigoCertificado}">CERT-002</td>
-                            <td th:text="${c.empresa != null ? c.empresa.nombre : '-'}">Clínica Central</td>
-                            <td>
-                                <div th:text="${c.medicion != null ? c.medicion.equipoDescripcion : 'Sin medición asociada'}">Mamógrafo GE Senographe</div>
-                                <div class="texto-sec" th:if="${c.medicion != null}"
-                                     th:text="'Serie ' + ${c.medicion.numeroSerie}">Serie GES-11902</div>
-                            </td>
-                            <td th:text="${c.tipoCertificado}">Buen Funcionamiento</td>
-                            <td th:text="${#temporals.format(c.fechaEmision, 'dd/MM/yyyy')}">30/10/2026</td>
-                            <td th:text="${#temporals.format(c.fechaVencimiento, 'dd/MM/yyyy')}">30/10/2027</td>
-                            <td>
-                                <span class="badge-estado"
-                                      th:classappend="${c.estado == 'APROBADO'} ? 'bg-success-subtle text-success-emphasis'
-                                                     : (${c.estado == 'RECHAZADO'} ? 'bg-danger-subtle text-danger-emphasis'
-                                                     : 'bg-warning-subtle text-warning-emphasis')"
-                                      th:text="${c.estado}">PENDIENTE</span>
-                            </td>
-                            <td class="text-end">
-                                <a th:href="@{/supervisor/revision/{id}(id=${c.idCertificado})}"
-                                   class="btn btn-sm"
-                                   th:classappend="${c.pendiente} ? 'btn-rg' : 'btn-outline-rg'"
-                                   th:text="${c.pendiente} ? 'Revisar' : 'Ver detalle'">Revisar</a>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="vacio" th:if="${#lists.isEmpty(certificados)}">
-                    <div><i class="fa-solid fa-file-circle-check"></i></div>
-                    No hay certificados con los filtros seleccionados.
-                </div>
-
-            </div>
+            </main>
 
         </div>
 
-    </main>
-
-</div>
-
-<th:block th:replace="~{supervisor/fragmentos :: scripts}"></th:block>
+    <th:block th:replace="~{supervisor/fragmentos :: scripts}"></th:block>
 
 </body>
 </html>

@@ -77,7 +77,9 @@
 
                 <div class="supervisor-info">
 
-                    <strong th:text="${nombreUsuario != null ? nombreUsuario : #{supervisor.rol}}">
+                    <strong th:if="${nombreUsuario != null}" th:text="${nombreUsuario}"></strong>
+
+                    <strong th:unless="${nombreUsuario != null}">
                         [[#{supervisor.rol}]]
                     </strong>
 
