@@ -3,7 +3,7 @@
 
     <head>
         <meta charset="UTF-8">
-        <title>Cursos</title>
+        <title>[[#{admin.cursos.titulo}]]</title>
         <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
         <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.min.css}">
         <link rel="stylesheet" th:href="@{/css/menu.css}">
@@ -21,41 +21,41 @@
 
                 <div class="contenido">
 
-                    <h1>Cursos y capacitación por empresa</h1>
-                    <p class="text-muted">Registra, modifica y elimina los cursos de cada empresa.</p>
+                    <h1>[[#{admin.cursos.encabezado}]]</h1>
+                    <p class="text-muted">[[#{admin.cursos.descripcion}]]</p>
 
                     <div th:if="${exito}" class="alert alert-success" th:text="${exito}"></div>
                     <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
 
                     <div class="card mb-4">
                         <div class="card-header">
-                            <strong>Registrar curso</strong>
+                            <strong>[[#{admin.cursos.registrar}]]</strong>
                         </div>
                         <div class="card-body">
                             <form th:action="@{/admin/cursos/guardar}" method="post" class="row">
                                 <div class="col-md-4 mb-2">
-                                    <label class="form-label">Descripción</label>
+                                    <label class="form-label">[[#{curso.descripcion}]]</label>
                                     <input type="text" name="descripcion" class="form-control" maxlength="200" required>
                                 </div>
                                 <div class="col-md-3 mb-2">
-                                    <label class="form-label">Empresa</label>
+                                    <label class="form-label">[[#{tabla.empresa}]]</label>
                                     <select name="empresa.idEmpresa" class="form-select" required>
                                         <option th:each="e : ${empresas}" th:value="${e.idEmpresa}" th:text="${e.nombre}"></option>
                                     </select>
                                 </div>
                                 <div class="col-md-3 mb-2">
-                                    <label class="form-label">Responsable</label>
+                                    <label class="form-label">[[#{curso.responsable}]]</label>
                                     <select name="responsable.idUsuario" class="form-select" required>
                                         <option th:each="u : ${usuarios}" th:value="${u.idUsuario}" th:text="${u.nombre}"></option>
                                     </select>
                                 </div>
                                 <div class="col-md-2 mb-2">
-                                    <label class="form-label">Vigencia (meses)</label>
+                                    <label class="form-label">[[#{curso.vigenciaMeses}]]</label>
                                     <input type="number" name="vigenciaMeses" class="form-control" min="1" value="24" required>
                                 </div>
                                 <div class="col-12">
                                     <button type="submit" class="btn btn-dark">
-                                        <i class="fas fa-plus"></i> Registrar curso
+                                        <i class="fas fa-plus"></i> [[#{admin.cursos.registrar}]]
                                     </button>
                                 </div>
                             </form>
@@ -64,24 +64,24 @@
 
                     <div class="card">
                         <div class="card-header">
-                            <strong>Cursos registrados</strong>
+                            <strong>[[#{admin.cursos.registrados}]]</strong>
                             <span class="badge bg-secondary" th:text="${totalCursos}">0</span>
                         </div>
                         <div class="card-body">
 
                             <div th:if="${cursos.isEmpty()}" class="alert alert-info">
-                                No hay cursos registrados.
+                               [[#{admin.cursos.vacio}]]
                             </div>
 
                             <table th:unless="${cursos.isEmpty()}" class="table table-striped table-hover">
                                 <thead class="table-dark">
                                     <tr>
                                         <th>#</th>
-                                        <th>Descripción</th>
-                                        <th>Empresa</th>
-                                        <th>Responsable</th>
-                                        <th>Vigencia</th>
-                                        <th>Acciones</th>
+                                        <th>[[#{curso.descripcion}]]</th>
+                                        <th>[[#{tabla.empresa}]]</th>
+                                        <th>[[#{curso.responsable}]]</th>
+                                        <th>[[#{curso.vigencia}]]</th>
+                                        <th>[[#{tabla.accion}]]</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -90,15 +90,15 @@
                                         <td th:text="${c.descripcion}"></td>
                                         <td th:text="${c.empresa != null} ? ${c.empresa.nombre} : '-'"></td>
                                         <td th:text="${c.responsable != null} ? ${c.responsable.nombre} : '-'"></td>
-                                        <td th:text="${c.vigenciaMeses} + ' meses'"></td>
+                                        <td th:text="${c.vigenciaMeses} + ' ' + '#{curso.meses}'"></td>
                                         <td class="d-flex gap-1">
                                             <a th:href="@{/admin/cursos/modificar/{id}(id=${c.idCurso})}" class="btn btn-sm btn-warning">
-                                                <i class="fas fa-pen"></i> Modificar
+                                                <i class="fas fa-pen"></i> [[#{accion.modificar}]]
                                             </a>
                                             <form th:action="@{/admin/cursos/eliminar}" method="post">
                                                 <input type="hidden" name="idCurso" th:value="${c.idCurso}">
                                                 <button type="submit" class="btn btn-sm btn-danger">
-                                                    <i class="fas fa-trash"></i> Eliminar
+                                                    <i class="fas fa-trash"></i> [[#{accion.eliminar}]]
                                                 </button>
                                             </form>
                                         </td>
@@ -114,5 +114,6 @@
 
         </div>
         <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+        <script th:src="@{/js/idioma.js}"></script>
     </body>
 </html>

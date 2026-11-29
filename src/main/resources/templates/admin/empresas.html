@@ -6,7 +6,7 @@
         <meta name="viewport"
               content="width=device-width, initial-scale=1.0">
 
-        <title>Gestión de Empresas - Radiation Group</title>
+        <title>[[#{empresa.gestion.titulo}]]</title>
 
         <!-- Bootstrap -->
         <link rel="stylesheet"
@@ -40,17 +40,16 @@
                          align-items-center mb-4">
 
                         <div>
-                            <h1>Gestión de Empresas</h1>
+                            <h1>[[#{empresa.gestion.encabezado}]]</h1>
 
                             <p class="text-secondary">
-                                Administración de empresas registradas
-                                en Radiation Group.
+                                [[#{empresa.gestion.descripcion}]]
                             </p>
                         </div>
 
                         <a th:href="@{/admin/empresas/nueva}"
                            class="btn btn-primary">
-                            + Registrar empresa
+                            + [[#{empresa.registrar}]]
                         </a>
 
                     </div>
@@ -61,7 +60,7 @@
                          role="alert">
 
                         <span th:text="${exito}">
-                            Operación realizada correctamente.
+                            [[#{empresa.operacionExitosa}]]
                         </span>
 
                     </div>
@@ -72,7 +71,7 @@
                          role="alert">
 
                         <span th:text="${error}">
-                            Ocurrió un error.
+                            [[#{empresa.errorGenerico}]]
                         </span>
 
                     </div>
@@ -82,7 +81,7 @@
 
                         <div class="card-header bg-white py-3">
                             <h5 class="mb-0">
-                                Empresas registradas
+                                [[#{empresa.registradas}]]
                             </h5>
                         </div>
 
@@ -96,13 +95,13 @@
                                     <thead class="table-dark">
 
                                         <tr>
-                                            <th>ID</th>
-                                            <th>Empresa</th>
-                                            <th>Cédula jurídica</th>
-                                            <th>Teléfono</th>
-                                            <th>Correo</th>
-                                            <th>Estado</th>
-                                            <th>Acciones</th>
+                                            <th>[[#{tabla.id}]]</th>
+                                            <th>[[#{tabla.empresa}]]</th>
+                                            <th>[[#{empresa.cedulaJuridica}]]</th>
+                                            <th>[[#{empresa.telefono}]]</th>
+                                            <th>[[#{empresa.correo}]]</th>
+                                            <th>[[#{tabla.estado}]]</th>
+                                            <th>[[#{tabla.accion}]]</th>
                                         </tr>
 
                                     </thead>
@@ -137,7 +136,7 @@
 
                                                 <span class="badge"
                                                       th:classappend="${empresa.estado == 'ACTIVA'} ? 'text-bg-success' : 'text-bg-secondary'"
-                                                      th:text="${empresa.estado}">
+                                                      th:text="${empresa.estado == 'ACTIVA'} ? #{empresa.activa} : #{empresa.inactiva}">
                                                     ACTIVA
                                                 </span>
 
@@ -151,7 +150,7 @@
                                                     <!-- Editar -->
                                                     <a class="btn btn-warning btn-sm"
                                                        th:href="@{/admin/empresas/editar/{id}(id=${empresa.idEmpresa})}">
-                                                        Editar
+                                                        [[#{accion.modificar}]]
                                                     </a>
 
                                                     <!-- Cambiar estado -->
@@ -161,7 +160,7 @@
                                                         <button type="submit"
                                                                 class="btn btn-sm"
                                                                 th:classappend="${empresa.estado == 'ACTIVA'} ? 'btn-outline-danger' : 'btn-outline-success'"
-                                                                th:text="${empresa.estado == 'ACTIVA'} ? 'Desactivar' : 'Activar'">
+                                                                th:text="${empresa.estado == 'ACTIVA'} ? #{empresa.desactivar} : #{empresa.activar}">
                                                             Cambiar estado
                                                         </button>
 
@@ -179,7 +178,7 @@
                                             <td colspan="7"
                                                 class="text-center py-4 text-secondary">
 
-                                                No hay empresas registradas.
+                                                [[#{empresa.vacio}]]
 
                                             </td>
 
@@ -197,7 +196,7 @@
 
                             <span class="text-secondary">
 
-                                Total de empresas:
+                               [[#{empresa.total}]]
 
                                 <strong th:text="${#lists.size(empresas)}">
                                     0
@@ -218,6 +217,7 @@
         <!-- JavaScript Bootstrap -->
         <script th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}">
         </script>
+        <script th:src="@{/js/idioma.js}"></script>
 
     </body>
 
