@@ -90,13 +90,10 @@
                                         <td th:text="${c.descripcion}"></td>
                                         <td th:text="${c.empresa != null} ? ${c.empresa.nombre} : '-'"></td>
                                         <td th:text="${c.responsable != null} ? ${c.responsable.nombre} : '-'"></td>
-                                        <td th:text="${c.vigenciaMeses} + ' ' + #{curso.meses}"></td>
+                                        <td th:text="${c.vigenciaMeses} + ' ' + '#{curso.meses}'"></td>
                                         <td class="d-flex gap-1">
                                             <a th:href="@{/admin/cursos/modificar/{id}(id=${c.idCurso})}" class="btn btn-sm btn-warning">
                                                 <i class="fas fa-pen"></i> [[#{accion.modificar}]]
-                                            </a>
-                                            <a th:href="@{/admin/clases/nueva(idCurso=${c.idCurso})}" class="btn btn-sm btn-outline-dark">
-                                                [[#{admin.clases.agendar}]]
                                             </a>
                                             <form th:action="@{/admin/cursos/eliminar}" method="post">
                                                 <input type="hidden" name="idCurso" th:value="${c.idCurso}">

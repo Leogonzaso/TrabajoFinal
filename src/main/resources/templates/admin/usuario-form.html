@@ -90,13 +90,13 @@
 
                                 <div class="row g-3">
 
-                                    <!-- Nombre -->
+                                    <!-- Nombre completo -->
                                     <div class="col-md-6">
 
                                         <label for="nombre"
                                                class="form-label">
 
-                                            [[#{tabla.nombre}]]
+                                            [[#{usuario.nombreCompleto}]]
 
                                         </label>
 
@@ -107,23 +107,6 @@
                                                maxlength="100"
                                                th:placeholder="#{usuario.placeholder.nombre}"
                                                required>
-
-                                    </div>
-
-                                    <!-- Apellidos -->
-                                    <div class="col-md-6">
-
-                                        <label for="apellidos"
-                                               class="form-label"
-                                               th:text="#{usuario.apellidos}">
-                                            Apellidos
-                                        </label>
-
-                                        <input type="text"
-                                               id="apellidos"
-                                               class="form-control"
-                                               th:field="*{apellidos}"
-                                               maxlength="100">
 
                                     </div>
 
@@ -257,24 +240,6 @@
 
                                         </div>
 
-                                    </div>
-
-                                    <!-- Estado del usuario -->
-                                    <div class="col-12">
-                                        <div class="form-check">
-
-                                            <input type="checkbox"
-                                                   id="activo"
-                                                   class="form-check-input"
-                                                   th:field="*{activo}">
-
-                                            <label for="activo"
-                                                   class="form-check-label"
-                                                   th:text="#{usuario.activo}">
-                                                Activo
-                                            </label>
-
-                                        </div>
                                     </div>
 
                                 </div>

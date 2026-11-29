@@ -99,6 +99,14 @@ public String reporteCursos(@RequestParam(required = false) Long idCurso,
     return "cliente/reporte-historial";
 }
 
+@GetMapping("/reservas")
+public String reservas(Model model) {
+
+    model.addAttribute("activePage", "reservas");
+
+    return "cliente/reservas";
+}
+
 @GetMapping("/cuenta")
 public String cuenta(Model model){
 
