@@ -1,6 +1,5 @@
 package com.TrabajoFinal.Controller;
 
-import com.TrabajoFinal.Domain.Curso;
 import com.TrabajoFinal.Service.CursoService;
 import com.TrabajoFinal.Service.EmpresaService;
 import com.TrabajoFinal.Service.UsuarioService;
@@ -23,6 +22,7 @@ public class CursoController {
     private final EmpresaService empresaService;
     private final UsuarioService usuarioService;
 
+    //Este método muestra el listado y el formulario para agregar cursos.
     @GetMapping
     public String listado(Model model) {
         var cursos = cursoService.getCursos();
@@ -34,18 +34,27 @@ public class CursoController {
         return "admin/cursos";
     }
 
+    //Este método recibe los datos del formulario y solicita guardar el curso.
     @PostMapping("/guardar")
-    public String guardar(Curso curso, RedirectAttributes redirectAttributes) {
-        if (curso.getDescripcion() == null || curso.getDescripcion().isBlank()
-                || curso.getVigenciaMeses() == null || curso.getVigenciaMeses() < 1) {
-            redirectAttributes.addFlashAttribute("error", "Complete la descripción y una vigencia mayor a 0.");
-        } else {
-            cursoService.save(curso);
+    public String guardar(@RequestParam(required = false) Long idCurso,
+            @RequestParam(required = false) String descripcion,
+            @RequestParam(required = false) Integer vigenciaMeses,
+            @RequestParam(name = "empresa.idEmpresa", required = false) Long idEmpresa,
+            @RequestParam(name = "responsable.idUsuario", required = false) Long idResponsable,
+            RedirectAttributes redirectAttributes) {
+        try {
+            cursoService.save(idCurso, descripcion, vigenciaMeses, idEmpresa, idResponsable);
             redirectAttributes.addFlashAttribute("exito", "Curso guardado correctamente.");
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+            if (idCurso != null && cursoService.getCurso(idCurso).isPresent()) {
+                return "redirect:/admin/cursos/modificar/" + idCurso;
+            }
         }
         return "redirect:/admin/cursos";
     }
 
+    //Este método carga el curso seleccionado para mostrar sus datos.
     @GetMapping("/modificar/{idCurso}")
     public String modificar(@PathVariable Long idCurso, Model model, RedirectAttributes redirectAttributes) {
         var curso = cursoService.getCurso(idCurso);
@@ -60,6 +69,7 @@ public class CursoController {
         return "admin/curso-modifica";
     }
 
+    //Este método solicita eliminar el curso seleccionado.
     @PostMapping("/eliminar")
     public String eliminar(@RequestParam Long idCurso, RedirectAttributes redirectAttributes) {
         try {

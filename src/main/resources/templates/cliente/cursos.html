@@ -23,6 +23,7 @@
 
                     <h1>Historial académico</h1>
                     <p class="text-muted">Cursos y certificaciones del personal de tu empresa.</p>
+                    <a th:href="@{/cliente/reservas}" class="btn btn-dark mb-3">[[#{cliente.reservas}]]</a>
                     <div class="card mb-4">
                         <div class="card-body">
                             <form th:action="@{/cliente/cursos}" method="get" class="row">

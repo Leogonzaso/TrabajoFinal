@@ -53,6 +53,7 @@ public class UsuarioService {
         return rolRepository.findAll();
     }
 
+    //Este método registra o actualiza los datos y el estado de un usuario.
     @Transactional
     public void guardar(
             Usuario datos,
@@ -66,6 +67,15 @@ public class UsuarioService {
 
             throw new IllegalArgumentException(
                     "El nombre del usuario es obligatorio.");
+        }
+
+        String apellidos = datos.getApellidos();
+        if (apellidos != null) {
+            apellidos = apellidos.trim();
+            if (apellidos.length() > 100) {
+                throw new IllegalArgumentException(
+                        "Los apellidos pueden tener hasta 100 caracteres.");
+            }
         }
 
         if (datos.getCorreo() == null
@@ -133,11 +143,17 @@ public class UsuarioService {
         if (usuario.getIdUsuario() != null
                 && correoAdministrador != null
                 && usuario.getCorreo()
-                        .equalsIgnoreCase(correoAdministrador)
-                && !"ADMIN".equals(rol.getNombre())) {
+                        .equalsIgnoreCase(correoAdministrador)) {
 
-            throw new IllegalArgumentException(
-                    "No puede quitarse su propio rol ADMIN.");
+            if (!"ADMIN".equals(rol.getNombre())) {
+                throw new IllegalArgumentException(
+                        "No puede quitarse su propio rol ADMIN.");
+            }
+
+            if (!datos.isActivo()) {
+                throw new IllegalArgumentException(
+                        "No puede desactivar su propia cuenta.");
+            }
         }
 
         if (nuevaPassword != null
@@ -166,9 +182,11 @@ public class UsuarioService {
         }
 
         usuario.setNombre(datos.getNombre().trim());
+        usuario.setApellidos(apellidos);
         usuario.setCorreo(correo);
         usuario.setEmpresa(empresa);
         usuario.setRol(rol);
+        usuario.setActivo(datos.isActivo());
 
         usuarioRepository.save(usuario);
     }
