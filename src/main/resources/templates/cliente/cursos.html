@@ -23,6 +23,7 @@
 
                     <h1>[[#{cliente.cursos.historialAcademico}]]</h1>
                     <p class="text-muted">[[#{cliente.cursos.descripcion}]]</p>
+                    <a th:href="@{/cliente/reservas}" class="btn btn-dark mb-3">[[#{cliente.reservas}]]</a>
                     <div class="card mb-4">
                         <div class="card-body">
                             <form th:action="@{/cliente/cursos}" method="get" class="row">
@@ -105,8 +106,8 @@
                 </div>
             </main>
 
-            
-            
+
+
         </div>
         <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
         <script th:src="@{/js/idioma.js}"></script>

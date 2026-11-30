@@ -58,6 +58,13 @@
                     </li>
 
                     <li>
+                        <a th:href="@{/admin/clases}"
+                           th:classappend="${activePage == 'clases'} ? 'active'">
+                            [[#{sidebar.clases}]]
+                        </a>
+                    </li>
+
+                    <li>
                         <a th:href="@{/supervisor/inventario}"
                            th:classappend="${activePage == 'inventario'} ? 'active'">
                             [[#{supervisor.inventario}]]

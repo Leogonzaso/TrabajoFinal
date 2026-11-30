@@ -141,6 +141,7 @@ public class AdminController {
         return "redirect:/admin/empresas";
     }
 
+    //Este método muestra el listado de usuarios y permite filtrarlo por empresa.
     @GetMapping("/usuarios")
     public String usuarios(
             @RequestParam(
@@ -174,6 +175,7 @@ public class AdminController {
         return "admin/usuarios";
     }
 
+    //Este método abre el formulario de un usuario nuevo.
     @GetMapping("/usuarios/nuevo")
     public String nuevoUsuario(Model model) {
 
@@ -191,6 +193,7 @@ public class AdminController {
         return "admin/usuario-form";
     }
 
+    //Este método carga los datos del usuario para modificarlos.
     @GetMapping("/usuarios/editar/{id}")
     public String editarUsuario(
             @PathVariable Long id,
@@ -237,6 +240,7 @@ public class AdminController {
         }
     }
 
+    //Este método recibe los datos del formulario y muestra el resultado del guardado.
     @PostMapping("/usuarios/guardar")
     public String guardarUsuario(
             @ModelAttribute Usuario usuario,

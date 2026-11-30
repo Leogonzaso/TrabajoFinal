@@ -19,6 +19,7 @@ public class LoginFailureHandler
     @Autowired
     private UsuarioRepository usuarioRepository;
 
+    //Este método registra intentos de ingreso fallidos de cuentas activas.
     @Override
     public void onAuthenticationFailure(
             HttpServletRequest request,
@@ -35,7 +36,7 @@ public class LoginFailureHandler
         Usuario usuario =
                 usuarioRepository.findByCorreo(correo);
 
-        if (usuario != null) {
+        if (usuario != null && usuario.isActivo()) {
 
             Integer intentos =
                     usuario.getIntentosFallidos();
