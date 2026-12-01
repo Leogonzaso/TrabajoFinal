@@ -41,6 +41,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @RequestMapping("/supervisor")
 public class SupervisorController {
 
+    // Services con la lógica de cada pantalla del supervisor
     @Autowired
     private RevisionCertificadoService revisionService;
 
@@ -53,6 +54,7 @@ public class SupervisorController {
     @Autowired
     private CursoConsultaService cursoService;
 
+    // Repositorios que se usan solo para llenar los combos de filtros
     @Autowired
     private EmpresaRepository empresaRepository;
 
@@ -68,6 +70,8 @@ public class SupervisorController {
         if (auth == null) {
             return "Supervisor";
         }
+        // auth.getName() devuelve el correo con el que se hizo login,
+        // con eso buscamos el usuario para mostrar su nombre real
         Usuario u = usuarioRepository.findByCorreo(auth.getName());
         return u != null && u.getNombre() != null ? u.getNombre() : auth.getName();
     }
@@ -76,7 +80,11 @@ public class SupervisorController {
 
     @GetMapping("/inicio")
     public String inicio(Model model) {
+        // Se traen todos los participantes (sin filtros) para contar
+        // cuántos cursos están por vencer y cuántos ya vencieron
         List<VigenciaParticipante> vigencias = cursoService.listar(null, null, null);
+
+        // activePage sirve para que el sidebar marque la opción en amarillo
 
         model.addAttribute("activePage", "inicio");
         model.addAttribute("pendientes", revisionService.contar(Certificado.PENDIENTE));
@@ -97,11 +105,15 @@ public class SupervisorController {
             @RequestParam(required = false) Long empresa,
             Model model) {
 
+        // estado y empresa vienen del URL (?estado=PENDIENTE&empresa=1),
+        // si no vienen llegan en null y se muestran todos
         model.addAttribute("activePage", "revision");
         model.addAttribute("certificados", revisionService.listar(estado, empresa));
         model.addAttribute("empresas", empresaRepository.findAllByOrderByNombreAsc());
+        // Se devuelven los filtros elegidos para que la vista los deje seleccionados
         model.addAttribute("estadoSel", estado == null ? "" : estado);
         model.addAttribute("empresaSel", empresa);
+        // Contadores que salen en las pestañas
         model.addAttribute("pendientes", revisionService.contar(Certificado.PENDIENTE));
         model.addAttribute("aprobados", revisionService.contar(Certificado.APROBADO));
         model.addAttribute("rechazados", revisionService.contar(Certificado.RECHAZADO));
@@ -116,12 +128,15 @@ public class SupervisorController {
             model.addAttribute("activePage", "revision");
             model.addAttribute("certificado", certificado);
             model.addAttribute("medicion", certificado.getMedicion());
+            // Mensajes y campos que se salen del rango, para pintarlos en rojo
             model.addAttribute("alertas", revisionService.alertasMedicion(certificado.getMedicion()));
             model.addAttribute("fueraRango", revisionService.camposFueraDeRango(certificado.getMedicion()));
+            // Datos de auditoría: quién revisó y los cambios de estado
             model.addAttribute("aprobaciones", revisionService.aprobaciones(id));
             model.addAttribute("historial", revisionService.historial(id));
             return "supervisor/revision-detalle";
         } catch (IllegalArgumentException e) {
+            // Si el id no existe se regresa a la lista con el mensaje de error
             redirect.addFlashAttribute("error", e.getMessage());
             return "redirect:/supervisor/revision";
         }
@@ -132,12 +147,16 @@ public class SupervisorController {
             @RequestParam(required = false) String comentario,
             Authentication auth, RedirectAttributes redirect) {
         try {
+            // Se manda el correo del supervisor logueado para guardarlo en la auditoría
             Certificado c = revisionService.aprobar(id, comentario, auth.getName());
             redirect.addFlashAttribute("exito",
                     "Certificado " + c.getCodigoCertificado() + " aprobado correctamente.");
         } catch (IllegalStateException | IllegalArgumentException e) {
+            // Por ejemplo si el certificado ya había sido revisado antes
             redirect.addFlashAttribute("error", e.getMessage());
         }
+        // Se usa redirect (patrón PRG) para que al refrescar la página
+        // no se vuelva a enviar el formulario
         return "redirect:/supervisor/revision/" + id;
     }
 
@@ -146,6 +165,7 @@ public class SupervisorController {
             @RequestParam(required = false) String comentario,
             Authentication auth, RedirectAttributes redirect) {
         try {
+            // El service valida que venga el motivo del rechazo
             Certificado c = revisionService.rechazar(id, comentario, auth.getName());
             redirect.addFlashAttribute("exito",
                     "Certificado " + c.getCodigoCertificado() + " rechazado. Se registró el motivo.");
@@ -159,10 +179,13 @@ public class SupervisorController {
 
     @GetMapping("/inventario")
     public String inventario(@ModelAttribute("filtro") FiltroInventario filtro, Model model) {
+        // Spring llena el objeto filtro solito con los parámetros del formulario
+        // (categoria, ubicacion, nivel, desde, hasta)
         ReporteInventario reporte = inventarioService.generar(filtro);
 
         model.addAttribute("activePage", "inventario");
         model.addAttribute("reporte", reporte);
+        // Opciones de los combos de filtro
         model.addAttribute("categorias", inventarioService.categorias());
         model.addAttribute("ubicaciones", inventarioService.ubicaciones());
         return "supervisor/reporte-inventario";
@@ -170,6 +193,7 @@ public class SupervisorController {
 
     @GetMapping("/inventario/exportar/pdf")
     public ResponseEntity<byte[]> exportarPdf(@ModelAttribute FiltroInventario filtro) {
+        // Se genera el mismo reporte con los mismos filtros y se convierte a PDF
         byte[] archivo = exportService.pdf(inventarioService.generar(filtro));
         return descarga(archivo, "reporte-inventario-" + LocalDate.now() + ".pdf",
                 MediaType.APPLICATION_PDF);
@@ -178,6 +202,7 @@ public class SupervisorController {
     @GetMapping("/inventario/exportar/excel")
     public ResponseEntity<byte[]> exportarExcel(@ModelAttribute FiltroInventario filtro)
             throws IOException {
+        // Igual que el PDF pero en formato Excel (.xlsx)
         byte[] archivo = exportService.excel(inventarioService.generar(filtro));
         return descarga(archivo, "reporte-inventario-" + LocalDate.now() + ".xlsx",
                 MediaType.parseMediaType(
@@ -185,6 +210,8 @@ public class SupervisorController {
     }
 
     private ResponseEntity<byte[]> descarga(byte[] archivo, String nombre, MediaType tipo) {
+        // Content-Disposition attachment hace que el navegador descargue
+        // el archivo en vez de intentar abrirlo
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + nombre + "\"")
                 .contentType(tipo)
@@ -199,6 +226,8 @@ public class SupervisorController {
             @RequestParam(required = false) String estado,
             Model model) {
 
+        // "todos" es sin filtro de estado, se usa para los contadores de arriba.
+        // "lista" sí lleva el filtro de estado y es lo que se muestra en la tabla
         List<VigenciaParticipante> todos = cursoService.listar(empresa, curso, null);
         List<VigenciaParticipante> lista = cursoService.listar(empresa, curso, estado);
 
@@ -220,6 +249,7 @@ public class SupervisorController {
 
     @GetMapping("/cuenta")
     public String cuenta(Model model) {
+        // Vista compartida con los otros roles
         model.addAttribute("activePage", "cuenta");
         return "general/cuenta";
     }

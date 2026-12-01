@@ -31,6 +31,8 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/",
                                 "/login",
+                                "/recuperar",
+                                "/recuperar/**",
                                 "/css/**",
                                 "/js/**",
                                 "/images/**",
@@ -42,7 +44,7 @@ public class SecurityConfig {
                         .requestMatchers("/tecnico/**")
                         .hasRole("TECNICO")
                         .requestMatchers("/supervisor/**")
-                        .hasRole("SUPERVISOR")
+                        .hasAnyRole("SUPERVISOR", "ADMIN")
                         .requestMatchers("/cliente/**")
                         .hasRole("USUARIO")
                         .anyRequest()

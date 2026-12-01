@@ -8,7 +8,7 @@
         <meta name="viewport"
               content="width=device-width, initial-scale=1.0">
 
-        <title>Formulario de Usuario - Radiation Group</title>
+        <title>[[#{usuario.formulario.titulo}]]</title>
 
         <!-- Bootstrap -->
         <link rel="stylesheet"
@@ -46,22 +46,22 @@
                         <a th:href="@{/admin/usuarios}"
                            class="btn btn-outline-secondary btn-sm mb-3">
 
-                            Volver a usuarios
+                            [[#{usuario.volver}]]
 
                         </a>
 
-                        <h1 th:text="${usuario.idUsuario == null}
-                                ? 'Registrar usuario'
-                                : 'Modificar usuario'">
-
-                            Registrar usuario
-
+                        <h1 th:if="${usuario.idUsuario == null}">
+                            [[#{usuario.registrar}]]
                         </h1>
+
+                        <h1 th:unless="${usuario.idUsuario == null}">
+                            [[#{usuario.modificar}]]
+                        </h1>
+
 
                         <p class="text-secondary">
 
-                            Complete los datos del usuario
-                            y seleccione su empresa y rol.
+                            [[#{usuario.formulario.descripcion}]]
 
                         </p>
 
@@ -73,7 +73,7 @@
                         <div class="card-header bg-white py-3">
 
                             <h5 class="mb-0">
-                                Información del usuario
+                                [[#{usuario.informacion}]]
                             </h5>
 
                         </div>
@@ -90,13 +90,13 @@
 
                                 <div class="row g-3">
 
-                                    <!-- Nombre completo -->
+                                    <!-- Nombre -->
                                     <div class="col-md-6">
 
                                         <label for="nombre"
                                                class="form-label">
 
-                                            Nombre completo
+                                            [[#{tabla.nombre}]]
 
                                         </label>
 
@@ -105,8 +105,25 @@
                                                class="form-control"
                                                th:field="*{nombre}"
                                                maxlength="100"
-                                               placeholder="Ingrese el nombre"
+                                               th:placeholder="#{usuario.placeholder.nombre}"
                                                required>
+
+                                    </div>
+
+                                    <!-- Apellidos -->
+                                    <div class="col-md-6">
+
+                                        <label for="apellidos"
+                                               class="form-label"
+                                               th:text="#{usuario.apellidos}">
+                                            Apellidos
+                                        </label>
+
+                                        <input type="text"
+                                               id="apellidos"
+                                               class="form-control"
+                                               th:field="*{apellidos}"
+                                               maxlength="100">
 
                                     </div>
 
@@ -116,7 +133,7 @@
                                         <label for="correo"
                                                class="form-label">
 
-                                            Correo electrónico
+                                            [[#{empresa.correo}]]
 
                                         </label>
 
@@ -136,7 +153,7 @@
                                         <label for="idEmpresa"
                                                class="form-label">
 
-                                            Empresa
+                                            [[#{tabla.empresa}]]
 
                                         </label>
 
@@ -148,7 +165,7 @@
                                             <option value=""
                                                     th:selected="${idEmpresaSeleccionada == null}">
 
-                                                Seleccione una empresa
+                                                [[#{usuario.seleccioneEmpresa}]]
 
                                             </option>
 
@@ -172,7 +189,7 @@
                                         <label for="idRol"
                                                class="form-label">
 
-                                            Rol del usuario
+                                            [[#{usuario.rol}]]
 
                                         </label>
 
@@ -184,7 +201,7 @@
                                             <option value=""
                                                     th:selected="${idRolSeleccionado == null}">
 
-                                                Seleccione un rol
+                                                [[#{usuario.seleccioneRol}]]
 
                                             </option>
 
@@ -207,12 +224,12 @@
                                         <label for="nuevaPassword"
                                                class="form-label">
 
-                                            <span th:text="${usuario.idUsuario == null}
-                                                    ? 'Contraseña'
-                                                    : 'Nueva contraseña'">
+                                            <span th:if="${usuario.idUsuario == null}">
+                                                [[#{usuario.password}]]
+                                            </span>
 
-                                                Contraseña
-
+                                            <span th:unless="${usuario.idUsuario == null}">
+                                                [[#{usuario.nuevaPassword}]]
                                             </span>
 
                                         </label>
@@ -223,25 +240,41 @@
                                                class="form-control"
                                                minlength="8"
                                                autocomplete="new-password"
-                                               placeholder="Mínimo 8 caracteres"
+                                               th:placeholder="#{usuario.placeholder.password}"
                                                th:required="${usuario.idUsuario == null}">
 
                                         <div class="form-text"
                                              th:if="${usuario.idUsuario == null}">
 
-                                            Debe contener al menos
-                                            8 caracteres, letras y números.
+                                            [[#{usuario.password.requisitos}]]
 
                                         </div>
 
                                         <div class="form-text"
                                              th:if="${usuario.idUsuario != null}">
 
-                                            Deje este campo vacío
-                                            para conservar la contraseña actual.
+                                            [[#{usuario.password.conservar}]]
 
                                         </div>
 
+                                    </div>
+
+                                    <!-- Estado del usuario -->
+                                    <div class="col-12">
+                                        <div class="form-check">
+
+                                            <input type="checkbox"
+                                                   id="activo"
+                                                   class="form-check-input"
+                                                   th:field="*{activo}">
+
+                                            <label for="activo"
+                                                   class="form-check-label"
+                                                   th:text="#{usuario.activo}">
+                                                Activo
+                                            </label>
+
+                                        </div>
                                     </div>
 
                                 </div>
@@ -250,34 +283,32 @@
                                 <div class="alert alert-info mt-4"
                                      role="alert">
 
-                                    <strong>Importante:</strong>
+                                    <strong>[[#{usuario.importante}]]</strong>
 
-                                    El usuario tendrá acceso a las
-                                    funciones correspondientes al
-                                    rol que se le asigne.
+                                    [[#{usuario.importante.descripcion}]]
 
                                 </div>
 
                                 <!-- Botones del formulario -->
                                 <div class="d-flex justify-content-end
-                                            gap-2 mt-4">
+                                     gap-2 mt-4">
 
                                     <a th:href="@{/admin/usuarios}"
                                        class="btn btn-outline-secondary">
 
-                                        Cancelar
+                                        [[#{accion.cancelar}]]
 
                                     </a>
 
                                     <button type="submit"
                                             class="btn btn-primary">
 
-                                        <span th:text="${usuario.idUsuario == null}
-                                                ? 'Registrar usuario'
-                                                : 'Guardar cambios'">
+                                        <span th:if="${usuario.idUsuario == null}">
+                                            [[#{usuario.registrar}]]
+                                        </span>
 
-                                            Registrar usuario
-
+                                        <span th:unless="${usuario.idUsuario == null}">
+                                            [[#{accion.guardarCambios}]]
                                         </span>
 
                                     </button>
@@ -301,5 +332,6 @@
         </script>
 
     </body>
+    <script th:src="@{/js/idioma.js}"></script>
 
 </html>

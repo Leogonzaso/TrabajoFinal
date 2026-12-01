@@ -1,171 +1,192 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="es">
 
-<head th:replace="~{supervisor/fragmentos :: head('Cursos y vencimientos')}">
-    <title>Cursos y vencimientos</title>
-</head>
+    <head th:replace="~{supervisor/fragmentos :: head('Cursos y vencimientos')}">
+        <title>[[#{supervisor.cursosv.titulo}]]</title>
+    </head>
 
-<body>
+    <body>
 
-<div class="layout">
+        <div class="layout">
 
-    <aside>
-        <div th:replace="~{menus/sidebar-supervisor :: sidebar}"></div>
-    </aside>
+            <aside>
+                <div th:replace="~{menus/sidebar-supervisor :: sidebar}"></div>
+            </aside>
 
-    <main>
+            <main>
 
-        <div th:replace="~{menus/header :: header}"></div>
+                <div th:replace="~{menus/header :: header}"></div>
 
-        <div class="contenido">
+                <div class="contenido">
 
-            <div class="page-header">
-                <div>
-                    <div class="eyebrow">Capacitación · Solo lectura</div>
-                    <h1>Cursos y vencimientos</h1>
-                    <p>Vigencia de los cursos de protección radiológica de cada empresa cliente.</p>
-                </div>
-            </div>
-
-            <div class="alert alert-light border small d-flex align-items-center gap-2">
-                <i class="fa-solid fa-circle-info text-secondary"></i>
-                <span>Vista de consulta. La creación y edición de cursos la realiza el Administrador.
-                Un curso se marca <strong>por vencer</strong> cuando faltan 6 meses o menos.</span>
-            </div>
-
-            <!-- Métricas (cada tarjeta filtra la tabla) -->
-            <div class="row g-3 mb-4">
-                <div class="col-sm-6 col-xl-3">
-                    <a class="card kpi" th:href="@{/supervisor/cursos(empresa=${empresaSel},curso=${cursoSel})}">
-                        <div class="kpi-icon icon-dark"><i class="fa-solid fa-users"></i></div>
+                    <div class="page-header">
                         <div>
-                            <div class="kpi-valor" th:text="${totalParticipantes}">7</div>
-                            <div class="kpi-label">Participantes</div>
+                            <div class="eyebrow">[[#{supervisor.cursosv.eyebrow}]]</div>
+                            <h1>[[#{supervisor.cursosv.titulo}]]</h1>
+                            <p>[[#{supervisor.cursosv.descripcion}]]</p>
                         </div>
-                    </a>
-                </div>
-                <div class="col-sm-6 col-xl-3">
-                    <a class="card kpi" th:href="@{/supervisor/cursos(empresa=${empresaSel},curso=${cursoSel},estado='VIGENTE')}">
-                        <div class="kpi-icon icon-success"><i class="fa-solid fa-circle-check"></i></div>
-                        <div>
-                            <div class="kpi-valor" th:text="${vigentes}">3</div>
-                            <div class="kpi-label">Vigentes</div>
-                        </div>
-                    </a>
-                </div>
-                <div class="col-sm-6 col-xl-3">
-                    <a class="card kpi" th:href="@{/supervisor/cursos(empresa=${empresaSel},curso=${cursoSel},estado='POR_VENCER')}">
-                        <div class="kpi-icon icon-warning"><i class="fa-solid fa-clock"></i></div>
-                        <div>
-                            <div class="kpi-valor" th:text="${porVencer}">2</div>
-                            <div class="kpi-label">Por vencer (≤ 6 meses)</div>
-                        </div>
-                    </a>
-                </div>
-                <div class="col-sm-6 col-xl-3">
-                    <a class="card kpi" th:href="@{/supervisor/cursos(empresa=${empresaSel},curso=${cursoSel},estado='VENCIDO')}">
-                        <div class="kpi-icon icon-danger"><i class="fa-solid fa-calendar-xmark"></i></div>
-                        <div>
-                            <div class="kpi-valor" th:text="${vencidos}">2</div>
-                            <div class="kpi-label">Vencidos</div>
-                        </div>
-                    </a>
-                </div>
-            </div>
+                    </div>
 
-            <div class="card">
-                <div class="card-header">
-                    <form class="row g-2 align-items-end filtros" method="get" th:action="@{/supervisor/cursos}">
-                        <div class="col-md-3">
-                            <label for="empresa">Empresa</label>
-                            <select id="empresa" name="empresa" class="form-select form-select-sm">
-                                <option value="">Todas</option>
-                                <option th:each="e : ${empresas}" th:value="${e.idEmpresa}" th:text="${e.nombre}"
-                                        th:selected="${empresaSel != null and empresaSel == e.idEmpresa}">Clínica Central</option>
-                            </select>
+                    <div class="alert alert-light border small d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-circle-info text-secondary"></i>
+                        [[#{supervisor.cursosv.alerta}]]
+                    </div>
+
+                    <!-- Métricas (cada tarjeta filtra la tabla) -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-6 col-xl-3">
+                            <a class="card kpi" th:href="@{/supervisor/cursos(empresa=${empresaSel},curso=${cursoSel})}">
+                                <div class="kpi-icon icon-dark"><i class="fa-solid fa-users"></i></div>
+                                <div>
+                                    <div class="kpi-valor" th:text="${totalParticipantes}">7</div>
+                                    <div class="kpi-label">
+                                        [[#{supervisor.cursosv.participantes}]]
+                                    </div>
+                                </div>
+                            </a>
                         </div>
-                        <div class="col-md-3">
-                            <label for="curso">Curso</label>
-                            <select id="curso" name="curso" class="form-select form-select-sm">
-                                <option value="">Todos</option>
-                                <option th:each="c : ${cursos}" th:value="${c.idCurso}" th:text="${c.descripcion}"
-                                        th:selected="${cursoSel != null and cursoSel == c.idCurso}">Protección Radiológica</option>
-                            </select>
+                        <div class="col-sm-6 col-xl-3">
+                            <a class="card kpi" th:href="@{/supervisor/cursos(empresa=${empresaSel},curso=${cursoSel},estado='VIGENTE')}">
+                                <div class="kpi-icon icon-success"><i class="fa-solid fa-circle-check"></i></div>
+                                <div>
+                                    <div class="kpi-valor" th:text="${vigentes}">3</div>
+                                    <div class="kpi-label">[[#{supervisor.cursosv.vigentes}]]</div>
+                                </div>
+                            </a>
                         </div>
-                        <div class="col-md-3">
-                            <label for="estado">Estado</label>
-                            <select id="estado" name="estado" class="form-select form-select-sm">
-                                <option value="">Todos</option>
-                                <option value="VIGENTE" th:selected="${estadoSel == 'VIGENTE'}">Vigente</option>
-                                <option value="POR_VENCER" th:selected="${estadoSel == 'POR_VENCER'}">Por vencer</option>
-                                <option value="VENCIDO" th:selected="${estadoSel == 'VENCIDO'}">Vencido</option>
-                            </select>
+                        <div class="col-sm-6 col-xl-3">
+                            <a class="card kpi" th:href="@{/supervisor/cursos(empresa=${empresaSel},curso=${cursoSel},estado='POR_VENCER')}">
+                                <div class="kpi-icon icon-warning"><i class="fa-solid fa-clock"></i></div>
+                                <div>
+                                    <div class="kpi-valor" th:text="${porVencer}">2</div>
+                                    <div class="kpi-label">
+                                        [[#{supervisor.cursosv.porvencer}]]
+                                    </div>
+                                </div>
+                            </a>
                         </div>
-                        <div class="col-md-3 d-flex gap-2">
-                            <button type="submit" class="btn btn-sm btn-rg flex-fill">
-                                <i class="fa-solid fa-filter me-1"></i> Filtrar
-                            </button>
-                            <a th:href="@{/supervisor/cursos}" class="btn btn-sm btn-outline-rg">Limpiar</a>
+                        <div class="col-sm-6 col-xl-3">
+                            <a class="card kpi" th:href="@{/supervisor/cursos(empresa=${empresaSel},curso=${cursoSel},estado='VENCIDO')}">
+                                <div class="kpi-icon icon-danger"><i class="fa-solid fa-calendar-xmark"></i></div>
+                                <div>
+                                    <div class="kpi-valor" th:text="${vencidos}">2</div>
+                                    <div class="kpi-label">[[#{supervisor.cursosv.vencidos}]]</div>
+                                </div>
+                            </a>
                         </div>
-                    </form>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <form class="row g-2 align-items-end filtros" method="get" th:action="@{/supervisor/cursos}">
+                                <div class="col-md-3">
+                                    <label for="empresa">[[#{tabla.empresa}]]</label>
+                                    <select id="empresa" name="empresa" class="form-select form-select-sm">
+                                        <option value="">[[#{supervisor.filtro.todas}]]</option>
+                                        <option th:each="e : ${empresas}" th:value="${e.idEmpresa}" th:text="${e.nombre}"
+                                                th:selected="${empresaSel != null and empresaSel == e.idEmpresa}">Clínica Central</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="curso">[[#{supervisor.cursosv.curso}]]</label>
+                                    <select id="curso" name="curso" class="form-select form-select-sm">
+                                        <option value="">[[#{supervisor.filtro.todos}]]</option>
+                                        <option th:each="c : ${cursos}" th:value="${c.idCurso}" th:text="${c.descripcion}"
+                                                th:selected="${cursoSel != null and cursoSel == c.idCurso}">Protección Radiológica</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="estado">[[#{tabla.estado}]]</label>
+                                    <select id="estado" name="estado" class="form-select form-select-sm">
+
+                                        <option value="">
+                                            [[#{supervisor.filtro.todos}]]
+                                        </option>
+
+                                        <option value="VIGENTE"
+                                                th:selected="${estadoSel == 'VIGENTE'}">
+                                            [[#{supervisor.estado.vigente}]]
+                                        </option>
+
+                                        <option value="POR_VENCER"
+                                                th:selected="${estadoSel == 'POR_VENCER'}">
+                                            [[#{supervisor.estado.porvencer}]]
+                                        </option>
+
+                                        <option value="VENCIDO"
+                                                th:selected="${estadoSel == 'VENCIDO'}">
+                                            [[#{supervisor.estado.vencido}]]
+                                        </option>
+
+                                    </select>
+                                </div>
+                                <div class="col-md-3 d-flex gap-2">
+                                    <button type="submit" class="btn btn-sm btn-rg flex-fill">
+                                        <i class="fa-solid fa-filter me-1"></i>
+                                        [[#{supervisor.boton.filtrar}]]
+                                    </button>
+                                    <a th:href="@{/supervisor/cursos}" class="btn btn-sm btn-outline-rg">[[#{supervisor.boton.limpiar}]]</a>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="table-responsive" th:if="${not #lists.isEmpty(participantes)}">
+                            <table class="table table-hover table-rg">
+                                <thead>
+                                    <tr>
+                                        <th>[[#{supervisor.cursosv.participante}]]</th>
+                                        <th>[[#{supervisor.cursosv.curso}]]</th>
+                                        <th>[[#{tabla.empresa}]]</th>
+                                        <th>[[#{supervisor.cursosv.emision}]]</th>
+                                        <th>[[#{supervisor.cursosv.vencimiento}]]</th>
+                                        <th class="num">[[#{supervisor.cursosv.tiempo}]]</th>
+                                        <th>[[#{tabla.estado}]]</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="v : ${participantes}">
+                                        <td>
+                                            <div class="fw-semibold" th:text="${v.participante.nombreParticipante}">Ana Vargas</div>
+                                            <div class="texto-sec" th:text="${v.participante.correo}">ana@test.com</div>
+                                        </td>
+                                        <td>
+                                            <div th:text="${v.participante.curso.descripcion}">Protección Radiológica</div>
+                                            <div class="texto-sec" th:if="${v.participante.curso.vigenciaMeses != null}"
+                                                 th:text="'Vigencia ' + ${v.participante.curso.vigenciaMeses} + ' meses'">Vigencia 24 meses</div>
+                                        </td>
+                                        <td th:text="${v.participante.curso.empresa != null ? v.participante.curso.empresa.nombre : '-'}">Clínica Central</td>
+                                        <td th:text="${#temporals.format(v.participante.fechaEmision, 'dd/MM/yyyy')}">30/01/2025</td>
+                                        <td th:text="${v.vencimiento != null ? #temporals.format(v.vencimiento, 'dd/MM/yyyy') : '-'}">30/01/2027</td>
+                                        <td class="num texto-sec">
+                                            <span th:if="${v.estadoVigencia == 'VENCIDO'}"
+                                                  th:text="'hace ' + ${-v.diasRestantes} + ' días'">hace 60 días</span>
+                                            <span th:if="${v.estadoVigencia == 'VIGENTE' or v.estadoVigencia == 'POR_VENCER'}"
+                                                  th:text="'en ' + ${v.diasRestantes} + ' días'">en 90 días</span>
+                                        </td>
+                                        <td>
+                                            <span class="badge-estado"
+                                                  th:classappend="'bg-' + ${v.estadoColor} + '-subtle text-' + ${v.estadoColor} + '-emphasis'"
+                                                  th:text="${v.estadoTexto}">Por vencer</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="vacio" th:if="${#lists.isEmpty(participantes)}">
+                            <div><i class="fa-solid fa-graduation-cap"></i></div>
+                            [[#{supervisor.cursosv.vacio}]]
+                        </div>
+                    </div>
+
                 </div>
 
-                <div class="table-responsive" th:if="${not #lists.isEmpty(participantes)}">
-                    <table class="table table-hover table-rg">
-                        <thead>
-                        <tr>
-                            <th>Participante</th>
-                            <th>Curso</th>
-                            <th>Empresa</th>
-                            <th>Emisión</th>
-                            <th>Vencimiento</th>
-                            <th class="num">Tiempo</th>
-                            <th>Estado</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr th:each="v : ${participantes}">
-                            <td>
-                                <div class="fw-semibold" th:text="${v.participante.nombreParticipante}">Ana Vargas</div>
-                                <div class="texto-sec" th:text="${v.participante.correo}">ana@test.com</div>
-                            </td>
-                            <td>
-                                <div th:text="${v.participante.curso.descripcion}">Protección Radiológica</div>
-                                <div class="texto-sec" th:if="${v.participante.curso.vigenciaMeses != null}"
-                                     th:text="'Vigencia ' + ${v.participante.curso.vigenciaMeses} + ' meses'">Vigencia 24 meses</div>
-                            </td>
-                            <td th:text="${v.participante.curso.empresa != null ? v.participante.curso.empresa.nombre : '-'}">Clínica Central</td>
-                            <td th:text="${#temporals.format(v.participante.fechaEmision, 'dd/MM/yyyy')}">30/01/2025</td>
-                            <td th:text="${v.vencimiento != null ? #temporals.format(v.vencimiento, 'dd/MM/yyyy') : '-'}">30/01/2027</td>
-                            <td class="num texto-sec">
-                                <span th:if="${v.estadoVigencia == 'VENCIDO'}"
-                                      th:text="'hace ' + ${-v.diasRestantes} + ' días'">hace 60 días</span>
-                                <span th:if="${v.estadoVigencia == 'VIGENTE' or v.estadoVigencia == 'POR_VENCER'}"
-                                      th:text="'en ' + ${v.diasRestantes} + ' días'">en 90 días</span>
-                            </td>
-                            <td>
-                                <span class="badge-estado"
-                                      th:classappend="'bg-' + ${v.estadoColor} + '-subtle text-' + ${v.estadoColor} + '-emphasis'"
-                                      th:text="${v.estadoTexto}">Por vencer</span>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="vacio" th:if="${#lists.isEmpty(participantes)}">
-                    <div><i class="fa-solid fa-graduation-cap"></i></div>
-                    No hay participantes con los filtros seleccionados.
-                </div>
-            </div>
+            </main>
 
         </div>
 
-    </main>
-
-</div>
-
-<th:block th:replace="~{supervisor/fragmentos :: scripts}"></th:block>
+    <th:block th:replace="~{supervisor/fragmentos :: scripts}"></th:block>
+    <script th:src="@{/js/idioma.js}"></script>
 
 </body>
 </html>

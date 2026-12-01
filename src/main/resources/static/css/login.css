@@ -130,3 +130,20 @@ body{
     border-radius:5px;
     font-size:14px;
 }
+
+
+.recuperar-password{
+    text-align:center;
+    margin-top:15px;
+}
+
+.recuperar-password a{
+    color:#0a4a8a;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:600;
+}
+
+.recuperar-password a:hover{
+    text-decoration:underline;
+}

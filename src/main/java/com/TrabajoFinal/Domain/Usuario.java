@@ -36,4 +36,13 @@ public class Usuario {
     @JoinColumn(name = "id_empresa")
     private Empresa empresa;
 
+    @Column(length = 100)
+    private String claveRecuperacion;
+
+    @Column(length = 100)
+    private String apellidos;
+
+    @Column(nullable = false)
+    private boolean activo = true;
+
 }

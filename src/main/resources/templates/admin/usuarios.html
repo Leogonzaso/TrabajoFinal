@@ -8,7 +8,7 @@
         <meta name="viewport"
               content="width=device-width, initial-scale=1.0">
 
-        <title>Gestión de Usuarios - Radiation Group</title>
+        <title>[[#{usuario.gestion.titulo}]]</title>
 
         <!-- Bootstrap -->
         <link rel="stylesheet"
@@ -42,15 +42,14 @@
 
                     <!-- Titulo principal -->
                     <div class="d-flex justify-content-between
-                                align-items-center flex-wrap gap-3 mb-4">
+                         align-items-center flex-wrap gap-3 mb-4">
 
                         <div>
 
-                            <h1>Gestión de Usuarios y Roles</h1>
+                            <h1>[[#{usuario.gestion.encabezado}]]</h1>
 
                             <p class="text-secondary">
-                                Administración de usuarios,
-                                empresas y permisos del sistema.
+                                [[#{usuario.gestion.descripcion}]]
                             </p>
 
                         </div>
@@ -58,7 +57,7 @@
                         <a th:href="@{/admin/usuarios/nuevo}"
                            class="btn btn-primary">
 
-                            + Registrar usuario
+                            + [[#{usuario.registrar}]]
 
                         </a>
 
@@ -70,7 +69,7 @@
                          role="alert">
 
                         <span th:text="${exito}">
-                            Operación realizada correctamente.
+                            [[#{empresa.operacionExitosa}]]
                         </span>
 
                     </div>
@@ -81,7 +80,7 @@
                          role="alert">
 
                         <span th:text="${error}">
-                            Ocurrió un error.
+                            [[#{empresa.errorGenerico}]]
                         </span>
 
                     </div>
@@ -92,7 +91,7 @@
                         <div class="card-header bg-white py-3">
 
                             <h5 class="mb-0">
-                                Filtrar usuarios por empresa
+                                [[#{usuario.filtro.titulo}]]
                             </h5>
 
                         </div>
@@ -108,7 +107,7 @@
 
                                         <label for="idEmpresa"
                                                class="form-label">
-                                            Empresa
+                                            [[#{tabla.empresa}]]
                                         </label>
 
                                         <select id="idEmpresa"
@@ -117,7 +116,7 @@
 
                                             <option value=""
                                                     th:selected="${idEmpresaSeleccionada == null}">
-                                                Todas las empresas
+                                                [[#{usuario.todasEmpresas}]]
                                             </option>
 
                                             <option th:each="empresa : ${empresas}"
@@ -140,14 +139,14 @@
                                             <button type="submit"
                                                     class="btn btn-primary">
 
-                                                Filtrar
+                                                [[#{accion.filtrar}]]
 
                                             </button>
 
                                             <a th:href="@{/admin/usuarios}"
                                                class="btn btn-outline-secondary">
 
-                                                Mostrar todos
+                                                [[#{usuario.mostrarTodos}]]
 
                                             </a>
 
@@ -169,7 +168,7 @@
                         <div class="card-header bg-white py-3">
 
                             <h5 class="mb-0">
-                                Usuarios registrados
+                                [[#{usuario.registrados}]]
                             </h5>
 
                         </div>
@@ -179,23 +178,27 @@
                             <div class="table-responsive">
 
                                 <table class="table table-striped
-                                              table-hover align-middle">
+                                       table-hover align-middle">
 
                                     <thead class="table-dark">
 
                                         <tr>
 
-                                            <th>ID</th>
+                                            <th>[[#{tabla.id}]]</th>
 
-                                            <th>Nombre</th>
+                                            <th>[[#{tabla.nombre}]]</th>
 
-                                            <th>Correo electrónico</th>
+                                            <th th:text="#{usuario.apellidos}">Apellidos</th>
 
-                                            <th>Empresa</th>
+                                            <th>[[#{empresa.correo}]]</th>
 
-                                            <th>Rol</th>
+                                            <th>[[#{tabla.empresa}]]</th>
 
-                                            <th>Acciones</th>
+                                            <th>[[#{usuario.rolSimple}]]</th>
+
+                                            <th th:text="#{usuario.activo}">Activo</th>
+
+                                            <th>[[#{tabla.accion}]]</th>
 
                                         </tr>
 
@@ -214,6 +217,8 @@
                                                 Administrador
                                             </td>
 
+                                            <td th:text="${usuario.apellidos}"></td>
+
                                             <td th:text="${usuario.correo}">
                                                 admin@correo.com
                                             </td>
@@ -222,7 +227,7 @@
                                             <td>
 
                                                 <span th:text="${usuario.empresa != null ? usuario.empresa.nombre : 'Sin empresa'}">
-                                                    Empresa
+                                                    [[#{tabla.empresa}]]
                                                 </span>
 
                                             </td>
@@ -239,13 +244,22 @@
 
                                             </td>
 
+                                            <!-- Estado del usuario -->
+                                            <td>
+                                                <span class="badge"
+                                                      th:classappend="${usuario.activo} ? 'text-bg-success' : 'text-bg-secondary'"
+                                                      th:text="${usuario.activo} ? #{usuario.activo} : #{usuario.inactivo}">
+                                                    Activo
+                                                </span>
+                                            </td>
+
                                             <!-- Acciones -->
                                             <td>
 
                                                 <a class="btn btn-warning btn-sm"
                                                    th:href="@{/admin/usuarios/editar/{id}(id=${usuario.idUsuario})}">
 
-                                                    Editar
+                                                    [[#{accion.modificar}]]
 
                                                 </a>
 
@@ -256,11 +270,10 @@
                                         <!-- Cuando no existen usuarios -->
                                         <tr th:if="${#lists.isEmpty(usuarios)}">
 
-                                            <td colspan="6"
+                                            <td colspan="8"
                                                 class="text-center text-secondary py-4">
 
-                                                No hay usuarios registrados
-                                                para el filtro seleccionado.
+                                                [[#{usuario.vacio}]]
 
                                             </td>
 
@@ -278,7 +291,7 @@
 
                             <span class="text-secondary">
 
-                                Total de usuarios mostrados:
+                                [[#{usuario.total}]]
 
                                 <strong th:text="${#lists.size(usuarios)}">
                                     0
@@ -299,7 +312,7 @@
         <!-- Bootstrap JavaScript -->
         <script th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}">
         </script>
-
+        <script th:src="@{/js/idioma.js}"></script>
     </body>
 
 </html>

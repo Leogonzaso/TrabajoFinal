@@ -27,6 +27,8 @@ public class CursoConsultaService {
     public List<VigenciaParticipante> listar(Long idEmpresa, Long idCurso, String estado) {
         List<VigenciaParticipante> lista = new ArrayList<>();
 
+//         Se recorren todos los participantes ordenados por fecha de vencimiento
+//         y se van descartando los que no cumplen los filtros
         for (ParticipanteCurso p : participanteRepository.findAllByOrderByFechaVencimientoAsc()) {
             if (p.getCurso() == null) {
                 continue;
@@ -38,6 +40,7 @@ public class CursoConsultaService {
                     || !idEmpresa.equals(p.getCurso().getEmpresa().getIdEmpresa()))) {
                 continue;
             }
+//             El estado se calcula antes de filtrar por estado
             VigenciaParticipante v = calcular(p);
             if (estado != null && !estado.isBlank() && !estado.equals(v.getEstadoVigencia())) {
                 continue;
@@ -64,11 +67,13 @@ public class CursoConsultaService {
             return new VigenciaParticipante(p, null, "SIN_FECHA", 0);
         }
 
+//         Días que faltan (si ya venció el número sale negativo)
         long dias = ChronoUnit.DAYS.between(hoy, vence);
         String estado;
         if (vence.isBefore(hoy)) {
             estado = "VENCIDO";
         } else if (!vence.isAfter(hoy.plusMonths(MESES_ALERTA))) {
+//             Vence dentro de los próximos 6 meses
             estado = "POR_VENCER";
         } else {
             estado = "VIGENTE";

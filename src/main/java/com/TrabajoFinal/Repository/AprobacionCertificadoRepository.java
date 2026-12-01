@@ -7,5 +7,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface AprobacionCertificadoRepository
         extends JpaRepository<AprobacionCertificado, Long> {
 
+    // Aprobaciones de un certificado, la más reciente primero
     List<AprobacionCertificado> findByCertificadoIdCertificadoOrderByFechaAprobacionDesc(Long idCertificado);
 }

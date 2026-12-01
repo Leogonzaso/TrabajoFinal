@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import lombok.Data;
 
+// Stock de un item físico del inventario
 @Data
 @Entity
 @Table(name = "producto")
@@ -21,6 +22,7 @@ public class Producto {
     @Column(name = "stock_actual")
     private Integer stockActual;
 
+    // Si el stock baja de aquí el producto se considera crítico
     @Column(name = "stock_minimo")
     private Integer stockMinimo;
 

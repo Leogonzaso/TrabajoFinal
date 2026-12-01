@@ -3,7 +3,7 @@
 
     <head>
         <meta charset="UTF-8">
-        <title>Modificar curso</title>
+        <title>[[#{admin.curso.modificar.titulo}]]</title>
         <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
         <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.min.css}">
         <link rel="stylesheet" th:href="@{/css/menu.css}">
@@ -21,8 +21,9 @@
 
                 <div class="contenido">
 
-                    <h1>Modificar curso</h1>
+                    <h1>[[#{admin.curso.modificar.titulo}]]</h1>
                     <p class="text-muted" th:text="'Curso #' + ${curso.idCurso}"></p>
+                    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
 
                     <div class="card" style="max-width: 700px;">
                         <div class="card-body">
@@ -31,13 +32,13 @@
                                 <input type="hidden" name="idCurso" th:value="${curso.idCurso}">
 
                                 <div class="mb-3">
-                                    <label class="form-label">Descripción</label>
+                                    <label class="form-label">[[#{curso.descripcion}]]</label>
                                     <input type="text" name="descripcion" class="form-control" maxlength="200"
                                            th:value="${curso.descripcion}" required>
                                 </div>
 
                                 <div class="mb-3">
-                                    <label class="form-label">Empresa</label>
+                                    <label class="form-label">[[#{tabla.empresa}]]</label>
                                     <select name="empresa.idEmpresa" class="form-select" required>
                                         <option th:each="e : ${empresas}" th:value="${e.idEmpresa}" th:text="${e.nombre}"
                                                 th:selected="${curso.empresa != null and e.idEmpresa == curso.empresa.idEmpresa}"></option>
@@ -45,7 +46,7 @@
                                 </div>
 
                                 <div class="mb-3">
-                                    <label class="form-label">Responsable</label>
+                                    <label class="form-label">[[#{curso.responsable}]]</label>
                                     <select name="responsable.idUsuario" class="form-select" required>
                                         <option th:each="u : ${usuarios}" th:value="${u.idUsuario}" th:text="${u.nombre}"
                                                 th:selected="${curso.responsable != null and u.idUsuario == curso.responsable.idUsuario}"></option>
@@ -53,15 +54,15 @@
                                 </div>
 
                                 <div class="mb-3">
-                                    <label class="form-label">Vigencia (meses)</label>
+                                    <label class="form-label">[[#{curso.vigenciaMeses}]]</label>
                                     <input type="number" name="vigenciaMeses" class="form-control" min="1"
                                            th:value="${curso.vigenciaMeses}" required>
                                 </div>
 
                                 <button type="submit" class="btn btn-success">
-                                    <i class="fas fa-check"></i> Guardar cambios
+                                   <i class="fas fa-check"></i> [[#{accion.guardarCambios}]]
                                 </button>
-                                <a th:href="@{/admin/cursos}" class="btn btn-secondary">Volver</a>
+                                <a th:href="@{/admin/cursos}" class="btn btn-secondary">[[#{accion.volver}]]</a>
 
                             </form>
                         </div>
@@ -72,5 +73,6 @@
 
         </div>
         <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+        <script th:src="@{/js/idioma.js}"></script>
     </body>
 </html>

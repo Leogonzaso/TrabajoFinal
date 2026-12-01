@@ -3,7 +3,7 @@
 
     <head>
 
-        <title>Empresas</title>
+        <title>[[#{tecnico.cursos.titulo}]]</title>
 
         <link rel="stylesheet"
               th:href="@{/css/menu.css}">
@@ -28,10 +28,12 @@
 
                 <div class="contenido">
 
-                    <h1>Cursos</h1>
+                    <h1>[[#{tecnico.cursos.encabezado}]]</h1>
 
                     <p>
-                         Cursos pendientes
+                    <p>
+                        [[#{tecnico.cursos.descripcion}]]
+                    </p>
                     </p>
 
                 </div>
@@ -39,7 +41,7 @@
             </main>
 
         </div>
-
+<script th:src="@{/js/idioma.js}"></script>
     </body>
 
 </html>

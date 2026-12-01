@@ -3,7 +3,7 @@
 
     <head>
 
-        <title>Equipos</title>
+        <title>[[#{equipos.titulo}]]</title>
 
         <link rel="stylesheet"
               th:href="@{/css/menu.css}">
@@ -34,7 +34,7 @@
                     <div class="container-fluid mt-4">
 
                         <h1 class="mb-4">
-                            Gestión de Equipos
+                            [[#{equipos.gestion}]]
                         </h1>
 
                         <div th:if="${exito}"
@@ -54,7 +54,7 @@
                         <div class="card shadow">
 
                             <div class="card-header bg-primary text-white">
-                                Registro de Equipos
+                                [[#{equipos.registro}]]
                             </div>
 
                             <div class="card-body">
@@ -71,7 +71,7 @@
                                         <div class="col-md-6 mb-3">
 
                                             <label class="form-label">
-                                                Empresa
+                                                [[#{tabla.empresa}]]
                                             </label>
 
                                             <select class="form-select"
@@ -79,7 +79,7 @@
                                                     required>
 
                                                 <option value="">
-                                                    Seleccione una empresa
+                                                    [[#{equipos.seleccioneEmpresa}]]
                                                 </option>
 
                                                 <option th:each="e : ${empresas}"
@@ -94,7 +94,7 @@
                                         <div class="col-md-6 mb-3">
 
                                             <label class="form-label">
-                                                Identificador
+                                                [[#{equipos.identificador}]]
                                             </label>
 
                                             <input type="text"
@@ -107,7 +107,7 @@
                                         <div class="col-md-6 mb-3">
 
                                             <label class="form-label">
-                                                Fabricante
+                                                [[#{equipos.fabricante}]]
                                             </label>
 
                                             <input type="text"
@@ -120,7 +120,7 @@
                                         <div class="col-md-6 mb-3">
 
                                             <label class="form-label">
-                                                Modelo
+                                                [[#{equipos.modelo}]]
                                             </label>
 
                                             <input type="text"
@@ -133,7 +133,7 @@
                                         <div class="col-md-6 mb-3">
 
                                             <label class="form-label">
-                                                Número de Serie
+                                                [[#{equipos.numeroSerie}]]
                                             </label>
 
                                             <input type="text"
@@ -146,7 +146,7 @@
                                         <div class="col-md-6 mb-3">
 
                                             <label class="form-label">
-                                                Ubicación
+                                                [[#{tabla.ubicacion}]]
                                             </label>
 
                                             <input type="text"
@@ -161,7 +161,7 @@
                                     <button type="submit"
                                             class="btn btn-success">
 
-                                        Guardar Equipo
+                                        [[#{equipos.guardar}]]
 
                                     </button>
 
@@ -174,7 +174,7 @@
                         <div class="card shadow mt-4">
 
                             <div class="card-header bg-dark text-white">
-                                Equipos Registrados
+                                [[#{equipos.registrados}]]
                             </div>
 
                             <div class="card-body">
@@ -184,15 +184,15 @@
                                     <thead>
 
                                         <tr>
-                                            <th>ID</th>
-                                            <th>Empresa</th>
-                                            <th>Identificador</th>
-                                            <th>Fabricante</th>
-                                            <th>Modelo</th>
-                                            <th>Serie</th>
-                                            <th>Ubicación</th>
-                                            <th>Estado</th>
-                                            <th>Acciones</th>
+                                            <th>[[#{tabla.id}]]</th>
+                                            <th>[[#{tabla.empresa}]]</th>
+                                            <th>[[#{equipos.identificador}]]</th>
+                                            <th>[[#{equipos.fabricante}]]</th>
+                                            <th>[[#{equipos.modelo}]]</th>
+                                            <th>[[#{equipos.serie}]]</th>
+                                            <th>[[#{tabla.ubicacion}]]</th>
+                                            <th>[[#{tabla.estado}]]</th>
+                                            <th>[[#{tabla.accion}]]</th>
                                         </tr>
 
                                     </thead>
@@ -219,12 +219,12 @@
 
                                                 <span th:if="${e.estado == 'ACTIVO'}"
                                                       class="badge bg-success">
-                                                    ACTIVO
+                                                    [[#{inventario.estado.activo}]]
                                                 </span>
 
                                                 <span th:if="${e.estado == 'INACTIVO'}"
                                                       class="badge bg-danger">
-                                                    INACTIVO
+                                                    [[#{inventario.estado.inactivo}]]
                                                 </span>
 
                                             </td>
@@ -234,7 +234,7 @@
                                                 <a class="btn btn-warning btn-sm"
                                                    th:href="@{/admin/equipos/editar/{id}(id=${e.idEquipo})}">
 
-                                                    Modificar
+                                                    [[#{accion.modificar}]]
 
                                                 </a>
 
@@ -245,7 +245,7 @@
                                                     <button type="submit"
                                                             class="btn btn-danger btn-sm">
 
-                                                        Inactivar
+                                                        [[#{equipos.inactivar}]]
 
                                                     </button>
 
@@ -270,6 +270,6 @@
             </main>
 
         </div>
-
+<script th:src="@{/js/idioma.js}"></script>
     </body>
 </html>

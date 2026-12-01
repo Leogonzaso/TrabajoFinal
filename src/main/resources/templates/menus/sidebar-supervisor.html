@@ -16,50 +16,48 @@
 
                 <div class="titulo-menu">
 
-                    PORTAL DE SERVICIOS
+                    [[#{sidebar.portal}]]
 
                 </div>
 
                 <ul>
+
                     <!-- Menú del módulo Supervisor -->
+
                     <li>
                         <a th:href="@{/supervisor/inicio}"
                            th:classappend="${activePage == 'inicio'} ? 'active'">
-                            Resumen
+                            [[#{sidebar.resumen}]]
                         </a>
                     </li>
-
 
                     <li>
                         <a th:href="@{/supervisor/revision}"
                            th:classappend="${activePage == 'revision'} ? 'active'">
-                            Revisar Certificados
+                            [[#{supervisor.revision}]]
                         </a>
                     </li>
 
                     <li>
                         <a th:href="@{/supervisor/inventario}"
                            th:classappend="${activePage == 'inventario'} ? 'active'">
-                            Reporte de Inventario
+                            [[#{supervisor.inventario}]]
                         </a>
                     </li>
-
 
                     <li>
                         <a th:href="@{/supervisor/cursos}"
                            th:classappend="${activePage == 'cursos'} ? 'active'">
-                            Cursos y vencimientos
+                            [[#{supervisor.cursos}]]
                         </a>
                     </li>
-
 
                     <li>
                         <a th:href="@{/supervisor/cuenta}"
                            th:classappend="${activePage == 'cuenta'} ? 'active'">
-                            Mi cuenta
+                            [[#{header.micuenta}]]
                         </a>
                     </li>
-
 
                     <li>
                         <form th:action="@{/logout}"
@@ -68,7 +66,7 @@
                             <button class="logout-btn"
                                     type="submit">
 
-                                Cerrar sesión
+                                [[#{sidebar.logout}]]
 
                             </button>
 
@@ -79,9 +77,15 @@
 
                 <div class="supervisor-info">
 
-                    <strong th:text="${nombreUsuario != null ? nombreUsuario : 'Supervisor'}">Supervisor</strong>
+                    <strong th:if="${nombreUsuario != null}" th:text="${nombreUsuario}"></strong>
 
-                    <p>Supervisor · Radiation Group</p>
+                    <strong th:unless="${nombreUsuario != null}">
+                        [[#{supervisor.rol}]]
+                    </strong>
+
+                    <p>
+                        [[#{supervisor.info}]]
+                    </p>
 
                 </div>
 
