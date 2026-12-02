@@ -13,7 +13,7 @@ public class AprobacionCertificado {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_aprobacion")
-    private Long idAprobacion;
+    private Integer idAprobacion;
 
     @ManyToOne
     @JoinColumn(name = "id_certificado")
