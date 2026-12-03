@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <body>
+
+        <!-- Fragmento 1, muestra el botón para continuar con los servicios seleccionados -->
+        <div th:fragment="verCarrito">
+
+            <!-- Mensaje de error, si el servicio no se pudo agregar -->
+            <div th:if="${errorMensaje}" class="alert alert-danger mt-3" th:text="${errorMensaje}"></div>
+
+            <div th:unless="${#lists.isEmpty(listaItems)}"
+                 class="alert alert-warning d-flex justify-content-between align-items-center mt-3 mb-0">
+                <span>
+                    <i class="fas fa-cart-shopping"></i>
+                    Llevas <strong>[[${unidades}]]</strong> servicio(s) · Total estimado: <strong>[[${'₡' + carritoTotal}]]</strong>
+                </span>
+                <a th:href="@{/cliente/carrito}" class="btn btn-dark">
+                    Continuar <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+
+    </body>
+</html>

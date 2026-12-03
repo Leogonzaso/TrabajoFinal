@@ -14,7 +14,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.TrabajoFinal.Service.CursoService;
-
+import com.TrabajoFinal.Domain.Certificado;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @Controller
 @RequiredArgsConstructor
@@ -41,14 +45,14 @@ public class ClienteController {
         return "cliente/inicio";
     }
 
-@GetMapping("/carrito")
-public String carrito(Model model) {
+//@GetMapping("/carrito")
+//public String carrito(Model model) {
 
-    model.addAttribute("activePage", "carrito");
+    //model.addAttribute("activePage", "carrito");
 
-    return "cliente/carrito";
+    //return "cliente/carrito";
 
-}
+//}
 @GetMapping("/tramites")
 public String tramites(Model model) {
 
@@ -66,6 +70,7 @@ public String certificados(Model model, Authentication auth) {
     model.addAttribute("activePage", "certificados");
     
     return "cliente/certificados";
+    
 }
 
     @GetMapping("/cursos")
@@ -82,6 +87,29 @@ public String cursos(@RequestParam(required = false) Long idCurso,
     model.addAttribute("activePage", "cursos");
     return "cliente/cursos";
 }
+    @GetMapping("/certificados/{idCertificado}/pdf")
+    public ResponseEntity<byte[]> certificadoPdf(@PathVariable Long idCertificado,
+            Authentication auth) {
+        var usuario = usuarioRepository.findByCorreo(auth.getName());
+        try {
+            // 1. Buscar el certificado validando empresa y estado
+            Certificado certificado = certificadoService.getCertificado(idCertificado, usuario.getEmpresa());
+
+            // 2. Generar el PDF
+            byte[] archivo = certificadoService.pdf(certificado);
+
+            // 3. Enviarlo al navegador
+            return ResponseEntity.ok()
+                    .header(HttpHeaders.CONTENT_DISPOSITION,
+                            "inline; filename=\"" + certificado.getCodigoCertificado() + ".pdf\"")
+                    .contentType(MediaType.APPLICATION_PDF)
+                    .body(archivo);
+
+        } catch (IllegalArgumentException e) {
+            // El certificado no existe, no es de su empresa o no está aprobado
+            return ResponseEntity.notFound().build();
+        }
+    }
 
     @GetMapping("/cursos/reporte")
 public String reporteCursos(@RequestParam(required = false) Long idCurso,

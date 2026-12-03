@@ -58,12 +58,11 @@
                                         <td th:text="${c.fechaEmision}"></td>
                                         <td th:text="${c.fechaVencimiento}"></td>
                                         <td><span class="badge bg-success" th:text="${c.estado}"></span></td>
-                                        <td>
-                                            <a th:if="${c.archivoPdf != null}" th:href="${c.archivoPdf}"
+                                                                                <td>
+                                            <a th:href="@{/cliente/certificados/{id}/pdf(id=${c.idCertificado})}"
                                                target="_blank" class="btn btn-sm btn-outline-dark">
                                                 <i class="fas fa-file-pdf"></i> [[#{accion.verPdf}]]
                                             </a>
-                                            <span th:if="${c.archivoPdf == null}" class="text-muted">[[#{general.noDisponible}]]</span>
                                         </td>
                                     </tr>
                                 </tbody>
