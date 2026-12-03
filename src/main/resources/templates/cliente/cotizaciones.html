@@ -7,6 +7,7 @@
         <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
         <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.min.css}">
         <link rel="stylesheet" th:href="@{/css/menu.css}">
+        
     </head>
 
     <body>
@@ -26,6 +27,32 @@
 
                     <div th:if="${exito}" class="alert alert-success" th:text="${exito}"></div>
                     <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <strong>Cotiza los servicios que necesitas</strong>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3" th:each="s : ${servicios}">
+                                    <div class="card h-100">
+                                        <div class="card-body">
+                                            <h5 th:text="${s.nombre}">Servicio</h5>
+                                            <p class="text-muted" th:text="${s.descripcion}">Descripción</p>
+                                            <form th:action="@{/cliente/carrito/agregar}" method="post">
+                                                <input type="hidden" th:value="${s.idItem}" name="idItem"/>
+                                                <button type="button" class="btn btn-warning"
+                                                        onclick="addCart(this.form)">
+                                                    Seleccionar servicio
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="resultBlock"></div>
+                        </div>
+                    </div>
 
                     <div class="card mb-4">
                         <div class="card-header">
@@ -118,6 +145,8 @@
             </main>
 
         </div>
+        <script th:src="@{/webjars/jquery/jquery.min.js}"></script>
+        <script th:src="@{/js/carrito.js}"></script>
         <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
         <script th:src="@{/js/idioma.js}"></script>
     </body>
