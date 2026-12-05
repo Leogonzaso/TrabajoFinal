@@ -1,45 +1,112 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:lang="${#locale.language}">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title th:text="#{admin.inicio.titulo}">Resumen de administración</title>
+        <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+        <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.min.css}">
+        <link rel="stylesheet" th:href="@{/css/menu.css}">
+    </head>
+    <body>
+        <div class="layout">
+            <aside>
+                <div th:replace="~{menus/sidebar-admin :: sidebar}"></div>
+            </aside>
 
-<head>
+            <main class="overflow-hidden">
+                <div th:replace="~{menus/header :: header}"></div>
 
-    <title>Admin</title>
+                <div class="contenido">
+                    <div class="mb-4">
+                        <h1 class="mb-1" th:if="${nombreAdministrador != null}"
+                            th:text="#{admin.inicio.saludo(${nombreAdministrador})}"></h1>
+                        <h1 class="mb-1" th:unless="${nombreAdministrador != null}"
+                            th:text="#{admin.inicio.titulo}"></h1>
+                        <p class="text-muted mb-0" th:text="#{admin.inicio.descripcion}"></p>
+                    </div>
 
-    <link rel="stylesheet"
-          th:href="@{/css/menu.css}">
+                    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-5 g-3 mb-4">
+                        <div class="col">
+                            <a class="card h-100 shadow-sm text-dark text-decoration-none" th:href="@{/admin/empresas}">
+                                <div class="card-body">
+                                    <i class="fa-solid fa-building text-secondary mb-2" aria-hidden="true"></i>
+                                    <h2 class="h6 mb-2" th:text="#{sidebar.empresas}"></h2>
+                                    <p class="fs-3 fw-semibold mb-0" th:text="${totalEmpresas}"></p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col">
+                            <a class="card h-100 shadow-sm text-dark text-decoration-none" th:href="@{/admin/usuarios}">
+                                <div class="card-body">
+                                    <i class="fa-solid fa-users text-secondary mb-2" aria-hidden="true"></i>
+                                    <h2 class="h6 mb-2" th:text="#{admin.inicio.usuarios}"></h2>
+                                    <p class="fs-3 fw-semibold mb-0" th:text="${totalUsuarios}"></p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col">
+                            <a class="card h-100 shadow-sm text-dark text-decoration-none" th:href="@{/admin/equipos}">
+                                <div class="card-body">
+                                    <i class="fa-solid fa-screwdriver-wrench text-secondary mb-2" aria-hidden="true"></i>
+                                    <h2 class="h6 mb-2" th:text="#{sidebar.equipos}"></h2>
+                                    <p class="fs-3 fw-semibold mb-0" th:text="${totalEquipos}"></p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col">
+                            <a class="card h-100 shadow-sm text-dark text-decoration-none" th:href="@{/admin/cursos}">
+                                <div class="card-body">
+                                    <i class="fa-solid fa-book-open text-secondary mb-2" aria-hidden="true"></i>
+                                    <h2 class="h6 mb-2" th:text="#{admin.cursos.titulo}"></h2>
+                                    <p class="fs-3 fw-semibold mb-0" th:text="${totalCursos}"></p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col">
+                            <a class="card h-100 shadow-sm border-warning text-dark text-decoration-none" th:href="@{/admin/clases}">
+                                <div class="card-body">
+                                    <i class="fa-solid fa-calendar-days text-secondary mb-2" aria-hidden="true"></i>
+                                    <h2 class="h6 mb-2" th:text="#{admin.inicio.proximas}"></h2>
+                                    <p class="fs-3 fw-semibold mb-0" th:text="${totalClasesProximas}"></p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
 
-</head>
-
-<body>
-
-<div class="layout">
-
-    <aside>
-
-        <div th:replace="~{menus/sidebar-admin :: sidebar}">
+                    <section class="card shadow-sm" aria-labelledby="proximas-clases">
+                        <div class="card-header bg-white d-flex flex-wrap align-items-center justify-content-between gap-2 py-3">
+                            <h2 id="proximas-clases" class="h5 mb-0" th:text="#{admin.inicio.proximas}"></h2>
+                            <a class="btn btn-outline-dark btn-sm" th:href="@{/admin/clases}"
+                               th:text="#{admin.inicio.verAgenda}"></a>
+                        </div>
+                        <div class="card-body" th:if="${proximasClases.isEmpty()}">
+                            <p class="text-muted mb-0" th:text="#{admin.inicio.sinClases}"></p>
+                        </div>
+                        <div class="table-responsive" th:unless="${proximasClases.isEmpty()}">
+                            <table class="table table-striped align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th scope="col" th:text="#{admin.inicio.curso}"></th>
+                                        <th scope="col" th:text="#{tabla.empresa}"></th>
+                                        <th scope="col" th:text="#{admin.inicio.fecha}"></th>
+                                        <th scope="col" th:text="#{admin.inicio.cupos}"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="clase : ${proximasClases}">
+                                        <td th:text="${clase.curso.descripcion}"></td>
+                                        <td th:text="${clase.curso.empresa != null ? clase.curso.empresa.nombre : '-'}"></td>
+                                        <td th:text="${#temporals.format(clase.fechaHora, 'dd/MM/yyyy HH:mm')}"></td>
+                                        <td th:text="${clase.cupos}"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </main>
         </div>
-
-    </aside>
-
-    <main>
-
-        <div th:replace="~{menus/header :: header}">
-        </div>
-
-        <div class="contenido">
-
-            <h1>Hola María</h1>
-
-            <p>
-                Aquí puedes ver lo más importante de Clínica Central.
-            </p>
-
-        </div>
-
-    </main>
-
-</div>
-    <script th:src="@{/js/idioma.js}"></script>
-
-</body>
+        <script th:src="@{/js/idioma.js}"></script>
+    </body>
 </html>

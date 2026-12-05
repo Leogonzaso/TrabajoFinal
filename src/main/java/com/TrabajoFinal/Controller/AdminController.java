@@ -18,11 +18,14 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.TrabajoFinal.Domain.Equipo;
 import com.TrabajoFinal.Dto.FiltroInventario;
 import com.TrabajoFinal.Dto.ReporteInventario;
+import com.TrabajoFinal.Repository.ClaseCursoRepository;
 import com.TrabajoFinal.Repository.EquipoRepository;
+import com.TrabajoFinal.Service.CursoService;
 import com.TrabajoFinal.Service.ExportService;
 import com.TrabajoFinal.Service.ReporteInventarioService;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -47,11 +50,29 @@ public class AdminController {
     private ExportService exportService;
 
 
+    @Autowired
+    private CursoService cursoService;
+
+    @Autowired
+    private ClaseCursoRepository claseCursoRepository;
+
+    //Este método carga el saludo, los totales y las próximas clases del administrador.
     @GetMapping("/inicio")
-    public String inicio(Model model) {
+    public String inicio(Model model, Authentication authentication) {
+        Usuario usuario = usuarioService.obtenerPorCorreo(authentication.getName());
+        if (usuario != null && usuario.getNombre() != null && !usuario.getNombre().isBlank()) {
+            model.addAttribute("nombreAdministrador", usuario.getNombre());
+        }
 
+        LocalDateTime ahora = LocalDateTime.now();
         model.addAttribute("activePage", "inicio");
-
+        model.addAttribute("totalEmpresas", empresaService.listar().size());
+        model.addAttribute("totalUsuarios", usuarioService.listar().size());
+        model.addAttribute("totalEquipos", equipoRepository.count());
+        model.addAttribute("totalCursos", cursoService.getCursos().size());
+        model.addAttribute("totalClasesProximas", claseCursoRepository.countByFechaHoraAfter(ahora));
+        model.addAttribute("proximasClases",
+                claseCursoRepository.findTop5ByFechaHoraAfterOrderByFechaHoraAscIdClaseAsc(ahora));
         return "admin/inicio";
     }
 
