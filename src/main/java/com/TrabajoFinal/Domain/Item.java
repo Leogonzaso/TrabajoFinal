@@ -36,4 +36,8 @@ public class Item {
 
     @Column(name = "categoria")
     private String categoria;
+
+    // URL de la imagen del producto (Firebase o carpeta local)
+    @Column(name = "imagen", length = 1024)
+    private String imagen;
 }
