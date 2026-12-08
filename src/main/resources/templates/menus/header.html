@@ -23,6 +23,21 @@
 </a>
                     -->
 
+                    <!-- Foto y nombre del usuario: lleva a su perfil -->
+                    <a th:if="${usuarioActual != null}"
+                       th:href="@{/perfil}"
+                       class="usuario-chip"
+                       title="Mi perfil">
+                        <img th:if="${usuarioActual.imagen != null}"
+                             th:src="${usuarioActual.imagen}"
+                             class="avatar"
+                             alt="Foto de perfil">
+                        <span th:unless="${usuarioActual.imagen != null}"
+                              class="avatar"
+                              th:text="${#strings.isEmpty(usuarioActual.nombre) ? 'U' : #strings.toUpperCase(#strings.substring(usuarioActual.nombre, 0, 1))}">K</span>
+                        <span th:text="${usuarioActual.nombre}">Usuario</span>
+                    </a>
+
                     <div class="idioma-selector">
                         <select class="idioma"
                                 onchange="cambiarIdioma(this.value)">

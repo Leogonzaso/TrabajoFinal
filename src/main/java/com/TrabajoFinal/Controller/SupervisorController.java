@@ -247,10 +247,9 @@ public class SupervisorController {
 
     /* ============================ MI CUENTA ============================ */
 
+    // "Mi cuenta" ahora es la página de perfil compartida por todos los roles
     @GetMapping("/cuenta")
-    public String cuenta(Model model) {
-        // Vista compartida con los otros roles
-        model.addAttribute("activePage", "cuenta");
-        return "general/cuenta";
+    public String cuenta() {
+        return "redirect:/perfil";
     }
 }

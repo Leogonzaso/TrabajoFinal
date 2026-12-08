@@ -200,3 +200,117 @@ main{
 .logout-btn:hover{
     background:#f5e6ad;
 }
+
+/* ===== Imágenes: avatar del header, catálogo y perfil (Kevin) ===== */
+
+/* Chip con foto y nombre del usuario en la barra superior */
+.usuario-chip{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+    color:#333;
+    font-size:14px;
+    padding:4px 10px 4px 4px;
+    border-radius:999px;
+    transition:background .15s;
+}
+
+.usuario-chip:hover{
+    background:#f5e6ad;
+    color:#222;
+}
+
+/* Foto redonda (también se usa en la página de perfil) */
+.avatar{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    object-fit:cover;
+    background:#222;
+    color:#e7c84b;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    flex-shrink:0;
+}
+
+.avatar-lg{
+    width:140px;
+    height:140px;
+    font-size:48px;
+}
+
+/* Imagen de producto/servicio en tarjetas */
+.img-item{
+    width:100%;
+    aspect-ratio:4/3;
+    object-fit:cover;
+    background:#f1f1f1;
+    border-radius:8px 8px 0 0;
+}
+
+/* Cuando el item no tiene imagen se muestra un ícono */
+.img-item-vacia{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#bbb;
+    font-size:40px;
+}
+
+/* Banner del inicio del cliente */
+.banner-inicio{
+    position:relative;
+    border-radius:14px;
+    overflow:hidden;
+    min-height:230px;
+    margin-bottom:28px;
+    background:#0b1622 center/cover no-repeat;
+    display:flex;
+    align-items:center;
+}
+
+.banner-inicio::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg, rgba(11,22,34,.92) 0%, rgba(11,22,34,.75) 45%, rgba(11,22,34,.15) 100%);
+}
+
+.banner-inicio .banner-texto{
+    position:relative;
+    padding:32px 40px;
+    max-width:560px;
+    color:#fff;
+}
+
+.banner-inicio h1{
+    font-size:1.8rem;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.banner-inicio p{
+    color:#d7dde4;
+    margin-bottom:18px;
+}
+
+.btn-dorado{
+    background:#e7c84b;
+    color:#222;
+    font-weight:600;
+    border:none;
+}
+
+.btn-dorado:hover{
+    background:#f0d566;
+    color:#000;
+}
+
+@media (max-width: 768px){
+    .contenido{ padding:20px; }
+    .banner-inicio .banner-texto{ padding:24px; }
+    .usuario-chip span{ display:none; }
+}

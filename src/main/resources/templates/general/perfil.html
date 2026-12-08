@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>[[#{perfil.titulo}]]</title>
+
+        <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+        <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.min.css}">
+        <link rel="stylesheet" th:href="@{/css/menu.css}">
+    </head>
+
+    <body>
+
+        <div class="layout">
+
+            <!-- El menú cambia según el rol (lo decide PerfilController) -->
+            <aside>
+                <div th:replace="~{${sidebar} :: sidebar}"></div>
+            </aside>
+
+            <main>
+
+                <div th:replace="~{menus/header :: header}"></div>
+
+                <div class="contenido">
+
+                    <div class="mb-4">
+                        <h1>[[#{perfil.titulo}]]</h1>
+                        <p class="text-secondary mb-0">[[#{perfil.descripcion}]]</p>
+                    </div>
+
+                    <!-- Mensajes -->
+                    <div th:if="${exito}" class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="fa-solid fa-circle-check me-1"></i>
+                        <span th:text="${exito}">Listo</span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="fa-solid fa-triangle-exclamation me-1"></i>
+                        <span th:text="${error}">Error</span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+
+                    <div class="row g-4">
+
+                        <!-- ===== Foto de perfil ===== -->
+                        <div class="col-lg-4">
+                            <div class="card shadow-sm h-100">
+                                <div class="card-header bg-white fw-bold">[[#{perfil.foto}]]</div>
+                                <div class="card-body text-center">
+
+                                    <img th:if="${usuario.imagen != null}" th:src="${usuario.imagen}"
+                                         class="avatar avatar-lg mb-3" alt="Foto de perfil">
+                                    <span th:unless="${usuario.imagen != null}" class="avatar avatar-lg mb-3"
+                                          th:text="${#strings.isEmpty(usuario.nombre) ? 'U' : #strings.toUpperCase(#strings.substring(usuario.nombre, 0, 1))}">K</span>
+
+                                    <h5 class="mb-0" th:text="${usuario.nombre} + ' ' + ${usuario.apellidos != null ? usuario.apellidos : ''}">Nombre</h5>
+                                    <p class="small text-secondary" th:text="${usuario.correo}">correo@test.com</p>
+
+                                    <!-- multipart/form-data es obligatorio para enviar archivos -->
+                                    <form th:action="@{/perfil/foto}" method="post" enctype="multipart/form-data" class="text-start">
+                                        <input type="file" name="foto" accept="image/*" required
+                                               class="form-control form-control-sm mb-2">
+                                        <button type="submit" class="btn btn-dark btn-sm w-100">
+                                            <i class="fa-solid fa-camera me-1"></i> [[#{perfil.foto.subir}]]
+                                        </button>
+                                    </form>
+
+                                    <form th:if="${usuario.imagen != null}" th:action="@{/perfil/foto/quitar}" method="post" class="mt-2">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm w-100">[[#{perfil.foto.quitar}]]</button>
+                                    </form>
+
+                                    <div class="form-text mt-2">[[#{catalogo.formatos}]]</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-8">
+
+                            <!-- ===== Datos personales ===== -->
+                            <div class="card shadow-sm mb-4">
+                                <div class="card-header bg-white fw-bold">[[#{perfil.datos}]]</div>
+                                <div class="card-body">
+                                    <form th:action="@{/perfil/datos}" method="post">
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label for="nombre" class="form-label">[[#{perfil.nombre}]]</label>
+                                                <input id="nombre" name="nombre" class="form-control" required maxlength="100"
+                                                       th:value="${usuario.nombre}">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="apellidos" class="form-label">[[#{perfil.apellidos}]]</label>
+                                                <input id="apellidos" name="apellidos" class="form-control" maxlength="100"
+                                                       th:value="${usuario.apellidos}">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="correo" class="form-label">[[#{perfil.correo}]]</label>
+                                                <input id="correo" class="form-control" th:value="${usuario.correo}" disabled>
+                                                <div class="form-text">[[#{perfil.correo.ayuda}]]</div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">[[#{perfil.rol}]]</label>
+                                                <input class="form-control" th:value="${usuario.rol != null ? usuario.rol.nombre : '-'}" disabled>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">[[#{perfil.empresa}]]</label>
+                                                <input class="form-control" th:value="${usuario.empresa != null ? usuario.empresa.nombre : '-'}" disabled>
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="btn btn-dark mt-3">
+                                            <i class="fa-solid fa-floppy-disk me-1"></i> [[#{perfil.guardar}]]
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- ===== Cambiar contraseña ===== -->
+                            <div class="card shadow-sm">
+                                <div class="card-header bg-white fw-bold">[[#{perfil.password}]]</div>
+                                <div class="card-body">
+                                    <form th:action="@{/perfil/password}" method="post" id="formPassword">
+                                        <div class="row g-3">
+                                            <div class="col-md-4">
+                                                <label for="actual" class="form-label">[[#{perfil.password.actual}]]</label>
+                                                <input id="actual" name="actual" type="password" class="form-control" required
+                                                       autocomplete="current-password">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="nueva" class="form-label">[[#{perfil.password.nueva}]]</label>
+                                                <input id="nueva" name="nueva" type="password" class="form-control" required minlength="8"
+                                                       autocomplete="new-password">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="confirmar" class="form-label">[[#{perfil.password.confirmar}]]</label>
+                                                <input id="confirmar" name="confirmar" type="password" class="form-control" required minlength="8"
+                                                       autocomplete="new-password">
+                                            </div>
+                                        </div>
+                                        <div class="form-text">[[#{perfil.password.ayuda}]]</div>
+                                        <button type="submit" class="btn btn-outline-dark mt-3">
+                                            <i class="fa-solid fa-key me-1"></i> [[#{perfil.password.boton}]]
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+
+        <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+        <script th:src="@{/js/idioma.js}"></script>
+        <script>
+            // Validación rápida en el navegador: las dos contraseñas nuevas deben coincidir
+            document.getElementById('formPassword').addEventListener('submit', function (e) {
+                var nueva = document.getElementById('nueva');
+                var confirmar = document.getElementById('confirmar');
+                if (nueva.value !== confirmar.value) {
+                    e.preventDefault();
+                    confirmar.classList.add('is-invalid');
+                }
+            });
+        </script>
+    </body>
+</html>
