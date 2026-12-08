@@ -229,12 +229,10 @@ public class TecnicoController {
         return "redirect:/tecnico/inventario";
     }
 
+    // "Mi cuenta" ahora es la página de perfil compartida por todos los roles
     @GetMapping("/cuenta")
-    public String cuenta(Model model) {
-
-        model.addAttribute("activePage", "cuenta");
-
-        return "general/cuenta";
+    public String cuenta() {
+        return "redirect:/perfil";
     }
 
 }

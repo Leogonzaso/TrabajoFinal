@@ -45,4 +45,8 @@ public class Usuario {
     @Column(nullable = false)
     private boolean activo = true;
 
+    // URL de la foto de perfil (Firebase o carpeta local)
+    @Column(name = "imagen", length = 1024)
+    private String imagen;
+
 }

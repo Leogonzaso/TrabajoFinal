@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.TrabajoFinal.Service.CursoService;
+import com.TrabajoFinal.Service.CatalogoService;
 import com.TrabajoFinal.Domain.Certificado;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -30,6 +31,7 @@ public class ClienteController {
     private final CursoConsultaService cursoConsultaService;
     private final CotizacionService cotizacionService;
     private final CursoService cursoService;
+    private final CatalogoService catalogoService;
     
     
     @GetMapping("/inicio")
@@ -41,6 +43,8 @@ public class ClienteController {
         model.addAttribute("totalCertificados", certificados.size());
         model.addAttribute("totalParticipantes", participantes.size());
         model.addAttribute("porVencer", cursoConsultaService.contar(participantes, "POR_VENCER"));
+        // Productos y servicios activos con su imagen para la sección del inicio
+        model.addAttribute("destacados", catalogoService.destacados());
         model.addAttribute("activePage", "inicio");
         return "cliente/inicio";
     }
@@ -127,12 +131,10 @@ public String reporteCursos(@RequestParam(required = false) Long idCurso,
     return "cliente/reporte-historial";
 }
 
+// "Mi cuenta" ahora es la página de perfil compartida por todos los roles
 @GetMapping("/cuenta")
-public String cuenta(Model model){
-
-    model.addAttribute("activePage", "cuenta");
-
-    return "general/cuenta";
+public String cuenta(){
+    return "redirect:/perfil";
 }
 
     @GetMapping("/cotizaciones")
