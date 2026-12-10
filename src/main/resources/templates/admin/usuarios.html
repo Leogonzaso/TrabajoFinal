@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:lang="${#locale.language}">
 
     <head>
 
@@ -68,7 +68,7 @@
                          class="alert alert-success"
                          role="alert">
 
-                        <span th:text="${exito}">
+                        <span th:text="#{${exito}}">
                             [[#{empresa.operacionExitosa}]]
                         </span>
 
@@ -79,7 +79,7 @@
                          class="alert alert-danger"
                          role="alert">
 
-                        <span th:text="${error}">
+                        <span th:text="#{${error}}">
                             [[#{empresa.errorGenerico}]]
                         </span>
 
@@ -226,7 +226,7 @@
                                             <!-- Empresa asignada -->
                                             <td>
 
-                                                <span th:text="${usuario.empresa != null ? usuario.empresa.nombre : 'Sin empresa'}">
+                                                <span th:text="${usuario.empresa != null} ? ${usuario.empresa.nombre} : #{usuario.sinEmpresa}">
                                                     [[#{tabla.empresa}]]
                                                 </span>
 
@@ -236,7 +236,7 @@
                                             <td>
 
                                                 <span class="badge text-bg-primary"
-                                                      th:text="${usuario.rol != null ? usuario.rol.nombre : 'Sin rol'}">
+                                                      th:text="${usuario.rol != null} ? ${#messages.msgOrNull('rol.' + usuario.rol.nombre) ?: usuario.rol.nombre} : #{usuario.sinRol}">
 
                                                     ADMIN
 
@@ -312,7 +312,6 @@
         <!-- Bootstrap JavaScript -->
         <script th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}">
         </script>
-        <script th:src="@{/js/idioma.js}"></script>
     </body>
 
 </html>

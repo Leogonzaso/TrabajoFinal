@@ -15,7 +15,9 @@ import com.TrabajoFinal.Service.RevisionCertificadoService;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Locale;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.MessageSource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -40,6 +42,9 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @Controller
 @RequestMapping("/supervisor")
 public class SupervisorController {
+
+    @Autowired
+    private MessageSource mensajes;
 
     // Services con la lógica de cada pantalla del supervisor
     @Autowired
@@ -145,12 +150,12 @@ public class SupervisorController {
     @PostMapping("/revision/{id}/aprobar")
     public String aprobar(@PathVariable Long id,
             @RequestParam(required = false) String comentario,
-            Authentication auth, RedirectAttributes redirect) {
+            Authentication auth, RedirectAttributes redirect, Locale locale) {
         try {
             // Se manda el correo del supervisor logueado para guardarlo en la auditoría
             Certificado c = revisionService.aprobar(id, comentario, auth.getName());
             redirect.addFlashAttribute("exito",
-                    "Certificado " + c.getCodigoCertificado() + " aprobado correctamente.");
+                    mensajes.getMessage("supervisor.revision.aprobacionExitosa", new Object[]{c.getCodigoCertificado()}, locale));
         } catch (IllegalStateException | IllegalArgumentException e) {
             // Por ejemplo si el certificado ya había sido revisado antes
             redirect.addFlashAttribute("error", e.getMessage());
@@ -163,12 +168,12 @@ public class SupervisorController {
     @PostMapping("/revision/{id}/rechazar")
     public String rechazar(@PathVariable Long id,
             @RequestParam(required = false) String comentario,
-            Authentication auth, RedirectAttributes redirect) {
+            Authentication auth, RedirectAttributes redirect, Locale locale) {
         try {
             // El service valida que venga el motivo del rechazo
             Certificado c = revisionService.rechazar(id, comentario, auth.getName());
             redirect.addFlashAttribute("exito",
-                    "Certificado " + c.getCodigoCertificado() + " rechazado. Se registró el motivo.");
+                    mensajes.getMessage("supervisor.revision.rechazoExitoso", new Object[]{c.getCodigoCertificado()}, locale));
         } catch (IllegalStateException | IllegalArgumentException e) {
             redirect.addFlashAttribute("error", e.getMessage());
         }
@@ -192,19 +197,19 @@ public class SupervisorController {
     }
 
     @GetMapping("/inventario/exportar/pdf")
-    public ResponseEntity<byte[]> exportarPdf(@ModelAttribute FiltroInventario filtro) {
+    public ResponseEntity<byte[]> exportarPdf(@ModelAttribute FiltroInventario filtro, Locale locale) {
         // Se genera el mismo reporte con los mismos filtros y se convierte a PDF
         byte[] archivo = exportService.pdf(inventarioService.generar(filtro));
-        return descarga(archivo, "reporte-inventario-" + LocalDate.now() + ".pdf",
+        return descarga(archivo, mensajes.getMessage("supervisor.inventario.archivo", null, locale) + "-" + LocalDate.now() + ".pdf",
                 MediaType.APPLICATION_PDF);
     }
 
     @GetMapping("/inventario/exportar/excel")
-    public ResponseEntity<byte[]> exportarExcel(@ModelAttribute FiltroInventario filtro)
+    public ResponseEntity<byte[]> exportarExcel(@ModelAttribute FiltroInventario filtro, Locale locale)
             throws IOException {
         // Igual que el PDF pero en formato Excel (.xlsx)
         byte[] archivo = exportService.excel(inventarioService.generar(filtro));
-        return descarga(archivo, "reporte-inventario-" + LocalDate.now() + ".xlsx",
+        return descarga(archivo, mensajes.getMessage("supervisor.inventario.archivo", null, locale) + "-" + LocalDate.now() + ".xlsx",
                 MediaType.parseMediaType(
                         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
     }

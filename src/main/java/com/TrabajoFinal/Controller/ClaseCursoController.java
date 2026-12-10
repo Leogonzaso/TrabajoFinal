@@ -55,20 +55,24 @@ public class ClaseCursoController {
     //Este método guarda la clase o muestra los datos ingresados para corregirlos.
     @PostMapping("/guardar")
     public String guardar(@ModelAttribute("clase") ClaseCurso clase, BindingResult resultado,
-            @RequestParam(required = false) Long idCurso, Model model, RedirectAttributes redirect) {
+            @RequestParam(required = false) Long idCurso, RedirectAttributes redirect) {
         if (resultado.hasErrors()) {
-            model.addAttribute("error", "Revise la fecha, la hora y los cupos.");
+            redirect.addFlashAttribute("error", "admin.clases.error.datos");
         } else {
             try {
                 claseCursoService.guardar(clase.getIdClase(), idCurso, clase.getFechaHora(), clase.getCupos());
-                redirect.addFlashAttribute("exito", "Clase guardada correctamente.");
+                redirect.addFlashAttribute("exito", "admin.clases.guardada");
                 return "redirect:/admin/clases";
             } catch (IllegalArgumentException e) {
-                model.addAttribute("error", e.getMessage());
+                redirect.addFlashAttribute("error", e.getMessage());
             }
         }
         clase.setCurso(idCurso == null ? null : cursoService.getCurso(idCurso).orElse(null));
-        return mostrarFormulario(clase, model);
+        redirect.addFlashAttribute("clase", clase);
+        if (clase.getIdClase() == null) {
+            return "redirect:/admin/clases/nueva";
+        }
+        return "redirect:/admin/clases/modificar/" + clase.getIdClase();
     }
 
     //Este método solicita eliminar la clase seleccionada.
@@ -76,7 +80,7 @@ public class ClaseCursoController {
     public String eliminar(@RequestParam Long idClase, RedirectAttributes redirect) {
         try {
             claseCursoService.eliminar(idClase);
-            redirect.addFlashAttribute("exito", "Clase eliminada correctamente.");
+            redirect.addFlashAttribute("exito", "admin.clases.eliminada");
         } catch (IllegalArgumentException e) {
             redirect.addFlashAttribute("error", e.getMessage());
         }
@@ -85,7 +89,9 @@ public class ClaseCursoController {
 
     //Este método carga los cursos que se pueden elegir en el formulario.
     private String mostrarFormulario(ClaseCurso clase, Model model) {
-        model.addAttribute("clase", clase);
+        if (!model.containsAttribute("clase")) {
+            model.addAttribute("clase", clase);
+        }
         model.addAttribute("cursos", cursoService.getCursos());
         model.addAttribute("activePage", "clases");
         return "admin/clase-form";

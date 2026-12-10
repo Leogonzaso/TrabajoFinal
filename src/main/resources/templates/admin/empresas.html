@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:lang="${#locale.language}">
 
     <head>
         <meta charset="UTF-8">
@@ -59,7 +59,7 @@
                          class="alert alert-success"
                          role="alert">
 
-                        <span th:text="${exito}">
+                        <span th:text="#{${exito}}">
                             [[#{empresa.operacionExitosa}]]
                         </span>
 
@@ -70,7 +70,7 @@
                          class="alert alert-danger"
                          role="alert">
 
-                        <span th:text="${error}">
+                        <span th:text="#{${error}}">
                             [[#{empresa.errorGenerico}]]
                         </span>
 
@@ -217,7 +217,6 @@
         <!-- JavaScript Bootstrap -->
         <script th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}">
         </script>
-        <script th:src="@{/js/idioma.js}"></script>
 
     </body>
 

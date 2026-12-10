@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:lang="${#locale.language}">
 
     <!-- Fragmentos reutilizables del módulo Supervisor -->
 
@@ -24,21 +24,20 @@
                 <span th:text="${exito}">
                     [[#{supervisor.operacionExitosa}]]
                 </span>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" th:attr="aria-label=#{boton.cerrar}"></button>
             </div>
             <div th:if="${error}" class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2" role="alert">
                 <i class="fa-solid fa-triangle-exclamation"></i>
                 <span th:text="${error}">
                     [[#{supervisor.errorGenerico}]]
                 </span>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" th:attr="aria-label=#{boton.cerrar}"</button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" th:attr="aria-label=#{boton.cerrar}"></button>
             </div>
         </div>
 
     <th:block th:fragment="scripts">
         <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
     </th:block>
-    <script th:src="@{/js/idioma.js}"></script>
 
 </body>
 </html>

@@ -7,8 +7,8 @@ package com.TrabajoFinal.Service;
 import com.TrabajoFinal.Domain.Usuario;
 import com.TrabajoFinal.Repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
-import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.RequestParam;
+import java.util.Locale;
+import org.springframework.context.MessageSource;
 
 /**
  *
@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Service
 public class RegistroService {
 
+    private final MessageSource mensajes;
     private final UsuarioRepository usuarioRepository;
     private final CorreoService correoService;
     private final UsuarioService usuarioService;
@@ -24,14 +25,16 @@ public class RegistroService {
     public RegistroService(
             UsuarioRepository usuarioRepository,
             UsuarioService usuarioService,
-            CorreoService correoService) {
+            CorreoService correoService, MessageSource mensajes) {
+        this.mensajes = mensajes;
 
         this.usuarioRepository = usuarioRepository;
         this.usuarioService = usuarioService;
         this.correoService = correoService;
     }
 
-    public void recuperarPassword(String correo)
+    // Envía las instrucciones en el idioma seleccionado en la página.
+    public void recuperarPassword(String correo, Locale idioma)
             throws Exception {
 
         Usuario usuario
@@ -39,8 +42,8 @@ public class RegistroService {
 
         if (usuario == null) {
 
-            throw new Exception(
-                    "No existe un usuario registrado con ese correo.");
+            throw new IllegalArgumentException(
+                    "recuperar.error.correo");
         }
 
         String clave = demeClave();
@@ -61,18 +64,18 @@ public class RegistroService {
 
         String mensaje
                 = "<h2>Radiation Group</h2>"
-                + "<p>Se ha solicitado la recuperación de contraseña.</p>"
-                + "<p>Para continuar, haga clic en el siguiente enlace:</p>"
+                + "<p>" + mensajes.getMessage("recuperar.correo.solicitud", null, idioma) + "</p>"
+                + "<p>" + mensajes.getMessage("recuperar.correo.instruccion", null, idioma) + "</p>"
                 + "<p>"
                 + "<a href='" + enlace + "'>"
-                + "Recuperar contraseña"
+                + mensajes.getMessage("recuperar.boton", null, idioma)
                 + "</a>"
                 + "</p>"
-                + "<p>Si usted no solicitó este cambio puede ignorar este correo.</p>";
+                + "<p>" + mensajes.getMessage("recuperar.correo.aviso", null, idioma) + "</p>";
 
         correoService.enviarCorreoHtml(
                 usuario.getCorreo(),
-                "Recuperación de contraseña",
+                mensajes.getMessage("recuperar.correo.asunto", null, idioma),
                 mensaje);
     }
 
@@ -116,32 +119,32 @@ public class RegistroService {
 
         if (password == null || password.isBlank()) {
 
-            throw new Exception(
-                    "Debe ingresar una contraseña.");
+            throw new IllegalArgumentException(
+                    "guardar.error.vacia");
         }
 
         if (!password.equals(confirmar)) {
 
-            throw new Exception(
-                    "Las contraseñas no coinciden.");
+            throw new IllegalArgumentException(
+                    "guardar.error.confirmacion");
         }
 
         if (password.length() < 8) {
 
-            throw new Exception(
-                    "La contraseña debe tener al menos 8 caracteres.");
+            throw new IllegalArgumentException(
+                    "guardar.error.longitud");
         }
 
         if (!password.matches(".*[A-Za-z].*")) {
 
-            throw new Exception(
-                    "La contraseña debe contener al menos una letra.");
+            throw new IllegalArgumentException(
+                    "guardar.error.letra");
         }
 
         if (!password.matches(".*[0-9].*")) {
 
-            throw new Exception(
-                    "La contraseña debe contener al menos un número.");
+            throw new IllegalArgumentException(
+                    "guardar.error.numero");
         }
 
         Usuario usuario
@@ -149,8 +152,8 @@ public class RegistroService {
 
         if (usuario == null) {
 
-            throw new Exception(
-                    "Usuario no encontrado.");
+            throw new IllegalArgumentException(
+                    "perfil.error.usuario");
         }
 
 

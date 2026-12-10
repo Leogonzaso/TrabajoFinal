@@ -26,6 +26,8 @@ import com.TrabajoFinal.Service.ReporteInventarioService;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Locale;
+import org.springframework.context.MessageSource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -33,6 +35,9 @@ import org.springframework.http.ResponseEntity;
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
+
+    @Autowired
+    private MessageSource messageSource;
 
     @Autowired
     private EmpresaService empresaService;
@@ -129,7 +134,7 @@ public class AdminController {
 
             redirect.addFlashAttribute(
                     "exito",
-                    "Empresa guardada correctamente.");
+                    "empresa.guardada");
 
         } catch (IllegalArgumentException e) {
 
@@ -151,7 +156,7 @@ public class AdminController {
 
             redirect.addFlashAttribute(
                     "exito",
-                    "Estado de la empresa actualizado.");
+                    "empresa.estadoActualizado");
 
         } catch (IllegalArgumentException e) {
 
@@ -288,7 +293,7 @@ public class AdminController {
 
             redirect.addFlashAttribute(
                     "exito",
-                    "Usuario guardado correctamente.");
+                    "usuario.guardado");
 
         } catch (IllegalArgumentException e) {
 
@@ -355,7 +360,7 @@ public class AdminController {
 
             redirect.addFlashAttribute(
                     "error",
-                    "Equipo no encontrado");
+                    "equipos.error.noExiste");
 
             return "redirect:/admin/equipos";
         }
@@ -378,13 +383,13 @@ public class AdminController {
 
             redirect.addFlashAttribute(
                     "exito",
-                    "Equipo inactivado correctamente.");
+                    "equipos.inactivado");
 
         } catch (Exception e) {
 
             redirect.addFlashAttribute(
                     "error",
-                    "No fue posible inactivar el equipo.");
+                    "equipos.error.inactivar");
         }
 
         return "redirect:/admin/equipos";
@@ -408,7 +413,7 @@ public class AdminController {
 
                     redirect.addFlashAttribute(
                             "error",
-                            "Ya existe un equipo con ese identificador");
+                            "equipos.error.identificador");
 
                     return "redirect:/admin/equipos";
                 }
@@ -418,7 +423,7 @@ public class AdminController {
 
                     redirect.addFlashAttribute(
                             "error",
-                            "Ya existe un equipo con ese número de serie");
+                            "equipos.error.serie");
 
                     return "redirect:/admin/equipos";
                 }
@@ -428,13 +433,13 @@ public class AdminController {
 
             redirect.addFlashAttribute(
                     "exito",
-                    "Equipo guardado correctamente");
+                    "equipos.guardado");
 
         } catch (Exception e) {
 
             redirect.addFlashAttribute(
                     "error",
-                    "Error al guardar equipo");
+                    "equipos.error.guardar");
         }
 
         return "redirect:/admin/equipos";
@@ -479,22 +484,22 @@ public String inventario(@ModelAttribute("filtro") FiltroInventario filtro,
 }
 
 @GetMapping("/inventario/exportar/pdf")
-public ResponseEntity<byte[]> exportarPdf(@ModelAttribute FiltroInventario filtro) {
+public ResponseEntity<byte[]> exportarPdf(@ModelAttribute FiltroInventario filtro, Locale locale) {
     byte[] archivo = exportService.pdf(inventarioService.generar(filtro));
     return descarga(archivo,
-            "reporte-inventario-" + LocalDate.now() + ".pdf",
+            messageSource.getMessage("supervisor.inventario.archivo", null, locale) + "-" + LocalDate.now() + ".pdf",
             MediaType.APPLICATION_PDF);
 }
 
 @GetMapping("/inventario/exportar/excel")
-public ResponseEntity<byte[]> exportarExcel(@ModelAttribute FiltroInventario filtro)
+public ResponseEntity<byte[]> exportarExcel(@ModelAttribute FiltroInventario filtro, Locale locale)
         throws IOException {
 
     byte[] archivo = exportService.excel(inventarioService.generar(filtro));
 
     return descarga(
             archivo,
-            "reporte-inventario-" + LocalDate.now() + ".xlsx",
+            messageSource.getMessage("supervisor.inventario.archivo", null, locale) + "-" + LocalDate.now() + ".xlsx",
             MediaType.parseMediaType(
                     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
 }private ResponseEntity<byte[]> descarga(byte[] archivo,

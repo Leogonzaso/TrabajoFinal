@@ -60,9 +60,11 @@ public class CarritoController {
             model.addAttribute("listaItems", carrito);
             model.addAttribute("unidades", carritoService.contarUnidades(carrito));
 
-        } catch (RuntimeException e) {
+        } catch (IllegalArgumentException e) {
             // 5. Manejo de errores (p. ej., el servicio no existe)
             model.addAttribute("errorMensaje", e.getMessage());
+        } catch (RuntimeException e) {
+            model.addAttribute("errorMensaje", "cliente.carrito.errorAgregar");
         }
 
         // 6. Retornar el fragmento HTML
@@ -80,7 +82,7 @@ public class CarritoController {
         carritoService.eliminarItem(carrito, idItem);
         carritoService.guardarCarrito(session, carrito);
 
-        redirectAttributes.addFlashAttribute("exito", "Servicio eliminado de la solicitud.");
+        redirectAttributes.addFlashAttribute("exito", "cliente.carrito.eliminado");
         return "redirect:/cliente/carrito";
     }
 
@@ -125,7 +127,7 @@ public class CarritoController {
             carritoService.guardarCarrito(session, carrito);
 
         } catch (RuntimeException e) {
-            redirectAttributes.addFlashAttribute("error", e.getMessage());
+            redirectAttributes.addFlashAttribute("error", "cliente.carrito.errorActualizar");
         }
 
         return "redirect:/cliente/carrito";
@@ -150,15 +152,17 @@ public class CarritoController {
             carritoService.limpiarCarrito(session);
 
             // 3. Mensaje de éxito con la referencia de la cotización
-            redirectAttributes.addFlashAttribute("exito",
-                    "Solicitud enviada con éxito. Referencia: COT-" + cotizacion.getIdCotizacion());
+            redirectAttributes.addFlashAttribute("exito", "cliente.carrito.solicitudEnviada");
+            redirectAttributes.addFlashAttribute("referencia", "COT-" + cotizacion.getIdCotizacion());
 
             // 4. Redirigir a Mis cotizaciones
             return "redirect:/cliente/cotizaciones";
 
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+            return "redirect:/cliente/carrito";
         } catch (RuntimeException e) {
-            // Captura errores de carrito vacío o de la transacción
-            redirectAttributes.addFlashAttribute("error", "Error al enviar la solicitud: " + e.getMessage());
+            redirectAttributes.addFlashAttribute("error", "cliente.carrito.errorEnvio");
             return "redirect:/cliente/carrito";
         }
     }

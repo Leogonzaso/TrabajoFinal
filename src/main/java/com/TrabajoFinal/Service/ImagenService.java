@@ -64,7 +64,7 @@ public class ImagenService {
             log.warn("No se pudo subir la imagen a Firebase: {}", e.getMessage());
             if (!respaldoLocal) {
                 throw new IllegalStateException(
-                        "No se pudo subir la imagen a Firebase. Revise la configuración de Storage.");
+                        "imagen.error.firebase");
             }
         }
 
@@ -80,21 +80,21 @@ public class ImagenService {
             String url = "/uploads/" + carpeta + "/" + nombre + "?v=" + System.currentTimeMillis();
             return new ImagenSubida(url, false);
         } catch (IOException e) {
-            throw new IllegalStateException("No se pudo guardar la imagen.");
+            throw new IllegalStateException("imagen.error.guardar");
         }
     }
 
     // Revisa que venga un archivo, que sea imagen y que no pase de 5 MB
     private void validar(MultipartFile archivo) {
         if (archivo == null || archivo.isEmpty()) {
-            throw new IllegalArgumentException("Debe seleccionar una imagen.");
+            throw new IllegalArgumentException("imagen.error.seleccion");
         }
         if (archivo.getSize() > MAX_BYTES) {
-            throw new IllegalArgumentException("La imagen no puede pesar más de 5 MB.");
+            throw new IllegalArgumentException("imagen.error.tamano");
         }
         String tipo = archivo.getContentType();
         if (tipo == null || !tipo.startsWith("image/") || !EXTENSIONES.contains(extension(archivo))) {
-            throw new IllegalArgumentException("El archivo debe ser una imagen JPG, PNG, WEBP o GIF.");
+            throw new IllegalArgumentException("imagen.error.formato");
         }
     }
 

@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:lang="${#locale.language}">
 
     <head>
+        <meta charset="UTF-8">
 
         <title>[[#{certificados.titulo}]]</title>
 
@@ -49,11 +50,11 @@
                                         <tr>
                                             <th>[[#{tabla.id}]]</th>
                                             <th>[[#{tabla.empresa}]]</th>
-                                            <th>[[#{tabla.estado}]]</th>
                                             <th>[[#{certificados.equipo}]]</th>
                                             <th>[[#{certificados.serie}]]</th>
                                             <th>[[#{certificados.fechaMedicion}]]</th>
                                             <th>[[#{certificados.dosis}]]</th>
+                                            <th>[[#{tabla.estado}]]</th>
                                             <th>[[#{certificados.accion}]]</th>
                                         </tr>
 
@@ -71,11 +72,9 @@
 
                                             <td th:text="${m.numeroSerie}"></td>
 
-                                            <td th:text="${#temporals.format(m.fechaMedicion,'dd/MM/yyyy HH:mm')}"></td>
+                                            <td th:text="${#temporals.format(m.fechaMedicion,#messages.msg('formato.fechaHora'), #locale)}"></td>
 
                                             <td th:text="${m.dosis}"></td>
-
-                                            <td>
 
                                             <td th:with="cert=${certificadoRepository.findTopByMedicion_IdMedicionOrderByIdCertificadoDesc(m.idMedicion).orElse(null)}">
 
@@ -128,8 +127,6 @@
 
                                             </td>
 
-                                            </td>
-
                                         </tr>
 
                                     </tbody>
@@ -147,7 +144,6 @@
             </main>
 
         </div>
-<script th:src="@{/js/idioma.js}"></script>
     </body>
 
 </html>

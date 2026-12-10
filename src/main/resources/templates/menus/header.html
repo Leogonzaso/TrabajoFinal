@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-    <script th:src="@{/js/idioma.js}"></script>
     <body>
 
         <div th:fragment="header">
+            <script th:src="@{/js/idioma.js}"></script>
 
             <div class="topbar">
 
@@ -27,11 +27,11 @@
                     <a th:if="${usuarioActual != null}"
                        th:href="@{/perfil}"
                        class="usuario-chip"
-                       title="Mi perfil">
+                       th:title="#{perfil.titulo}">
                         <img th:if="${usuarioActual.imagen != null}"
                              th:src="${usuarioActual.imagen}"
                              class="avatar"
-                             alt="Foto de perfil">
+                             th:alt="#{perfil.foto}">
                         <span th:unless="${usuarioActual.imagen != null}"
                               class="avatar"
                               th:text="${#strings.isEmpty(usuarioActual.nombre) ? 'U' : #strings.toUpperCase(#strings.substring(usuarioActual.nombre, 0, 1))}">K</span>
@@ -39,7 +39,7 @@
                     </a>
 
                     <div class="idioma-selector">
-                        <select class="idioma"
+                        <select class="idioma" th:aria-label="#{header.idioma}"
                                 onchange="cambiarIdioma(this.value)">
 
                             <option value="es"

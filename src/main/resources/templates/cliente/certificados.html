@@ -1,4 +1,4 @@
-<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
 
     <head>
         <meta charset="UTF-8">
@@ -54,11 +54,11 @@
                                 <tbody>
                                     <tr th:each="c : ${certificados}">
                                         <td th:text="${c.codigoCertificado}"></td>
-                                        <td th:text="${c.tipoCertificado}"></td>
-                                        <td th:text="${c.fechaEmision}"></td>
-                                        <td th:text="${c.fechaVencimiento}"></td>
-                                        <td><span class="badge bg-success" th:text="${c.estado}"></span></td>
-                                                                                <td>
+                                        <td th:text="${c.tipoCertificado == 'Buen Funcionamiento'} ? #{certificados.tipo.buenFuncionamiento} : ${c.tipoCertificado}"></td>
+                                        <td th:text="${#temporals.format(c.fechaEmision, #messages.msg('formato.fecha'), #locale)}"></td>
+                                        <td th:text="${#temporals.format(c.fechaVencimiento, #messages.msg('formato.fecha'), #locale)}"></td>
+                                        <td><span class="badge bg-success" th:text="#{certificados.aprobado}"></span></td>
+                                        <td>
                                             <a th:href="@{/cliente/certificados/{id}/pdf(id=${c.idCertificado})}"
                                                target="_blank" class="btn btn-sm btn-outline-dark">
                                                 <i class="fas fa-file-pdf"></i> [[#{accion.verPdf}]]
@@ -76,6 +76,5 @@
 
         </div>
         <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
-        <script th:src="@{/js/idioma.js}"></script>
     </body>
 </html>

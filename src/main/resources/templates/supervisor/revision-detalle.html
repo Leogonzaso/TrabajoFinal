@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:lang="${#locale.language}">
 
     <head th:replace="~{supervisor/fragmentos :: head(#{supervisor.detalle.titulo})}">
         <title>[[#{supervisor.detalle.titulo}]]</title>
@@ -19,7 +19,7 @@
 
                 <div class="contenido">
 
-                    <nav aria-label="breadcrumb" class="mt-2">
+                    <nav th:attr="aria-label=#{supervisor.detalle.navegacion}" class="mt-2">
                         <ol class="breadcrumb small">
                             <li class="breadcrumb-item"><a th:href="@{/supervisor/revision}" class="text-secondary">[[#{supervisor.detalle.revisarCertificados}]]</a></li>
                             <li class="breadcrumb-item active" th:text="${certificado.codigoCertificado}">CERT-002</li>
@@ -28,14 +28,14 @@
 
                     <div class="page-header">
                         <div>
-                            <div class="eyebrow" th:text="${certificado.tipoCertificado}">Buen Funcionamiento</div>
+                            <div class="eyebrow" th:text="${certificado.tipoCertificado == 'Buen Funcionamiento'} ? #{certificados.tipo.buenFuncionamiento} : ${certificado.tipoCertificado}">Buen Funcionamiento</div>
                             <h1 class="d-flex align-items-center gap-3">
                                 <span th:text="${certificado.codigoCertificado}">CERT-002</span>
                                 <span class="badge-estado fs-6"
                                       th:classappend="${certificado.estado == 'APROBADO'} ? 'bg-success-subtle text-success-emphasis'
                                       : (${certificado.estado == 'RECHAZADO'} ? 'bg-danger-subtle text-danger-emphasis'
                                       : 'bg-warning-subtle text-warning-emphasis')"
-                                      th:text="${certificado.estado}">PENDIENTE</span>
+                                      th:text="${#messages.msgOrNull('certificados.' + #strings.toLowerCase(certificado.estado)) ?: certificado.estado}">PENDIENTE</span>
                             </h1>
                             <p th:text="${certificado.empresa != null ? certificado.empresa.nombre : ''}">Clínica Central</p>
                         </div>
@@ -85,7 +85,7 @@
                                                 <div class="valor-tecnico" th:classappend="${fueraRango.contains('tiempo')} ? 'fuera'">
                                                     <div class="etiqueta">[[#{supervisor.detalle.exposicion}]]</div>
                                                     <div class="cifra" th:text="${medicion.tiempoExposicion}">1.200</div>
-                                                    <div class="unidad">segundos</div>
+                                                    <div class="unidad">[[#{supervisor.detalle.segundos}]]</div>
                                                 </div>
                                             </div>
                                             <div class="col-6 col-md-3">
@@ -120,7 +120,7 @@
                                             <dd class="col-sm-8" th:text="${medicion.tecnico != null ? medicion.tecnico.nombre : '-'}">Tecnico</dd>
 
                                             <dt class="col-sm-4 text-secondary fw-normal">[[#{supervisor.detalle.fechaMedicion}]]</dt>
-                                            <dd class="col-sm-8" th:text="${#temporals.format(medicion.fechaMedicion, 'dd/MM/yyyy HH:mm')}">26/10/2026 10:00</dd>
+                                            <dd class="col-sm-8" th:text="${#temporals.format(medicion.fechaMedicion, #messages.msg('formato.fechaHora'), #locale)}">26/10/2026 10:00</dd>
 
                                             <dt class="col-sm-4 text-secondary fw-normal">[[#{mediciones.observaciones}]]</dt>
                                             <dd class="col-sm-8 mb-0"
@@ -143,10 +143,10 @@
                                         <dd class="col-sm-8" th:text="${certificado.empresa != null ? certificado.empresa.cedulaJuridica : '-'}">3101123456</dd>
 
                                         <dt class="col-sm-4 text-secondary fw-normal">[[#{supervisor.cursosv.emision}]]</dt>
-                                        <dd class="col-sm-8" th:text="${#temporals.format(certificado.fechaEmision, 'dd/MM/yyyy')}">30/10/2026</dd>
+                                        <dd class="col-sm-8" th:text="${#temporals.format(certificado.fechaEmision, #messages.msg('formato.fecha'), #locale)}">30/10/2026</dd>
 
                                         <dt class="col-sm-4 text-secondary fw-normal">[[#{supervisor.cursosv.vencimiento}]]</dt>
-                                        <dd class="col-sm-8" th:text="${#temporals.format(certificado.fechaVencimiento, 'dd/MM/yyyy')}">30/10/2027</dd>
+                                        <dd class="col-sm-8" th:text="${#temporals.format(certificado.fechaVencimiento, #messages.msg('formato.fecha'), #locale)}">30/10/2027</dd>
 
                                         <dt class="col-sm-4 text-secondary fw-normal">[[#{supervisor.detalle.archivo}]]
                                         </dt>
@@ -169,8 +169,7 @@
 
                                     <th:block th:if="${certificado.pendiente}">
                                         <p class="small text-secondary">
-                                            Al aprobar, el cliente podrá descargar el certificado. Al rechazar, debe indicar el motivo
-                                            para que el técnico corrija la medición.
+                                            [[#{supervisor.decision.ayuda}]]
                                         </p>
                                         <div class="d-grid gap-2">
                                             <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalAprobar">
@@ -189,11 +188,11 @@
                                         </div>
                                         <div th:if="${not #lists.isEmpty(aprobaciones)}" th:with="ultima=${aprobaciones[0]}" class="small">
                                             <div><span class="text-secondary">[[#{supervisor.decision.decision}]]</span>
-                                                <strong th:text="${ultima.estado}">APROBADO</strong></div>
+                                                <strong th:text="${#messages.msgOrNull('certificados.' + #strings.toLowerCase(ultima.estado)) ?: ultima.estado}">APROBADO</strong></div>
                                             <div><span class="text-secondary">[[#{supervisor.decision.por}]]</span>
                                                 <span th:text="${ultima.usuario != null ? ultima.usuario.nombre : '-'}">Supervisor</span></div>
                                             <div><span class="text-secondary">[[#{tabla.fecha}]]</span>
-                                                <span th:text="${#temporals.format(ultima.fechaAprobacion, 'dd/MM/yyyy HH:mm')}">30/10/2026 10:00</span></div>
+                                                <span th:text="${#temporals.format(ultima.fechaAprobacion, #messages.msg('formato.fechaHora'), #locale)}">30/10/2026 10:00</span></div>
                                             <div class="mt-2 p-2 bg-light rounded" th:if="${ultima.comentario != null}"
                                                  th:text="${ultima.comentario}">Comentario</div>
                                         </div>
@@ -214,12 +213,12 @@
                                                   th:classappend="${h.estadoNuevo == 'APROBADO'} ? 'bg-success'
                                                   : (${h.estadoNuevo == 'RECHAZADO'} ? 'bg-danger' : 'bg-warning')"></span>
                                             <div class="small fw-semibold">
-                                                <span th:text="${h.estadoAnterior}">PENDIENTE</span>
+                                                <span th:text="${#messages.msgOrNull('certificados.' + #strings.toLowerCase(h.estadoAnterior)) ?: h.estadoAnterior}">PENDIENTE</span>
                                                 <i class="fa-solid fa-arrow-right mx-1 text-secondary"></i>
-                                                <span th:text="${h.estadoNuevo}">APROBADO</span>
+                                                <span th:text="${#messages.msgOrNull('certificados.' + #strings.toLowerCase(h.estadoNuevo)) ?: h.estadoNuevo}">APROBADO</span>
                                             </div>
                                             <div class="texto-sec">
-                                                <span th:text="${#temporals.format(h.fechaCambio, 'dd/MM/yyyy HH:mm')}">30/10/2026 10:00</span> ·
+                                                <span th:text="${#temporals.format(h.fechaCambio, #messages.msg('formato.fechaHora'), #locale)}">30/10/2026 10:00</span> ·
                                                 <span th:text="${h.usuarioResponsable}">supervisor@test.com</span>
                                             </div>
                                         </li>
@@ -272,7 +271,7 @@
                       th:action="@{/supervisor/revision/{id}/rechazar(id=${certificado.idCertificado})}">
                     <div class="modal-header">
                         <h5 class="modal-title">[[#{supervisor.modal.rechazar}]] <span th:text="${certificado.codigoCertificado}">CERT-002</span></h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" th:attr="aria-label=#{boton.cerrar}"></button>
                     </div>
                     <div class="modal-body">
                         <p class="small text-secondary">[[#{supervisor.modal.rechazoInfo}]]</p>
@@ -303,6 +302,5 @@
             });
         });
     </script>
-<script th:src="@{/js/idioma.js}"></script>
 </body>
 </html>

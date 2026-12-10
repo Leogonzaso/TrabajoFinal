@@ -40,7 +40,7 @@ public class UsuarioService {
     public Usuario buscar(Long id) {
         return usuarioRepository.findById(id).orElseThrow(
                 () -> new IllegalArgumentException(
-                        "Usuario no encontrado."));
+                        "usuario.error.noExiste"));
     }
 
     @Transactional(readOnly = true)
@@ -66,7 +66,7 @@ public class UsuarioService {
                 || datos.getNombre().isBlank()) {
 
             throw new IllegalArgumentException(
-                    "El nombre del usuario es obligatorio.");
+                    "usuario.error.nombre");
         }
 
         String apellidos = datos.getApellidos();
@@ -74,7 +74,7 @@ public class UsuarioService {
             apellidos = apellidos.trim();
             if (apellidos.length() > 100) {
                 throw new IllegalArgumentException(
-                        "Los apellidos pueden tener hasta 100 caracteres.");
+                        "usuario.error.apellidos");
             }
         }
 
@@ -82,7 +82,7 @@ public class UsuarioService {
                 || datos.getCorreo().isBlank()) {
 
             throw new IllegalArgumentException(
-                    "El correo electronico es obligatorio.");
+                    "usuario.error.correoObligatorio");
         }
 
         String correo = datos.getCorreo()
@@ -93,32 +93,31 @@ public class UsuarioService {
                 "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
 
             throw new IllegalArgumentException(
-                    "El correo electronico no es valido.");
+                    "usuario.error.correoInvalido");
         }
 
         if (idEmpresa == null || idRol == null) {
 
             throw new IllegalArgumentException(
-                    "Debe seleccionar una empresa y un rol.");
+                    "usuario.error.empresaRol");
         }
 
         Empresa empresa = empresaRepository
                 .findById(idEmpresa)
                 .orElseThrow(
                         () -> new IllegalArgumentException(
-                                "La empresa no existe."));
+                                "empresa.error.noExiste"));
 
         Rol rol = rolRepository
                 .findById(idRol)
                 .orElseThrow(
                         () -> new IllegalArgumentException(
-                                "El rol no existe."));
+                                "usuario.error.rol"));
 
         if (!"ACTIVA".equals(empresa.getEstado())) {
 
             throw new IllegalArgumentException(
-                    "No se pueden asignar usuarios "
-                    + "a una empresa inactiva.");
+                    "usuario.error.empresaInactiva");
         }
 
         Usuario usuario;
@@ -137,7 +136,7 @@ public class UsuarioService {
                         .equals(usuario.getIdUsuario())) {
 
             throw new IllegalArgumentException(
-                    "Ya existe un usuario con ese correo.");
+                    "usuario.error.correoDuplicado");
         }
 
         if (usuario.getIdUsuario() != null
@@ -147,12 +146,12 @@ public class UsuarioService {
 
             if (!"ADMIN".equals(rol.getNombre())) {
                 throw new IllegalArgumentException(
-                        "No puede quitarse su propio rol ADMIN.");
+                        "usuario.error.rolPropio");
             }
 
             if (!datos.isActivo()) {
                 throw new IllegalArgumentException(
-                        "No puede desactivar su propia cuenta.");
+                        "usuario.error.cuentaPropia");
             }
         }
 
@@ -164,8 +163,7 @@ public class UsuarioService {
                     || !nuevaPassword.matches(".*[0-9].*")) {
 
                 throw new IllegalArgumentException(
-                        "La contrasena debe tener al menos "
-                        + "8 caracteres, letras y numeros.");
+                        "usuario.password.requisitos");
             }
 
             BCryptPasswordEncoder cifrador
@@ -177,8 +175,7 @@ public class UsuarioService {
         } else if (usuario.getIdUsuario() == null) {
 
             throw new IllegalArgumentException(
-                    "La contrasena es obligatoria "
-                    + "para usuarios nuevos.");
+                    "usuario.error.passwordObligatoria");
         }
 
         usuario.setNombre(datos.getNombre().trim());

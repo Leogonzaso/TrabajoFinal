@@ -16,7 +16,7 @@ public class SubidaArchivosAdvice {
 
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public String archivoMuyGrande(HttpServletRequest request, RedirectAttributes redirect) {
-        redirect.addFlashAttribute("error", "La imagen no puede pesar más de 5 MB.");
+        redirect.addFlashAttribute("error", "imagen.error.tamano");
         // Volvemos a la misma sección desde donde se subió la imagen
         String uri = request.getRequestURI();
         if (uri.contains("/admin/catalogo")) {

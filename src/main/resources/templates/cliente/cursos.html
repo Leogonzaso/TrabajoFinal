@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
 
     <head>
         <meta charset="UTF-8">
@@ -39,7 +39,7 @@
                                 <div class="col-md-3 mb-2">
                                     <label class="form-label">[[#{tabla.estado}]]</label>
                                     <select name="estado" class="form-select">
-                                        <option value="">Todos</option>
+                                        <option value="">[[#{general.todos}]]</option>
                                         <option value="VIGENTE" th:selected="${estadoSel == 'VIGENTE'}">[[#{curso.vigente}]]</option>
                                         <option value="POR_VENCER" th:selected="${estadoSel == 'POR_VENCER'}">[[#{curso.porVencer}]]</option>
                                         <option value="VENCIDO" th:selected="${estadoSel == 'VENCIDO'}">[[#{curso.vencido}]]</option>
@@ -90,11 +90,11 @@
                                         <td th:text="${v.participante.nombreParticipante}"></td>
                                         <td th:text="${v.participante.correo}"></td>
                                         <td th:text="${v.participante.curso.descripcion}"></td>
-                                        <td th:text="${v.participante.fechaEmision}"></td>
-                                        <td th:text="${v.vencimiento}"></td>
+                                        <td th:text="${#temporals.format(v.participante.fechaEmision, #messages.msg('formato.fecha'), #locale)}"></td>
+                                        <td th:text="${#temporals.format(v.vencimiento, #messages.msg('formato.fecha'), #locale)}"></td>
                                         <td>
                                             <span class="badge" th:classappend="'bg-' + ${v.estadoColor}"
-                                                  th:text="${v.estadoTexto}"></span>
+                                                  th:text="${#messages.msg('curso.estado.' + v.estadoVigencia)}"></span>
                                         </td>
                                     </tr>
                                 </tbody>
@@ -110,6 +110,5 @@
 
         </div>
         <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
-        <script th:src="@{/js/idioma.js}"></script>
     </body>
 </html>

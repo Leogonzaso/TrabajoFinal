@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
 
     <head>
 
-        <title><title>[[#{cliente.tramites.titulo}]]</title></title>
+        <title>[[#{cliente.tramites.titulo}]]</title>
 
         <link rel="stylesheet"
               th:href="@{/css/menu.css}">
@@ -28,12 +28,10 @@
 
                 <div class="contenido">
 
-                    <h1><h1>[[#{cliente.tramites.encabezado}]]</h1></h1>
+                    <h1>[[#{cliente.tramites.encabezado}]]</h1>
 
                     <p>
-                    <p>
                         [[#{cliente.tramites.descripcion}]]
-                    </p>
                     </p>
 
                 </div>
@@ -41,6 +39,5 @@
             </main>
 
         </div>
-        <script th:src="@{/js/idioma.js}"></script>
     </body>
 </html>

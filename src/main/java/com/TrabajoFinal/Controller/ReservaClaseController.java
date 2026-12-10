@@ -56,7 +56,7 @@ public class ReservaClaseController {
     public String guardar(@RequestParam Long idClase, Authentication auth, RedirectAttributes redirect) {
         try {
             reservaClaseService.reservar(idClase, auth.getName());
-            redirect.addFlashAttribute("exito", "Clase reservada correctamente.");
+            redirect.addFlashAttribute("exito", "cliente.reservas.confirmada");
         } catch (IllegalArgumentException e) {
             redirect.addFlashAttribute("error", e.getMessage());
         }
@@ -68,7 +68,7 @@ public class ReservaClaseController {
     public String cancelar(@RequestParam Long idReserva, Authentication auth, RedirectAttributes redirect) {
         try {
             reservaClaseService.cancelar(idReserva, auth.getName());
-            redirect.addFlashAttribute("exito", "Reserva cancelada correctamente.");
+            redirect.addFlashAttribute("exito", "cliente.reservas.cancelada");
         } catch (IllegalArgumentException e) {
             redirect.addFlashAttribute("error", e.getMessage());
         }

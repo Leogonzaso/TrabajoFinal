@@ -4,6 +4,8 @@ import com.TrabajoFinal.Domain.Certificado;
 import com.TrabajoFinal.Domain.Empresa;
 import com.TrabajoFinal.Repository.CertificadoRepository;
 import java.util.List;
+import java.util.Locale;
+import org.springframework.context.MessageSource;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,12 +23,14 @@ import java.io.ByteArrayOutputStream;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.format.FormatStyle;
 
 @Service
 @RequiredArgsConstructor
 public class CertificadoService {
 
     private final CertificadoRepository certificadoRepository;
+    private final MessageSource mensajes;
 
     @Transactional(readOnly = true)
     public List<Certificado> getCertificados(Empresa empresa) {
@@ -44,7 +48,9 @@ public class CertificadoService {
         }
         return certificado;
     }
-       public byte[] pdf(Certificado certificado) {
+
+    // Genera el certificado aprobado en el idioma de la sesión.
+    public byte[] pdf(Certificado certificado, Locale locale) {
         ByteArrayOutputStream salida = new ByteArrayOutputStream();
         Document documento = new Document(PageSize.A4, 50, 50, 50, 50);
         PdfWriter.getInstance(documento, salida);
@@ -58,34 +64,38 @@ public class CertificadoService {
 
         // 1. Encabezado
         documento.add(new Paragraph("Radiation Group", fTitulo));
-        documento.add(new Paragraph("Certificado de " + texto(certificado.getTipoCertificado()), fSub));
+        String tipo = certificado.getTipoCertificado();
+        if ("Buen Funcionamiento".equals(tipo)) {
+            tipo = etiqueta("certificados.tipo.buenFuncionamiento", locale);
+        }
+        documento.add(new Paragraph(mensajes.getMessage("certificados.pdf.titulo", new Object[]{texto(tipo)}, locale), fSub));
         documento.add(new Paragraph(" "));
 
         // 2. Datos del certificado y de la empresa
         PdfPTable datos = new PdfPTable(2);
         datos.setWidthPercentage(100);
-        fila(datos, "Código", certificado.getCodigoCertificado(), fNegrita, fTexto);
-        fila(datos, "Empresa", certificado.getEmpresa().getNombre(), fNegrita, fTexto);
-        fila(datos, "Cédula jurídica", certificado.getEmpresa().getCedulaJuridica(), fNegrita, fTexto);
-        fila(datos, "Fecha de emisión", fecha(certificado.getFechaEmision()), fNegrita, fTexto);
-        fila(datos, "Fecha de vencimiento", fecha(certificado.getFechaVencimiento()), fNegrita, fTexto);
-        fila(datos, "Estado", certificado.getEstado(), fNegrita, fTexto);
+        fila(datos, etiqueta("tabla.codigo", locale), certificado.getCodigoCertificado(), fNegrita, fTexto);
+        fila(datos, etiqueta("tabla.empresa", locale), certificado.getEmpresa().getNombre(), fNegrita, fTexto);
+        fila(datos, etiqueta("empresa.cedulaJuridica", locale), certificado.getEmpresa().getCedulaJuridica(), fNegrita, fTexto);
+        fila(datos, etiqueta("tabla.emision", locale), fecha(certificado.getFechaEmision(), locale), fNegrita, fTexto);
+        fila(datos, etiqueta("tabla.vencimiento", locale), fecha(certificado.getFechaVencimiento(), locale), fNegrita, fTexto);
+        fila(datos, etiqueta("tabla.estado", locale), etiqueta("certificados.aprobado", locale), fNegrita, fTexto);
         documento.add(datos);
         documento.add(new Paragraph(" "));
 
         // 3. Datos de la medición (si existe)
         Medicion m = certificado.getMedicion();
         if (m != null) {
-            documento.add(new Paragraph("Resultados de la medición", fNegrita));
+            documento.add(new Paragraph(etiqueta("certificados.pdf.resultados", locale), fNegrita));
             documento.add(new Paragraph(" "));
             PdfPTable medicion = new PdfPTable(2);
             medicion.setWidthPercentage(100);
-            fila(medicion, "Equipo", m.getEquipoDescripcion(), fNegrita, fTexto);
-            fila(medicion, "Número de serie", m.getNumeroSerie(), fNegrita, fTexto);
+            fila(medicion, etiqueta("tabla.equipo", locale), m.getEquipoDescripcion(), fNegrita, fTexto);
+            fila(medicion, etiqueta("supervisor.detalle.numeroSerie", locale), m.getNumeroSerie(), fNegrita, fTexto);
             fila(medicion, "kVp", numero(m.getKvp()), fNegrita, fTexto);
             fila(medicion, "mA", numero(m.getMa()), fNegrita, fTexto);
-            fila(medicion, "Tiempo de exposición", numero(m.getTiempoExposicion()), fNegrita, fTexto);
-            fila(medicion, "Dosis", numero(m.getDosis()), fNegrita, fTexto);
+            fila(medicion, etiqueta("mediciones.tiempoExposicion", locale), numero(m.getTiempoExposicion()), fNegrita, fTexto);
+            fila(medicion, etiqueta("certificados.dosis", locale), numero(m.getDosis()), fNegrita, fTexto);
             documento.add(medicion);
         }
 
@@ -107,8 +117,14 @@ public class CertificadoService {
         return valor == null ? "-" : valor;
     }
 
-    private String fecha(LocalDate valor) {
-        return valor == null ? "-" : valor.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+    // Da formato a la fecha según el idioma del certificado.
+    private String fecha(LocalDate valor, Locale locale) {
+        return valor == null ? "-" : valor.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale));
+    }
+
+    // Busca el texto de la etiqueta en el catálogo del idioma solicitado.
+    private String etiqueta(String clave, Locale locale) {
+        return mensajes.getMessage(clave, null, locale);
     }
 
     private String numero(BigDecimal valor) {

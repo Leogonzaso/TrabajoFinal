@@ -32,7 +32,7 @@ public class PerfilService {
     public Usuario buscar(String correo) {
         Usuario usuario = usuarioRepository.findByCorreo(correo);
         if (usuario == null) {
-            throw new IllegalArgumentException("Usuario no encontrado.");
+            throw new IllegalArgumentException("perfil.error.usuario");
         }
         return usuario;
     }
@@ -41,13 +41,13 @@ public class PerfilService {
     @Transactional
     public void actualizarDatos(String correo, String nombre, String apellidos) {
         if (nombre == null || nombre.isBlank()) {
-            throw new IllegalArgumentException("El nombre es obligatorio.");
+            throw new IllegalArgumentException("perfil.error.nombre");
         }
         if (nombre.trim().length() > 100) {
-            throw new IllegalArgumentException("El nombre puede tener hasta 100 caracteres.");
+            throw new IllegalArgumentException("perfil.error.nombreLargo");
         }
         if (apellidos != null && apellidos.trim().length() > 100) {
-            throw new IllegalArgumentException("Los apellidos pueden tener hasta 100 caracteres.");
+            throw new IllegalArgumentException("perfil.error.apellidos");
         }
 
         Usuario usuario = buscar(correo);
@@ -63,15 +63,15 @@ public class PerfilService {
 
         // matches() compara contra lo guardado en BD (bcrypt o texto plano de los usuarios de prueba)
         if (actual == null || !passwordEncoder.matches(actual, usuario.getPassword())) {
-            throw new IllegalArgumentException("La contraseña actual no es correcta.");
+            throw new IllegalArgumentException("perfil.error.passwordActual");
         }
         if (nueva == null || nueva.length() < 8
                 || !nueva.matches(".*[A-Za-z].*") || !nueva.matches(".*[0-9].*")) {
             throw new IllegalArgumentException(
-                    "La nueva contraseña debe tener al menos 8 caracteres, letras y números.");
+                    "perfil.error.passwordNueva");
         }
         if (!nueva.equals(confirmar)) {
-            throw new IllegalArgumentException("La confirmación no coincide con la nueva contraseña.");
+            throw new IllegalArgumentException("perfil.error.confirmar");
         }
 
         // encode() la guarda cifrada con bcrypt, igual que en el registro de usuarios

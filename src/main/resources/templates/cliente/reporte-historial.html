@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
 
     <head>
         <meta charset="UTF-8">
-        <title><title>[[#{cliente.historial.reporte.titulo}]]</title></title>
+        <title>[[#{cliente.historial.reporte.titulo}]]</title>
         <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
         <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.min.css}">
     </head>
@@ -29,7 +29,7 @@
                 <p class="mb-0">
                     <strong>[[#{tabla.empresa}]]:</strong> <span th:text="${usuario.empresa.nombre}"></span> ·
                     <strong>[[#{cliente.historial.solicitadoPor}]]:</strong> <span th:text="${usuario.nombre}"></span> ·
-                    <strong>[[#{reporte.generado}]]:</strong> <span th:text="${fechaGenerado}"></span>
+                    <strong>[[#{reporte.generado}]]:</strong> <span th:text="${#temporals.format(fechaGenerado, #messages.msg('formato.fecha'), #locale)}"></span>
                 </p>
             </div>
 
@@ -76,15 +76,15 @@
                         <td th:text="${v.participante.nombreParticipante}"></td>
                         <td th:text="${v.participante.correo}"></td>
                         <td th:text="${v.participante.curso.descripcion}"></td>
-                        <td th:text="${v.participante.fechaEmision}"></td>
-                        <td th:text="${v.vencimiento}"></td>
-                        <td th:text="${v.estadoTexto}"></td>
+                        <td th:text="${#temporals.format(v.participante.fechaEmision, #messages.msg('formato.fecha'), #locale)}"></td>
+                        <td th:text="${#temporals.format(v.vencimiento, #messages.msg('formato.fecha'), #locale)}"></td>
+                        <td th:text="${#messages.msg('curso.estado.' + v.estadoVigencia)}"></td>
                     </tr>
                 </tbody>
             </table>
 
             <p class="text-muted small mt-4">
-                [[#{cliente.historial.vigencia}]].<br>
+                [[#{cliente.historial.vigencia}]]<br>
                 [[#{cliente.historial.firma}]]
             </p>
 

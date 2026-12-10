@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
 
     <head>
         <meta charset="UTF-8">
-        <title>Editar servicio</title>
+        <title>[[#{cliente.carrito.editar}]]</title>
         <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
         <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.min.css}">
         <link rel="stylesheet" th:href="@{/css/menu.css}">
@@ -22,18 +22,18 @@
                 <div class="contenido">
 
                     <a th:href="@{/cliente/carrito}" class="btn btn-outline-dark mb-3">
-                        <i class="fas fa-reply"></i> Regresar
+                        <i class="fas fa-reply"></i> [[#{accion.volver}]]
                     </a>
 
                     <div class="card" style="max-width: 700px;">
                         <div class="card-header">
-                            <strong>Editar servicio</strong>
+                            <strong>[[#{cliente.carrito.editar}]]</strong>
                         </div>
                         <div class="card-body">
 
                             <h4 th:text="${itemCarrito.item.nombre}">Nombre del servicio</h4>
                             <p class="text-muted" th:text="${itemCarrito.item.descripcion}">Descripción del servicio</p>
-                            <p>Precio unitario: <strong th:text="'₡' + ${itemCarrito.precioHistorico}">₡0.00</strong></p>
+                            <p>[[#{cliente.carrito.precioUnitario}]] <strong th:text="'₡' + ${itemCarrito.precioHistorico}">₡0.00</strong></p>
 
                             <!-- Formulario para actualizar la cantidad -->
                             <form th:action="@{/cliente/carrito/actualizar}"
@@ -43,26 +43,27 @@
                                 <input type="hidden" th:field="*{item.idItem}"/>
 
                                 <div class="col-md-4">
-                                    <label class="form-label">Cantidad</label>
+                                    <label class="form-label">[[#{tabla.cantidad}]]</label>
                                     <input type="number" th:field="*{cantidad}" min="1" class="form-control"/>
                                 </div>
                                 <div class="col-md-4">
                                     <button type="submit" class="btn btn-dark w-100">
-                                        <i class="fas fa-save"></i> Guardar
+                                        <i class="fas fa-save"></i> [[#{accion.guardarCambios}]]
                                     </button>
                                 </div>
                             </form>
 
                             <div class="alert alert-light border">
-                                Subtotal actual: <strong th:text="'₡' + ${itemCarrito.subTotal}">₡0.00</strong>
+                                [[#{cliente.carrito.subtotalActual}]] <strong th:text="'₡' + ${itemCarrito.subTotal}">₡0.00</strong>
                             </div>
 
                             <!-- Formulario para eliminar el servicio -->
                             <form th:action="@{/cliente/carrito/eliminar/}+${itemCarrito.item.idItem}"
                                   method="post">
                                 <button type="submit" class="btn btn-outline-danger"
-                                        onclick="return confirm('¿Está seguro de que desea eliminar este servicio de la solicitud?');">
-                                    <i class="fas fa-trash"></i> Eliminar de la solicitud
+                                        th:data-confirmar="#{cliente.carrito.confirmarEliminar}"
+                                        onclick="return confirm(this.dataset.confirmar)">
+                                    <i class="fas fa-trash"></i> [[#{cliente.carrito.eliminar}]]
                                 </button>
                             </form>
 
@@ -74,6 +75,5 @@
 
         </div>
         <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
-        <script th:src="@{/js/idioma.js}"></script>
     </body>
 </html>

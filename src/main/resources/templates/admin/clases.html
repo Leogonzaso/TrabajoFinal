@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:lang="${#locale.language}">
 
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Agenda de clases</title>
+        <title>[[#{sidebar.clases}]]</title>
         <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
         <link rel="stylesheet" th:href="@{/css/menu.css}">
     </head>
@@ -20,41 +20,41 @@
 
                 <div class="contenido">
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                        <h1 class="mb-0">Agenda de clases</h1>
-                        <a th:href="@{/admin/clases/nueva}" class="btn btn-dark">Registrar clase</a>
+                        <h1 class="mb-0">[[#{sidebar.clases}]]</h1>
+                        <a th:href="@{/admin/clases/nueva}" class="btn btn-dark">[[#{admin.clases.registrar}]]</a>
                     </div>
 
-                    <div th:if="${exito}" class="alert alert-success" role="alert" th:text="${exito}"></div>
-                    <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
+                    <div th:if="${exito}" class="alert alert-success" role="alert" th:text="#{${exito}}"></div>
+                    <div th:if="${error}" class="alert alert-danger" role="alert" th:text="#{${error}}"></div>
 
                     <div th:if="${clases.isEmpty()}" class="alert alert-info">
-                        No hay clases registradas.
+                        [[#{admin.clases.vacio}]]
                     </div>
 
                     <div th:unless="${clases.isEmpty()}" class="table-responsive">
                         <table class="table table-striped table-hover align-middle">
                             <thead class="table-dark">
                                 <tr>
-                                    <th scope="col">Curso</th>
-                                    <th scope="col">Empresa</th>
-                                    <th scope="col">Fecha y hora</th>
-                                    <th scope="col">Cupos</th>
-                                    <th scope="col">Acciones</th>
+                                    <th scope="col">[[#{admin.inicio.curso}]]</th>
+                                    <th scope="col">[[#{tabla.empresa}]]</th>
+                                    <th scope="col">[[#{admin.inicio.fecha}]]</th>
+                                    <th scope="col">[[#{admin.inicio.cupos}]]</th>
+                                    <th scope="col">[[#{tabla.acciones}]]</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr th:each="clase : ${clases}">
                                     <td th:text="${clase.curso.descripcion}"></td>
                                     <td th:text="${clase.curso.empresa != null ? clase.curso.empresa.nombre : '-'}"></td>
-                                    <td th:text="${#temporals.format(clase.fechaHora, 'dd/MM/yyyy HH:mm')}"></td>
+                                    <td th:text="${#temporals.format(clase.fechaHora, #messages.msg('formato.fechaHora'), #locale)}"></td>
                                     <td th:text="${clase.cupos}"></td>
                                     <td>
                                         <div class="d-flex flex-wrap gap-1">
                                             <a th:href="@{/admin/clases/modificar/{idClase}(idClase=${clase.idClase})}"
-                                               class="btn btn-sm btn-warning">Modificar</a>
+                                               class="btn btn-sm btn-warning">[[#{accion.modificar}]]</a>
                                             <form th:action="@{/admin/clases/eliminar}" method="post">
                                                 <input type="hidden" name="idClase" th:value="${clase.idClase}">
-                                                <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                                                <button type="submit" class="btn btn-sm btn-danger">[[#{accion.eliminar}]]</button>
                                             </form>
                                         </div>
                                     </td>
