@@ -24,10 +24,9 @@ function addCart(formulario) {
             $("#resultBlock").html(response);
             console.log("Servicio agregado con cantidad por defecto (1).");
         },
-        error: function (xhr, status, error) {
+        error: function () {
             // Manejo de errores
-            var mensaje = xhr.responseText || 'Error en la conexión.';
-            alert("Error al agregar servicio: " + mensaje);
+            alert(formulario.dataset.error);
         }
     });
 }

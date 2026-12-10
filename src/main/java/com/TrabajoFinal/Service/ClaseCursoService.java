@@ -30,36 +30,36 @@ public class ClaseCursoService {
     @Transactional(readOnly = true)
     public ClaseCurso buscar(Long idClase) {
         return claseCursoRepository.findById(idClase)
-                .orElseThrow(() -> new IllegalArgumentException("La clase no existe."));
+                .orElseThrow(() -> new IllegalArgumentException("admin.clases.error.noExiste"));
     }
 
     //Este método guarda la fecha, la hora y la cantidad de cupos de una clase.
     @Transactional
     public void guardar(Long idClase, Long idCurso, LocalDateTime fechaHora, Integer cupos) {
         if (fechaHora == null || !fechaHora.isAfter(LocalDateTime.now())) {
-            throw new IllegalArgumentException("Seleccione una fecha y hora futuras.");
+            throw new IllegalArgumentException("admin.clases.error.fecha");
         }
         if (cupos == null || cupos < 1) {
-            throw new IllegalArgumentException("Ingrese al menos un cupo.");
+            throw new IllegalArgumentException("admin.clases.error.cupos");
         }
         if (idCurso == null) {
-            throw new IllegalArgumentException("Seleccione un curso.");
+            throw new IllegalArgumentException("admin.clases.error.curso");
         }
         Curso curso = cursoRepository.findById(idCurso)
-                .orElseThrow(() -> new IllegalArgumentException("El curso no existe."));
+                .orElseThrow(() -> new IllegalArgumentException("curso.error.noExiste"));
         if (curso.getEmpresa() == null) {
-            throw new IllegalArgumentException("Seleccione un curso con empresa asignada.");
+            throw new IllegalArgumentException("admin.clases.error.empresa");
         }
 
         ClaseCurso clase = new ClaseCurso();
         if (idClase != null) {
             clase = buscar(idClase);
             if (!clase.getFechaHora().isAfter(LocalDateTime.now())) {
-                throw new IllegalArgumentException("La clase ya pasó.");
+                throw new IllegalArgumentException("admin.clases.error.pasada");
             }
             if ((!clase.getCurso().getIdCurso().equals(idCurso) || !clase.getCupos().equals(cupos))
                     && reservaClaseRepository.countByClase_IdClase(idClase) > 0) {
-                throw new IllegalArgumentException("La clase tiene reservas. Puede modificar la fecha y la hora.");
+                throw new IllegalArgumentException("admin.clases.error.reservas");
             }
         }
         clase.setCurso(curso);
@@ -70,7 +70,7 @@ public class ClaseCursoService {
             claseCursoRepository.saveAndFlush(clase);
         } catch (DataIntegrityViolationException e) {
             throw new IllegalArgumentException(
-                    "No se pudo guardar. Revise si el curso ya tiene una clase a esa hora o si la clase recibió reservas.", e);
+                    "admin.clases.error.guardar", e);
         }
     }
 
@@ -82,7 +82,7 @@ public class ClaseCursoService {
             claseCursoRepository.delete(clase);
             claseCursoRepository.flush();
         } catch (DataIntegrityViolationException e) {
-            throw new IllegalArgumentException("No se puede eliminar una clase con reservas.", e);
+            throw new IllegalArgumentException("admin.clases.error.eliminar", e);
         }
     }
 }

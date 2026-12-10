@@ -21,15 +21,15 @@ public class FilaInventario {
 
     private final int salidas;
 
-    // Texto bonito para mostrar en la tabla
-    public String getNivelTexto() {
+    // Clave del nivel de stock para la tabla y los archivos descargables.
+    public String getNivelMensaje() {
         switch (nivel) {
             case "CRITICO":
-                return "Crítico";
+                return "supervisor.stock.critico";
             case "BAJO":
-                return "Stock bajo";
+                return "supervisor.stock.bajo";
             default:
-                return "Óptimo";
+                return "supervisor.stock.optimo";
         }
     }
 

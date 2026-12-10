@@ -35,9 +35,9 @@ public class CotizacionService {
     @Transactional(readOnly = true)
     public Cotizacion getCotizacion(Long idCotizacion, Empresa empresa) {
         Cotizacion cotizacion = cotizacionRepository.findById(idCotizacion).orElseThrow(
-                () -> new IllegalArgumentException("La cotización no existe."));
+                () -> new IllegalArgumentException("cliente.cotizaciones.noExiste"));
         if (!cotizacion.getEmpresa().getIdEmpresa().equals(empresa.getIdEmpresa())) {
-            throw new IllegalArgumentException("La cotización no pertenece a su empresa.");
+            throw new IllegalArgumentException("cliente.cotizaciones.otraEmpresa");
         }
         return cotizacion;
     }
@@ -50,7 +50,7 @@ public class CotizacionService {
     @Transactional
     public void save(Empresa empresa, Long idItem, Integer cantidad) {
         Item item = itemRepository.findById(idItem).orElseThrow(
-                () -> new IllegalArgumentException("El servicio no existe."));
+                () -> new IllegalArgumentException("cliente.cotizaciones.servicioNoExiste"));
         BigDecimal subtotal = item.getPrecio().multiply(BigDecimal.valueOf(cantidad));
 
         Cotizacion cotizacion = new Cotizacion();
@@ -87,7 +87,7 @@ public class CotizacionService {
     public void delete(Long idCotizacion, Empresa empresa) {
         Cotizacion cotizacion = getCotizacion(idCotizacion, empresa);
         if (!"ENVIADA".equals(cotizacion.getEstado())) {
-            throw new IllegalStateException("Solo se pueden cancelar cotizaciones enviadas.");
+            throw new IllegalStateException("cliente.cotizaciones.soloEnviadas");
         }
         detalleCotizacionRepository.deleteAll(getDetalles(cotizacion));
         cotizacionRepository.delete(cotizacion);

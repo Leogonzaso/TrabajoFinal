@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:lang="${#locale.language}">
 
     <head>
 
@@ -142,7 +142,7 @@
                                                class="form-control"
                                                th:field="*{correo}"
                                                maxlength="100"
-                                               placeholder="usuario@correo.com"
+                                               th:placeholder="#{usuario.placeholder.correo}"
                                                required>
 
                                     </div>
@@ -207,7 +207,7 @@
 
                                             <option th:each="rol : ${roles}"
                                                     th:value="${rol.idRol}"
-                                                    th:text="${rol.nombre}"
+                                                    th:text="${#messages.msgOrNull('rol.' + rol.nombre) ?: rol.nombre}"
                                                     th:selected="${idRolSeleccionado == rol.idRol}">
 
                                                 ADMIN
@@ -332,6 +332,5 @@
         </script>
 
     </body>
-    <script th:src="@{/js/idioma.js}"></script>
 
 </html>

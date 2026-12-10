@@ -97,7 +97,7 @@
                                     <tr th:each="clase : ${proximasClases}">
                                         <td th:text="${clase.curso.descripcion}"></td>
                                         <td th:text="${clase.curso.empresa != null ? clase.curso.empresa.nombre : '-'}"></td>
-                                        <td th:text="${#temporals.format(clase.fechaHora, 'dd/MM/yyyy HH:mm')}"></td>
+                                        <td th:text="${#temporals.format(clase.fechaHora, #messages.msg('formato.fechaHora'), #locale)}"></td>
                                         <td th:text="${clase.cupos}"></td>
                                     </tr>
                                 </tbody>
@@ -107,6 +107,5 @@
                 </div>
             </main>
         </div>
-        <script th:src="@{/js/idioma.js}"></script>
     </body>
 </html>

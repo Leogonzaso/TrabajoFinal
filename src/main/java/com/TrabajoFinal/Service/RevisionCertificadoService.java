@@ -17,6 +17,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,6 +27,14 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 public class RevisionCertificadoService {
+
+    @Autowired
+    private MessageSource mensajes;
+
+    // Usa el idioma elegido en la sesión para los textos del certificado.
+    private String mensaje(String clave, Object... argumentos) {
+        return mensajes.getMessage(clave, argumentos, LocaleContextHolder.getLocale());
+    }
 
     /* Rangos de referencia para resaltar valores en la revisión.
        Son referenciales: ajustarlos según la normativa que use el equipo. */
@@ -70,7 +80,7 @@ public class RevisionCertificadoService {
         // findById devuelve un Optional, si viene vacío se lanza la excepción
         return certificadoRepository.findById(idCertificado)
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "El certificado solicitado no existe."));
+                        mensaje("supervisor.revision.noExiste")));
     }
 
     @Transactional(readOnly = true)
@@ -106,7 +116,7 @@ public class RevisionCertificadoService {
     public Certificado rechazar(Long idCertificado, String comentario, String correoSupervisor) {
         if (comentario == null || comentario.isBlank()) {
             throw new IllegalStateException(
-                    "Para rechazar un certificado debe indicar el motivo.");
+                    mensaje("supervisor.modal.validacionRechazo"));
         }
         return decidir(idCertificado, Certificado.RECHAZADO, comentario, correoSupervisor);
     }
@@ -123,9 +133,11 @@ public class RevisionCertificadoService {
         // Solo se puede decidir sobre certificados pendientes,
         // así se evita aprobar dos veces o cambiar uno ya rechazado
         if (!certificado.isPendiente()) {
-            throw new IllegalStateException("El certificado "
-                    + certificado.getCodigoCertificado()
-                    + " ya fue revisado (" + certificado.getEstado() + ").");
+            String estado = certificado.getEstado();
+            String etiqueta = mensajes.getMessage("certificados." + estado.toLowerCase(java.util.Locale.ROOT),
+                    null, estado, LocaleContextHolder.getLocale());
+            throw new IllegalStateException(mensaje("supervisor.revision.yaRevisado",
+                    certificado.getCodigoCertificado(), etiqueta));
         }
 
         Usuario supervisor = usuarioRepository.findByCorreo(correoSupervisor);
@@ -174,16 +186,16 @@ public class RevisionCertificadoService {
         }
         // Se revisa cada valor contra su rango y se arma un mensaje por cada uno que falle
         if (fuera(m.getKvp(), KVP_MIN, KVP_MAX)) {
-            alertas.add("kVp fuera del rango de referencia (" + KVP_MIN + " - " + KVP_MAX + ")");
+            alertas.add(mensaje("supervisor.revision.rango", "kVp", KVP_MIN, KVP_MAX));
         }
         if (fuera(m.getMa(), MA_MIN, MA_MAX)) {
-            alertas.add("mA fuera del rango de referencia (" + MA_MIN + " - " + MA_MAX + ")");
+            alertas.add(mensaje("supervisor.revision.rango", "mA", MA_MIN, MA_MAX));
         }
         if (fuera(m.getTiempoExposicion(), TIEMPO_MIN, TIEMPO_MAX)) {
-            alertas.add("Tiempo de exposición fuera del rango (" + TIEMPO_MIN + " - " + TIEMPO_MAX + " s)");
+            alertas.add(mensaje("supervisor.revision.rangoTiempo", TIEMPO_MIN, TIEMPO_MAX));
         }
         if (m.getDosis() != null && m.getDosis().compareTo(DOSIS_MAX) > 0) {
-            alertas.add("Dosis superior al máximo de referencia (" + DOSIS_MAX + " mGy)");
+            alertas.add(mensaje("supervisor.revision.rangoDosis", DOSIS_MAX));
         }
         return alertas;
     }

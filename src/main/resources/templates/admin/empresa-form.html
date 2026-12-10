@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:lang="${#locale.language}">
 
     <head>
         <meta charset="UTF-8">
@@ -106,7 +106,7 @@
                                                class="form-control"
                                                th:field="*{cedulaJuridica}"
                                                maxlength="50"
-                                               placeholder="Ej.: 3101123456">
+                                               th:placeholder="#{empresa.placeholder.cedula}">
 
                                     </div>
 
@@ -140,7 +140,7 @@
                                                class="form-control"
                                                th:field="*{telefono}"
                                                maxlength="30"
-                                               placeholder="Ej.: 22223333">
+                                               th:placeholder="#{empresa.placeholder.telefono}">
 
                                     </div>
 
@@ -157,7 +157,7 @@
                                                class="form-control"
                                                th:field="*{correo}"
                                                maxlength="100"
-                                               placeholder="correo@empresa.com">
+                                               th:placeholder="#{empresa.placeholder.correo}">
 
                                     </div>
 
@@ -223,7 +223,6 @@
         <!-- Bootstrap JavaScript -->
         <script th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}">
         </script>
-        <script th:src="@{/js/idioma.js}"></script>
 
     </body>
 

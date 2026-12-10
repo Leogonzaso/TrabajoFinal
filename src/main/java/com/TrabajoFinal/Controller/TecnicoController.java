@@ -41,6 +41,7 @@ public class TecnicoController {
     @Autowired
     private MedicionRepository medicionRepository;
 
+    // Carga las mediciones recientes y el resumen del inventario.
     @GetMapping("/inicio")
     public String inicio(Model model) {
 
@@ -68,6 +69,7 @@ public class TecnicoController {
         return "tecnico/inicio";
     }
 
+    // Abre la consulta de cursos del técnico.
     @GetMapping("/cursos")
     public String empresas(Model model) {
 
@@ -76,6 +78,7 @@ public class TecnicoController {
         return "tecnico/cursos";
     }
 
+    // Lista las mediciones y sus certificados.
     @GetMapping("/certificados")
     public String certificados(Model model) {
 
@@ -92,6 +95,7 @@ public class TecnicoController {
         return "tecnico/certificados";
     }
 
+    // Muestra los productos y las alertas de stock.
     @GetMapping("/inventario")
     public String inventario(Model model) {
 
@@ -114,6 +118,7 @@ public class TecnicoController {
         return "tecnico/inventario";
     }
 
+    // Carga el producto seleccionado para editar sus datos.
     @GetMapping("/inventario/editar/{id}")
     public String editarInventario(
             @PathVariable Long id,
@@ -142,6 +147,7 @@ public class TecnicoController {
         return "tecnico/inventario";
     }
 
+    // Guarda el artículo y asigna el estado activo si es nuevo.
     @PostMapping("/inventario/guardar")
     public String guardarInventario(
             @ModelAttribute Item item) {
@@ -155,6 +161,7 @@ public class TecnicoController {
         return "redirect:/tecnico/inventario";
     }
 
+    // Marca el artículo como inactivo.
     @PostMapping("/inventario/inactivar/{id}")
     public String inactivarInventario(
             @PathVariable Long id) {
@@ -170,6 +177,7 @@ public class TecnicoController {
         return "redirect:/tecnico/inventario";
     }
 
+    // Abre el formulario de existencias del producto.
     @GetMapping("/inventario/stock/{id}")
     public String editarStock(
             @PathVariable Long id,
@@ -190,6 +198,7 @@ public class TecnicoController {
         return "tecnico/stockForm";
     }
 
+    // Guarda la cantidad indicada por el técnico.
     @PostMapping("/inventario/stock")
     public String actualizarStock(
             Long idProducto,
@@ -207,6 +216,7 @@ public class TecnicoController {
         return "redirect:/tecnico/inventario";
     }
 
+    // Alterna el estado del artículo entre activo e inactivo.
     @PostMapping("/inventario/estado/{id}")
     public String cambiarEstadoInventario(
             @PathVariable Long id) {

@@ -25,6 +25,9 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Service;
 
 /**
@@ -33,14 +36,28 @@ import org.springframework.stereotype.Service;
 @Service
 public class ExportService {
 
-    private static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-    private static final DateTimeFormatter FECHA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+    @Autowired
+    private MessageSource mensajes;
+
+    // Usa el idioma elegido en la sesión para los textos del reporte.
+    private String mensaje(String clave, Object... argumentos) {
+        return mensajes.getMessage(clave, argumentos, LocaleContextHolder.getLocale());
+    }
 
     // Mismas columnas para el PDF y el Excel
     private static final String[] COLUMNAS = {
-        "Código", "Producto", "Categoría", "Ubicación", "Stock",
-        "Mínimo", "Entradas", "Salidas", "Nivel"
+        "tabla.codigo", "tabla.producto", "tabla.categoria", "tabla.ubicacion", "tabla.stock",
+        "tabla.minimo", "tabla.entradas", "tabla.salidas", "tabla.nivel"
     };
+
+    // Ambos formatos muestran el mismo periodo de consulta y la fecha de generación.
+    private String periodo(ReporteInventario reporte) {
+        DateTimeFormatter fecha = DateTimeFormatter.ofPattern(mensaje("formato.fecha"), LocaleContextHolder.getLocale());
+        DateTimeFormatter fechaHora = DateTimeFormatter.ofPattern(mensaje("formato.fechaHora"), LocaleContextHolder.getLocale());
+        return mensaje("supervisor.inventario.periodoExportado",
+                reporte.getPeriodoDesde().format(fecha), reporte.getPeriodoHasta().format(fecha),
+                LocalDateTime.now().format(fechaHora));
+    }
 
     /* ============================ EXCEL ============================ */
 
@@ -49,7 +66,7 @@ public class ExportService {
         try (Workbook libro = new XSSFWorkbook();
                 ByteArrayOutputStream salida = new ByteArrayOutputStream()) {
 
-            Sheet hoja = libro.createSheet("Inventario");
+            Sheet hoja = libro.createSheet(mensaje("sidebar.inventario"));
 
             org.apache.poi.ss.usermodel.Font negrita = libro.createFont();
             negrita.setBold(true);
@@ -78,25 +95,22 @@ public class ExportService {
             int r = 0;
             Row filaTitulo = hoja.createRow(r++);
             Cell celdaTitulo = filaTitulo.createCell(0);
-            celdaTitulo.setCellValue("Radiation Group - Reporte de inventario");
+            celdaTitulo.setCellValue("Radiation Group - " + mensaje("supervisor.inventario.titulo"));
             celdaTitulo.setCellStyle(titulo);
 
-            hoja.createRow(r++).createCell(0).setCellValue("Periodo: "
-                    + reporte.getPeriodoDesde().format(FECHA) + " al "
-                    + reporte.getPeriodoHasta().format(FECHA)
-                    + "   |   Generado: " + LocalDateTime.now().format(FECHA_HORA));
+            hoja.createRow(r++).createCell(0).setCellValue(periodo(reporte));
 
             Row metricas = hoja.createRow(r++);
-            metricas.createCell(0).setCellValue("Críticos: " + reporte.getCriticos());
-            metricas.createCell(2).setCellValue("Stock bajo: " + reporte.getBajos());
-            metricas.createCell(4).setCellValue("Óptimos: " + reporte.getOptimos());
+            metricas.createCell(0).setCellValue(mensaje("supervisor.stock.critico") + ": " + reporte.getCriticos());
+            metricas.createCell(2).setCellValue(mensaje("supervisor.stock.bajo") + ": " + reporte.getBajos());
+            metricas.createCell(4).setCellValue(mensaje("supervisor.stock.optimo") + ": " + reporte.getOptimos());
             r++;
 
             // Encabezados de la tabla
             Row cabecera = hoja.createRow(r++);
             for (int i = 0; i < COLUMNAS.length; i++) {
                 Cell c = cabecera.createCell(i);
-                c.setCellValue(COLUMNAS[i]);
+                c.setCellValue(mensaje(COLUMNAS[i]));
                 c.setCellStyle(encabezado);
             }
 
@@ -113,7 +127,7 @@ public class ExportService {
                 row.createCell(6).setCellValue(fila.getEntradas());
                 row.createCell(7).setCellValue(fila.getSalidas());
                 Cell nivel = row.createCell(8);
-                nivel.setCellValue(fila.getNivelTexto());
+                nivel.setCellValue(mensaje(fila.getNivelMensaje()));
                 switch (fila.getNivel()) {
                     case "CRITICO":
                         nivel.setCellStyle(critico);
@@ -158,15 +172,12 @@ public class ExportService {
         Font fEncabezado = new Font(Font.HELVETICA, 9, Font.BOLD, Color.WHITE);
         Font fCelda = new Font(Font.HELVETICA, 9, Font.NORMAL, Color.BLACK);
 
-        documento.add(new Paragraph("Radiation Group - Reporte de inventario", fTitulo));
-        documento.add(new Paragraph("Periodo: "
-                + reporte.getPeriodoDesde().format(FECHA) + " al "
-                + reporte.getPeriodoHasta().format(FECHA)
-                + "    Generado: " + LocalDateTime.now().format(FECHA_HORA), fSub));
-        documento.add(new Paragraph("Productos: " + reporte.getTotalProductos()
-                + "    Críticos: " + reporte.getCriticos()
-                + "    Stock bajo: " + reporte.getBajos()
-                + "    Óptimos: " + reporte.getOptimos(), fSub));
+        documento.add(new Paragraph("Radiation Group - " + mensaje("supervisor.inventario.titulo"), fTitulo));
+        documento.add(new Paragraph(periodo(reporte), fSub));
+        documento.add(new Paragraph(mensaje("catalogo.productos") + ": " + reporte.getTotalProductos()
+                + "    " + mensaje("supervisor.stock.critico") + ": " + reporte.getCriticos()
+                + "    " + mensaje("supervisor.stock.bajo") + ": " + reporte.getBajos()
+                + "    " + mensaje("supervisor.stock.optimo") + ": " + reporte.getOptimos(), fSub));
         documento.add(new Paragraph(" "));
 
         // Tabla con una columna por cada elemento de COLUMNAS
@@ -175,7 +186,7 @@ public class ExportService {
         tabla.setWidths(new float[]{1.1f, 2.6f, 1.6f, 1.8f, 0.8f, 0.8f, 0.9f, 0.9f, 1.2f});
 
         for (String col : COLUMNAS) {
-            PdfPCell c = new PdfPCell(new Phrase(col, fEncabezado));
+            PdfPCell c = new PdfPCell(new Phrase(mensaje(col), fEncabezado));
             c.setBackgroundColor(new Color(34, 34, 34));
             c.setPadding(6);
             tabla.addCell(c);
@@ -204,7 +215,7 @@ public class ExportService {
                 default:
                     fondo = new Color(209, 231, 221);
             }
-            tabla.addCell(celda(fila.getNivelTexto(), fCelda, fondo));
+            tabla.addCell(celda(mensaje(fila.getNivelMensaje()), fCelda, fondo));
         }
 
         documento.add(tabla);

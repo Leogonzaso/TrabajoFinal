@@ -22,7 +22,7 @@ public class EmpresaService {
     public Empresa buscar(Long id) {
         return empresaRepository.findById(id).orElseThrow(
                 () -> new IllegalArgumentException(
-                        "Empresa no encontrada."));
+                        "empresa.error.noExiste"));
     }
 
     @Transactional
@@ -32,7 +32,7 @@ public class EmpresaService {
                 || datos.getNombre().isBlank()) {
 
             throw new IllegalArgumentException(
-                    "El nombre de la empresa es obligatorio.");
+                    "empresa.error.nombre");
         }
 
         Empresa empresa = datos.getIdEmpresa() == null

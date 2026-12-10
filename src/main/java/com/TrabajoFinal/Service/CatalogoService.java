@@ -43,7 +43,7 @@ public class CatalogoService {
     @Transactional
     public ImagenSubida cambiarImagen(Long idItem, MultipartFile archivo) {
         Item item = itemRepository.findById(idItem)
-                .orElseThrow(() -> new IllegalArgumentException("El producto no existe."));
+                .orElseThrow(() -> new IllegalArgumentException("catalogo.error.noExiste"));
         ImagenSubida subida = imagenService.subir(archivo, "productos", item.getIdItem());
         item.setImagen(subida.getUrl());
         itemRepository.save(item);
@@ -54,7 +54,7 @@ public class CatalogoService {
     @Transactional
     public void quitarImagen(Long idItem) {
         Item item = itemRepository.findById(idItem)
-                .orElseThrow(() -> new IllegalArgumentException("El producto no existe."));
+                .orElseThrow(() -> new IllegalArgumentException("catalogo.error.noExiste"));
         item.setImagen(null);
         itemRepository.save(item);
     }

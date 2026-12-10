@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
 
 <head>
 
-    <title>Mis Trámites</title>
+    <title>[[#{cliente.carrito}]]</title>
 
     <link rel="stylesheet"
           th:href="@{/css/menu.css}">
@@ -42,10 +42,10 @@
 
         <div class="contenido">
 
-            <h1>Carrito</h1>
+            <h1>[[#{cliente.carrito}]]</h1>
 
             <p>
-               Aqui se presenta el carrito
+               [[#{cuenta.carrito.descripcion}]]
             </p>
 
         </div>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es"
-      th:with="titulo=${clase.idClase == null ? 'Registrar clase' : 'Modificar clase'}">
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:lang="${#locale.language}"
+      th:with="titulo=${clase.idClase == null} ? #{admin.clases.registrar} : #{admin.clases.modificar}">
 
     <head>
         <meta charset="UTF-8">
@@ -22,15 +22,15 @@
                 <div class="contenido">
                     <h1 th:text="${titulo}">Clase</h1>
 
-                    <div th:if="${exito}" class="alert alert-success" role="alert" th:text="${exito}"></div>
-                    <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
+                    <div th:if="${exito}" class="alert alert-success" role="alert" th:text="#{${exito}}"></div>
+                    <div th:if="${error}" class="alert alert-danger" role="alert" th:text="#{${error}}"></div>
 
                     <div th:if="${cursos.isEmpty()}">
                         <div class="alert alert-info">
-                            Registra un curso para programar una clase.
+                            [[#{admin.clases.requiereCurso}]]
                         </div>
-                        <a th:href="@{/admin/cursos}" class="btn btn-dark">Ir a cursos</a>
-                        <a th:href="@{/admin/clases}" class="btn btn-secondary">Volver</a>
+                        <a th:href="@{/admin/cursos}" class="btn btn-dark">[[#{admin.clases.irCursos}]]</a>
+                        <a th:href="@{/admin/clases}" class="btn btn-secondary">[[#{accion.volver}]]</a>
                     </div>
 
                     <div th:unless="${cursos.isEmpty()}" class="card" style="max-width: 700px;">
@@ -40,9 +40,9 @@
                                        name="idClase" th:value="${clase.idClase}">
 
                                 <div class="mb-3">
-                                    <label for="idCurso" class="form-label">Curso</label>
+                                    <label for="idCurso" class="form-label">[[#{admin.inicio.curso}]]</label>
                                     <select id="idCurso" name="idCurso" class="form-select" required>
-                                        <option value="">Seleccione un curso</option>
+                                        <option value="">[[#{admin.clases.seleccioneCurso}]]</option>
                                         <option th:each="curso : ${cursos}" th:value="${curso.idCurso}"
                                                 th:text="${curso.empresa != null ? curso.descripcion + ' (' + curso.empresa.nombre + ')' : curso.descripcion}"
                                                 th:selected="${clase.curso != null and curso.idCurso == clase.curso.idCurso}"></option>
@@ -50,19 +50,19 @@
                                 </div>
 
                                 <div class="mb-3">
-                                    <label for="fechaHora" class="form-label">Fecha y hora</label>
+                                    <label for="fechaHora" class="form-label">[[#{admin.inicio.fecha}]]</label>
                                     <input type="datetime-local" id="fechaHora" name="fechaHora" step="1"
                                            class="form-control" th:value="${clase.fechaHora}" required>
                                 </div>
 
                                 <div class="mb-3">
-                                    <label for="cupos" class="form-label">Cupos</label>
+                                    <label for="cupos" class="form-label">[[#{admin.inicio.cupos}]]</label>
                                     <input type="number" id="cupos" name="cupos" min="1"
                                            class="form-control" th:value="${clase.cupos}" required>
                                 </div>
 
-                                <button type="submit" class="btn btn-success">Guardar</button>
-                                <a th:href="@{/admin/clases}" class="btn btn-secondary">Volver</a>
+                                <button type="submit" class="btn btn-success">[[#{accion.guardar}]]</button>
+                                <a th:href="@{/admin/clases}" class="btn btn-secondary">[[#{accion.volver}]]</a>
                             </form>
                         </div>
                     </div>

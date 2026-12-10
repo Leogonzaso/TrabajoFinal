@@ -34,6 +34,7 @@ public class CertificadoController {
     @Autowired
     private UsuarioRepository usuarioRepository;
 
+// Genera el certificado de la medición cuando aún no existe o fue rechazado.
 @GetMapping("/crear/{idMedicion}")
 public String crearCertificado(
         @PathVariable Long idMedicion,

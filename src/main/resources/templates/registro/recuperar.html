@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
 
     <head>
         <title>[[#{recuperar.pagina.titulo}]]</title>
@@ -34,7 +34,7 @@
                 </p>
 
                 <img th:src="@{/images/radiografia.jpg}"
-                     alt="Radiografía">
+                     th:alt="#{login.imagen}">
 
                 <div class="direccion">
 
@@ -48,9 +48,7 @@
 
                 </div>
 
-                #
-                Volver al sitio web
-                </a>
+                <a th:href="@{/login}">[[#{recuperar.volverSitio}]]</a>
 
             </div>
 
@@ -90,7 +88,7 @@
 
                 <div th:if="${mensaje}" class="mensaje-error">
                     <div class="alerta">
-                        [[${mensaje}]]
+                        [[#{${mensaje}}]]
                     </div>
                 </div>
 

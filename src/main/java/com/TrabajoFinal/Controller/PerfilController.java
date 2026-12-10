@@ -44,7 +44,7 @@ public class PerfilController {
             Authentication auth, RedirectAttributes redirect) {
         try {
             perfilService.actualizarDatos(auth.getName(), nombre, apellidos);
-            redirect.addFlashAttribute("exito", "Tus datos se guardaron correctamente.");
+            redirect.addFlashAttribute("exito", "perfil.datos.guardados");
         } catch (IllegalArgumentException e) {
             redirect.addFlashAttribute("error", e.getMessage());
         }
@@ -58,7 +58,7 @@ public class PerfilController {
             Authentication auth, RedirectAttributes redirect) {
         try {
             perfilService.cambiarPassword(auth.getName(), actual, nueva, confirmar);
-            redirect.addFlashAttribute("exito", "Tu contraseña se actualizó.");
+            redirect.addFlashAttribute("exito", "perfil.password.actualizada");
         } catch (IllegalArgumentException e) {
             redirect.addFlashAttribute("error", e.getMessage());
         }
@@ -71,8 +71,8 @@ public class PerfilController {
         try {
             ImagenSubida subida = perfilService.cambiarFoto(auth.getName(), foto);
             redirect.addFlashAttribute("exito", subida.isEnFirebase()
-                    ? "Tu foto se subió a Firebase."
-                    : "Tu foto se guardó en el servidor (Firebase no respondió, se usó el respaldo local).");
+                    ? "perfil.foto.subida"
+                    : "perfil.foto.local");
         } catch (IllegalArgumentException | IllegalStateException e) {
             redirect.addFlashAttribute("error", e.getMessage());
         }
@@ -82,7 +82,7 @@ public class PerfilController {
     @PostMapping("/foto/quitar")
     public String quitarFoto(Authentication auth, RedirectAttributes redirect) {
         perfilService.quitarFoto(auth.getName());
-        redirect.addFlashAttribute("exito", "Se quitó tu foto de perfil.");
+        redirect.addFlashAttribute("exito", "perfil.foto.eliminada");
         return "redirect:/perfil";
     }
 

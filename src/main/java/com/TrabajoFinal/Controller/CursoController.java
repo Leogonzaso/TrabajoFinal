@@ -44,7 +44,7 @@ public class CursoController {
             RedirectAttributes redirectAttributes) {
         try {
             cursoService.save(idCurso, descripcion, vigenciaMeses, idEmpresa, idResponsable);
-            redirectAttributes.addFlashAttribute("exito", "Curso guardado correctamente.");
+            redirectAttributes.addFlashAttribute("exito", "curso.guardado");
         } catch (IllegalArgumentException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
             if (idCurso != null && cursoService.getCurso(idCurso).isPresent()) {
@@ -59,7 +59,7 @@ public class CursoController {
     public String modificar(@PathVariable Long idCurso, Model model, RedirectAttributes redirectAttributes) {
         var curso = cursoService.getCurso(idCurso);
         if (curso.isEmpty()) {
-            redirectAttributes.addFlashAttribute("error", "El curso no existe.");
+            redirectAttributes.addFlashAttribute("error", "curso.error.noExiste");
             return "redirect:/admin/cursos";
         }
         model.addAttribute("curso", curso.get());
@@ -74,9 +74,10 @@ public class CursoController {
     public String eliminar(@RequestParam Long idCurso, RedirectAttributes redirectAttributes) {
         try {
             cursoService.delete(idCurso);
-            redirectAttributes.addFlashAttribute("exito", "Curso eliminado correctamente.");
+            redirectAttributes.addFlashAttribute("exito", "curso.eliminado");
         } catch (IllegalArgumentException | IllegalStateException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
+            redirectAttributes.addFlashAttribute("idCursoError", idCurso.toString());
         }
         return "redirect:/admin/cursos";
     }

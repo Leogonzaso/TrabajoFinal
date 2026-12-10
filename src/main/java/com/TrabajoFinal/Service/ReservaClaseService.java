@@ -53,23 +53,23 @@ public class ReservaClaseService {
     public void reservar(Long idClase, String correo) {
         Usuario usuario = buscarClienteActivo(correo);
         ClaseCurso clase = claseCursoRepository.findById(idClase)
-                .orElseThrow(() -> new IllegalArgumentException("La clase no está disponible."));
+                .orElseThrow(() -> new IllegalArgumentException("cliente.reservas.claseNoDisponible"));
         if (usuario.getEmpresa() == null || !clase.getIdEmpresa().equals(usuario.getEmpresa().getIdEmpresa())
                 || !clase.getFechaHora().isAfter(LocalDateTime.now())) {
-            throw new IllegalArgumentException("La clase no está disponible.");
+            throw new IllegalArgumentException("cliente.reservas.claseNoDisponible");
         }
 
         int numeroCupo = 1;
         for (ReservaClase ocupada : reservaClaseRepository.findByClase_IdClaseOrderByNumeroCupoAsc(idClase)) {
             if (ocupada.getUsuario().getIdUsuario().equals(usuario.getIdUsuario())) {
-                throw new IllegalArgumentException("Ya tiene una reserva para esta clase.");
+                throw new IllegalArgumentException("cliente.reservas.duplicada");
             }
             if (ocupada.getNumeroCupo() == numeroCupo) {
                 numeroCupo++;
             }
         }
         if (numeroCupo > clase.getCupos()) {
-            throw new IllegalArgumentException("La clase no tiene cupos disponibles.");
+            throw new IllegalArgumentException("cliente.reservas.agotados");
         }
 
         ReservaClase reserva = new ReservaClase();
@@ -81,7 +81,7 @@ public class ReservaClaseService {
         try {
             reservaClaseRepository.saveAndFlush(reserva);
         } catch (DataIntegrityViolationException e) {
-            throw new IllegalArgumentException("La disponibilidad cambió. Revise los cupos e intente de nuevo.", e);
+            throw new IllegalArgumentException("cliente.reservas.disponibilidadCambio", e);
         }
     }
 
@@ -90,16 +90,16 @@ public class ReservaClaseService {
     public void cancelar(Long idReserva, String correo) {
         Usuario usuario = buscarClienteActivo(correo);
         ReservaClase reserva = reservaClaseRepository.findByIdReservaAndUsuario_IdUsuario(idReserva, usuario.getIdUsuario())
-                .orElseThrow(() -> new IllegalArgumentException("La reserva no existe."));
+                .orElseThrow(() -> new IllegalArgumentException("cliente.reservas.noExiste"));
         ClaseCurso clase = reserva.getClase();
         if (!clase.getFechaHora().isAfter(LocalDateTime.now())) {
-            throw new IllegalArgumentException("Esta reserva ya no se puede cancelar.");
+            throw new IllegalArgumentException("cliente.reservas.tardeCancelar");
         }
         try {
             reservaClaseRepository.delete(reserva);
             reservaClaseRepository.flush();
         } catch (OptimisticLockingFailureException e) {
-            throw new IllegalArgumentException("La reserva ya fue cancelada.", e);
+            throw new IllegalArgumentException("cliente.reservas.yaCancelada", e);
         }
     }
 
@@ -107,7 +107,7 @@ public class ReservaClaseService {
     private Usuario buscarClienteActivo(String correo) {
         Usuario usuario = usuarioRepository.findByCorreo(correo);
         if (usuario == null || !usuario.isActivo()) {
-            throw new IllegalArgumentException("No se puede gestionar una reserva con esta cuenta.");
+            throw new IllegalArgumentException("cliente.reservas.cuentaNoValida");
         }
         return usuario;
     }

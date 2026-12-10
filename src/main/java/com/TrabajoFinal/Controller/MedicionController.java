@@ -36,6 +36,7 @@ public class MedicionController {
     @Autowired
     private EquipoRepository equipoRepository;
 
+    // Prepara el formulario y muestra las mediciones registradas.
     @GetMapping(
             "")
     public String listado(Model model) {
@@ -64,6 +65,7 @@ public class MedicionController {
         }
     }
 
+    // Registra la medición con su fecha y técnico.
     @PostMapping(
             "/guardar")
     public String guardar(Medicion medicion) {

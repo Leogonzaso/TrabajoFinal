@@ -45,25 +45,25 @@ public class CursoService {
     @Transactional
     public void save(Long idCurso, String descripcion, Integer vigenciaMeses, Long idEmpresa, Long idResponsable) {
         if (descripcion == null || descripcion.isBlank() || descripcion.trim().length() > 200) {
-            throw new IllegalArgumentException("Ingrese una descripción de hasta 200 caracteres.");
+            throw new IllegalArgumentException("curso.error.descripcion");
         }
         if (vigenciaMeses == null || vigenciaMeses < 1) {
-            throw new IllegalArgumentException("Ingrese una vigencia mayor a cero.");
+            throw new IllegalArgumentException("curso.error.vigencia");
         }
         if (idEmpresa == null || idResponsable == null) {
-            throw new IllegalArgumentException("Seleccione una empresa y un responsable.");
+            throw new IllegalArgumentException("curso.error.empresaResponsable");
         }
         Empresa empresa = empresaRepository.findById(idEmpresa)
-                .orElseThrow(() -> new IllegalArgumentException("La empresa no existe."));
+                .orElseThrow(() -> new IllegalArgumentException("empresa.error.noExiste"));
         Usuario responsable = usuarioRepository.findById(idResponsable)
-                .orElseThrow(() -> new IllegalArgumentException("El responsable no existe."));
+                .orElseThrow(() -> new IllegalArgumentException("curso.error.responsable"));
 
         Curso curso = new Curso();
         if (idCurso != null) {
-            curso = getCurso(idCurso).orElseThrow(() -> new IllegalArgumentException("El curso no existe."));
+            curso = getCurso(idCurso).orElseThrow(() -> new IllegalArgumentException("curso.error.noExiste"));
             if (curso.getEmpresa() != null && !idEmpresa.equals(curso.getEmpresa().getIdEmpresa())
                     && claseCursoRepository.existsByCurso_IdCurso(idCurso)) {
-                throw new IllegalArgumentException("No se puede cambiar la empresa de un curso con clases agendadas.");
+                throw new IllegalArgumentException("curso.error.cambioEmpresa");
             }
         }
         curso.setDescripcion(descripcion.trim());
@@ -73,7 +73,7 @@ public class CursoService {
         try {
             cursoRepository.saveAndFlush(curso);
         } catch (DataIntegrityViolationException e) {
-            throw new IllegalArgumentException("No se pudo guardar el curso. Revise los datos y las clases agendadas.", e);
+            throw new IllegalArgumentException("curso.error.guardar", e);
         }
     }
 
@@ -81,13 +81,13 @@ public class CursoService {
     @Transactional
     public void delete(Long idCurso) {
         if (!cursoRepository.existsById(idCurso)) {
-            throw new IllegalArgumentException("El curso con ID " + idCurso + " no existe.");
+            throw new IllegalArgumentException("curso.error.noExisteId");
         }
         try {
             cursoRepository.deleteById(idCurso);
             cursoRepository.flush();
         } catch (DataIntegrityViolationException e) {
-            throw new IllegalStateException("No se puede eliminar el curso. Tiene participantes o clases asociadas.", e);
+            throw new IllegalStateException("curso.error.eliminar", e);
         }
     }
 }

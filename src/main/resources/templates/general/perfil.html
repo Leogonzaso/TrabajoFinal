@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
 
     <head>
         <meta charset="UTF-8">
@@ -34,13 +34,13 @@
                     <!-- Mensajes -->
                     <div th:if="${exito}" class="alert alert-success alert-dismissible fade show" role="alert">
                         <i class="fa-solid fa-circle-check me-1"></i>
-                        <span th:text="${exito}">Listo</span>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        <span th:text="#{${exito}}">Listo</span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" th:aria-label="#{boton.cerrar}"></button>
                     </div>
                     <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
                         <i class="fa-solid fa-triangle-exclamation me-1"></i>
-                        <span th:text="${error}">Error</span>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        <span th:text="#{${error}}">Error</span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" th:aria-label="#{boton.cerrar}"></button>
                     </div>
 
                     <div class="row g-4">
@@ -52,7 +52,7 @@
                                 <div class="card-body text-center">
 
                                     <img th:if="${usuario.imagen != null}" th:src="${usuario.imagen}"
-                                         class="avatar avatar-lg mb-3" alt="Foto de perfil">
+                                         class="avatar avatar-lg mb-3" th:alt="#{perfil.foto}">
                                     <span th:unless="${usuario.imagen != null}" class="avatar avatar-lg mb-3"
                                           th:text="${#strings.isEmpty(usuario.nombre) ? 'U' : #strings.toUpperCase(#strings.substring(usuario.nombre, 0, 1))}">K</span>
 
@@ -102,7 +102,7 @@
                                             </div>
                                             <div class="col-md-3">
                                                 <label class="form-label">[[#{perfil.rol}]]</label>
-                                                <input class="form-control" th:value="${usuario.rol != null ? usuario.rol.nombre : '-'}" disabled>
+                                                <input class="form-control" th:value="${usuario.rol != null ? (#messages.msgOrNull('rol.' + usuario.rol.nombre) ?: usuario.rol.nombre) : '-'}" disabled>
                                             </div>
                                             <div class="col-md-3">
                                                 <label class="form-label">[[#{perfil.empresa}]]</label>
@@ -154,7 +154,6 @@
         </div>
 
         <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
-        <script th:src="@{/js/idioma.js}"></script>
         <script>
             // Validación rápida en el navegador: las dos contraseñas nuevas deben coincidir
             document.getElementById('formPassword').addEventListener('submit', function (e) {

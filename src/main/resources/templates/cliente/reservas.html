@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
 
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Reservas</title>
+        <title>[[#{cliente.reservas.titulo}]]</title>
         <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
         <link rel="stylesheet" th:href="@{/css/menu.css}">
     </head>
@@ -19,43 +19,43 @@
                 <div th:replace="~{menus/header :: header}"></div>
 
                 <div class="contenido">
-                    <h1 class="mb-3">Reservas</h1>
+                    <h1 class="mb-3">[[#{cliente.reservas.titulo}]]</h1>
 
-                    <div th:if="${exito}" class="alert alert-success" role="alert" th:text="${exito}"></div>
-                    <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
+                    <div th:if="${exito}" class="alert alert-success" role="alert" th:text="#{${exito}}"></div>
+                    <div th:if="${error}" class="alert alert-danger" role="alert" th:text="#{${error}}"></div>
 
                     <div class="card mb-4">
                         <div class="card-header">
-                            <h2 class="h5 mb-0">Próximas clases</h2>
+                            <h2 class="h5 mb-0">[[#{admin.inicio.proximas}]]</h2>
                         </div>
                         <div class="card-body">
                             <div th:if="${clases.isEmpty()}" class="alert alert-info mb-0">
-                                No hay próximas clases para tu empresa.
+                                [[#{cliente.reservas.sinClases}]]
                             </div>
                             <div th:unless="${clases.isEmpty()}" class="table-responsive">
                                 <table class="table table-striped align-middle mb-0">
                                     <thead class="table-dark">
                                         <tr>
-                                            <th scope="col">Curso</th>
-                                            <th scope="col">Fecha y hora</th>
-                                            <th scope="col">Cupos disponibles</th>
-                                            <th scope="col">Acción</th>
+                                            <th scope="col">[[#{tabla.curso}]]</th>
+                                            <th scope="col">[[#{admin.inicio.fecha}]]</th>
+                                            <th scope="col">[[#{cliente.reservas.cupos}]]</th>
+                                            <th scope="col">[[#{tabla.accion}]]</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr th:each="clase : ${clases}"
                                             th:with="disponibles=${cuposDisponibles[clase.idClase]}, reservada=${clasesReservadas.contains(clase.idClase)}">
                                             <td th:text="${clase.curso.descripcion}"></td>
-                                            <td th:text="${#temporals.format(clase.fechaHora, 'dd/MM/yyyy HH:mm')}"></td>
+                                            <td th:text="${#temporals.format(clase.fechaHora, #messages.msg('formato.fechaHora'), #locale)}"></td>
                                             <td th:text="${disponibles}"></td>
                                             <td>
-                                                <span th:if="${reservada}" class="text-success">Ya reservaste</span>
+                                                <span th:if="${reservada}" class="text-success">[[#{cliente.reservas.yaReservada}]]</span>
                                                 <span th:if="${not reservada and disponibles &lt;= 0}"
-                                                      class="text-muted">Sin cupos</span>
+                                                      class="text-muted">[[#{cliente.reservas.sinCupos}]]</span>
                                                 <form th:if="${not reservada and disponibles > 0}"
                                                       th:action="@{/cliente/reservas/guardar}" method="post">
                                                     <input type="hidden" name="idClase" th:value="${clase.idClase}">
-                                                    <button type="submit" class="btn btn-sm btn-dark">Reservar</button>
+                                                    <button type="submit" class="btn btn-sm btn-dark">[[#{cliente.reservas.reservar}]]</button>
                                                 </form>
                                             </td>
                                         </tr>
@@ -67,29 +67,29 @@
 
                     <div class="card">
                         <div class="card-header">
-                            <h2 class="h5 mb-0">Mis reservas</h2>
+                            <h2 class="h5 mb-0">[[#{cliente.reservas.misReservas}]]</h2>
                         </div>
                         <div class="card-body">
                             <div th:if="${reservas.isEmpty()}" class="alert alert-info mb-0">
-                                No tienes reservas para próximas clases.
+                                [[#{cliente.reservas.sinReservas}]]
                             </div>
                             <div th:unless="${reservas.isEmpty()}" class="table-responsive">
                                 <table class="table table-striped align-middle mb-0">
                                     <thead class="table-dark">
                                         <tr>
-                                            <th scope="col">Curso</th>
-                                            <th scope="col">Fecha y hora</th>
-                                            <th scope="col">Acción</th>
+                                            <th scope="col">[[#{tabla.curso}]]</th>
+                                            <th scope="col">[[#{admin.inicio.fecha}]]</th>
+                                            <th scope="col">[[#{tabla.accion}]]</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr th:each="reserva : ${reservas}">
                                             <td th:text="${reserva.clase.curso.descripcion}"></td>
-                                            <td th:text="${#temporals.format(reserva.clase.fechaHora, 'dd/MM/yyyy HH:mm')}"></td>
+                                            <td th:text="${#temporals.format(reserva.clase.fechaHora, #messages.msg('formato.fechaHora'), #locale)}"></td>
                                             <td>
                                                 <form th:action="@{/cliente/reservas/cancelar}" method="post">
                                                     <input type="hidden" name="idReserva" th:value="${reserva.idReserva}">
-                                                    <button type="submit" class="btn btn-sm btn-outline-danger">Cancelar reserva</button>
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger">[[#{cliente.reservas.cancelar}]]</button>
                                                 </form>
                                             </td>
                                         </tr>
@@ -101,6 +101,5 @@
                 </div>
             </main>
         </div>
-        <script th:src="@{/js/idioma.js}"></script>
     </body>
 </html>

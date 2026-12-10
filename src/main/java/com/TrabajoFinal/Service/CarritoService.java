@@ -52,7 +52,7 @@ public class CarritoService {
     public void agregarItem(List<ItemCarrito> carrito, Long idItem) {
         // 1. Buscar el servicio en BD
         Item item = itemRepository.findById(idItem)
-                .orElseThrow(() -> new RuntimeException("Servicio no encontrado."));
+                .orElseThrow(() -> new IllegalArgumentException("cliente.carrito.servicioNoExiste"));
 
         // 2. Buscar si el servicio ya existe en el carrito
         Optional<ItemCarrito> itemExistente = carrito.stream()
@@ -134,7 +134,7 @@ public class CarritoService {
     public Cotizacion procesarSolicitud(List<ItemCarrito> carrito, Empresa empresa) {
         System.out.println("Se va a procesar la solicitud...");
         if (carrito == null || carrito.isEmpty()) {
-            throw new RuntimeException("No hay servicios seleccionados para enviar la solicitud.");
+            throw new IllegalArgumentException("cliente.carrito.sinServicios");
         }
 
         // 1. CREAR Y PERSISTIR COTIZACION

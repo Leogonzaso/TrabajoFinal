@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:lang="${#locale.language}">
 
-    <head th:replace="~{supervisor/fragmentos :: head('Cursos y vencimientos')}">
+    <head th:replace="~{supervisor/fragmentos :: head(#{supervisor.cursosv.titulo})}">
         <title>[[#{supervisor.cursosv.titulo}]]</title>
     </head>
 
@@ -105,17 +105,17 @@
 
                                         <option value="VIGENTE"
                                                 th:selected="${estadoSel == 'VIGENTE'}">
-                                            [[#{supervisor.estado.vigente}]]
+                                            [[#{curso.estado.VIGENTE}]]
                                         </option>
 
                                         <option value="POR_VENCER"
                                                 th:selected="${estadoSel == 'POR_VENCER'}">
-                                            [[#{supervisor.estado.porvencer}]]
+                                            [[#{curso.estado.POR_VENCER}]]
                                         </option>
 
                                         <option value="VENCIDO"
                                                 th:selected="${estadoSel == 'VENCIDO'}">
-                                            [[#{supervisor.estado.vencido}]]
+                                            [[#{curso.estado.VENCIDO}]]
                                         </option>
 
                                     </select>
@@ -152,21 +152,21 @@
                                         <td>
                                             <div th:text="${v.participante.curso.descripcion}">Protección Radiológica</div>
                                             <div class="texto-sec" th:if="${v.participante.curso.vigenciaMeses != null}"
-                                                 th:text="'Vigencia ' + ${v.participante.curso.vigenciaMeses} + ' meses'">Vigencia 24 meses</div>
+                                                 th:text="#{supervisor.cursosv.duracion(${v.participante.curso.vigenciaMeses})}">Vigencia 24 meses</div>
                                         </td>
                                         <td th:text="${v.participante.curso.empresa != null ? v.participante.curso.empresa.nombre : '-'}">Clínica Central</td>
-                                        <td th:text="${#temporals.format(v.participante.fechaEmision, 'dd/MM/yyyy')}">30/01/2025</td>
-                                        <td th:text="${v.vencimiento != null ? #temporals.format(v.vencimiento, 'dd/MM/yyyy') : '-'}">30/01/2027</td>
+                                        <td th:text="${#temporals.format(v.participante.fechaEmision, #messages.msg('formato.fecha'), #locale)}">30/01/2025</td>
+                                        <td th:text="${v.vencimiento != null ? #temporals.format(v.vencimiento, #messages.msg('formato.fecha'), #locale) : '-'}">30/01/2027</td>
                                         <td class="num texto-sec">
                                             <span th:if="${v.estadoVigencia == 'VENCIDO'}"
-                                                  th:text="'hace ' + ${-v.diasRestantes} + ' días'">hace 60 días</span>
+                                                  th:text="#{supervisor.cursosv.haceDias(${-v.diasRestantes})}">hace 60 días</span>
                                             <span th:if="${v.estadoVigencia == 'VIGENTE' or v.estadoVigencia == 'POR_VENCER'}"
-                                                  th:text="'en ' + ${v.diasRestantes} + ' días'">en 90 días</span>
+                                                  th:text="#{supervisor.cursosv.enDias(${v.diasRestantes})}">en 90 días</span>
                                         </td>
                                         <td>
                                             <span class="badge-estado"
                                                   th:classappend="'bg-' + ${v.estadoColor} + '-subtle text-' + ${v.estadoColor} + '-emphasis'"
-                                                  th:text="${v.estadoTexto}">Por vencer</span>
+                                                  th:text="${#messages.msg('curso.estado.' + v.estadoVigencia)}">Por vencer</span>
                                         </td>
                                     </tr>
                                 </tbody>
@@ -186,7 +186,6 @@
         </div>
 
     <th:block th:replace="~{supervisor/fragmentos :: scripts}"></th:block>
-    <script th:src="@{/js/idioma.js}"></script>
 
 </body>
 </html>

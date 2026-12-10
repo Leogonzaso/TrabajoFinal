@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
 
     <head>
         <meta charset="UTF-8">
-        <title>Carrito</title>
+        <title>[[#{cliente.carrito}]]</title>
         <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
         <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.min.css}">
         <link rel="stylesheet" th:href="@{/css/menu.css}">
@@ -21,12 +21,12 @@
 
                 <div class="contenido">
 
-                    <h1>Revisa tu solicitud</h1>
-                    <p class="text-muted">Paso 2 de 2 · Confirma los servicios antes de enviarla al administrador.</p>
+                    <h1>[[#{cliente.carrito.revisar}]]</h1>
+                    <p class="text-muted">[[#{cliente.carrito.paso}]]</p>
 
                     <!-- Mensajes de éxito o error -->
-                    <div th:if="${exito}" class="alert alert-success" th:text="${exito}"></div>
-                    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+                    <div th:if="${exito}" class="alert alert-success" th:text="#{${exito}}"></div>
+                    <div th:if="${error}" class="alert alert-danger" th:text="#{${error}}"></div>
 
                     <div class="row">
 
@@ -34,31 +34,31 @@
                         <div class="col-md-9">
                             <div class="card mb-4">
                                 <div class="card-header">
-                                    <strong>Servicios seleccionados</strong>
+                                    <strong>[[#{cliente.carrito.seleccionados}]]</strong>
                                     <span class="badge bg-secondary" th:text="${unidades}">0</span>
                                 </div>
                                 <div class="card-body">
 
                                     <div th:if="${carritoItems == null or carritoItems.empty}" class="alert alert-info">
-                                        No hay servicios seleccionados.
-                                        <a th:href="@{/cliente/cotizaciones}">Selecciona un servicio</a>
+                                        [[#{cliente.carrito.vacio}]]
+                                        <a th:href="@{/cliente/cotizaciones}">[[#{cliente.carrito.elegir}]]</a>
                                     </div>
 
                                     <table th:unless="${carritoItems == null or carritoItems.empty}"
                                            class="table table-striped table-hover align-middle">
                                         <thead class="table-dark">
                                             <tr>
-                                                <th>Servicio</th>
-                                                <th class="text-end">Precio</th>
-                                                <th class="text-center">Cantidad</th>
-                                                <th class="text-end">Subtotal</th>
-                                                <th class="text-center">Acción</th>
+                                                <th>[[#{tabla.servicio}]]</th>
+                                                <th class="text-end">[[#{tabla.precio}]]</th>
+                                                <th class="text-center">[[#{tabla.cantidad}]]</th>
+                                                <th class="text-end">[[#{tabla.subtotal}]]</th>
+                                                <th class="text-center">[[#{tabla.accion}]]</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             <tr th:each="itemCarrito : ${carritoItems}">
                                                 <td>
-                                                    <strong th:text="${itemCarrito.item.nombre}">Servicio</strong><br>
+                                                    <strong th:text="${itemCarrito.item.nombre}">[[#{tabla.servicio}]]</strong><br>
                                                     <small class="text-muted" th:text="${itemCarrito.item.descripcion}">Descripción</small>
                                                 </td>
                                                 <td class="text-end" th:text="'₡' + ${itemCarrito.precioHistorico}"></td>
@@ -68,11 +68,11 @@
                                                     <div class="d-flex gap-1 justify-content-center">
                                                         <a th:href="@{/cliente/carrito/modificar/}+${itemCarrito.item.idItem}"
                                                            class="btn btn-sm btn-warning">
-                                                            <i class="fas fa-pencil"></i> Editar
+                                                            <i class="fas fa-pencil"></i> [[#{accion.modificar}]]
                                                         </a>
                                                         <form th:action="@{/cliente/carrito/eliminar/}+${itemCarrito.item.idItem}" method="post">
                                                             <button type="submit" class="btn btn-sm btn-danger">
-                                                                <i class="fas fa-trash"></i> Eliminar
+                                                                <i class="fas fa-trash"></i> [[#{accion.eliminar}]]
                                                             </button>
                                                         </form>
                                                     </div>
@@ -89,21 +89,21 @@
                         <div class="col-md-3">
                             <div class="card text-center mb-3">
                                 <div class="card-body">
-                                    <h6 class="text-muted">Total estimado</h6>
+                                    <h6 class="text-muted">[[#{cliente.cotizaciones.totalEstimado}]]</h6>
                                     <h3 th:text="'₡' + ${totalCarrito}">₡0.00</h3>
-                                    <small class="text-muted">El administrador confirmará precios y condiciones.</small>
+                                    <small class="text-muted">[[#{cliente.carrito.condiciones}]]</small>
                                 </div>
                             </div>
 
                             <form th:action="@{/cliente/carrito/enviar}" method="post"
                                   th:unless="${carritoItems == null or carritoItems.empty}" class="mb-2">
                                 <button type="submit" class="btn btn-dark w-100">
-                                    <i class="fas fa-paper-plane"></i> Enviar solicitud
+                                    <i class="fas fa-paper-plane"></i> [[#{cliente.cotizaciones.enviar}]]
                                 </button>
                             </form>
 
                             <a th:href="@{/cliente/cotizaciones}" class="btn btn-outline-dark w-100">
-                                <i class="fas fa-reply"></i> Seguir agregando servicios
+                                <i class="fas fa-reply"></i> [[#{cliente.carrito.seguir}]]
                             </a>
                         </div>
 
@@ -114,6 +114,5 @@
 
         </div>
         <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
-        <script th:src="@{/js/idioma.js}"></script>
     </body>
 </html>

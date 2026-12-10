@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      lang="es">
+      lang="es" th:lang="${#locale.language}">
 
 <head th:replace="~{supervisor/fragmentos :: head(#{supervisor.inventario.titulo})}">
     <title>[[#{supervisor.inventario.titulo}]]</title>
@@ -34,9 +34,7 @@
                     <div class="eyebrow">[[#{supervisor.inventario.eyebrow}]]</div>
                     <h1>[[#{supervisor.inventario.titulo}]]</h1>
                     <p>
-                        [[#{supervisor.inventario.descripcion}]]
-                        <span th:text="${#temporals.format(reporte.periodoDesde, 'dd/MM/yyyy')}">01/10/2026</span> al
-                        <span th:text="${#temporals.format(reporte.periodoHasta, 'dd/MM/yyyy')}">30/10/2026</span>.
+                        [[#{supervisor.inventario.periodo(${#temporals.format(reporte.periodoDesde, #messages.msg('formato.fecha'), #locale)}, ${#temporals.format(reporte.periodoHasta, #messages.msg('formato.fecha'), #locale)})}]]
                     </p>
                 </div>
                 <div class="d-flex gap-2 no-print">
@@ -58,21 +56,21 @@
                         <div class="col-md-6 col-xl-2">
                             <label for="categoria">[[#{tabla.categoria}]]</label>
                             <select id="categoria" th:field="*{categoria}" class="form-select form-select-sm">
-                                <option value="">Todas</option>
+                                <option value="">[[#{supervisor.filtro.todas}]]</option>
                                 <option th:each="c : ${categorias}" th:value="${c}" th:text="${c}">Protección</option>
                             </select>
                         </div>
                         <div class="col-md-6 col-xl-2">
                             <label for="ubicacion">[[#{tabla.ubicacion}]]</label>
                             <select id="ubicacion" th:field="*{ubicacion}" class="form-select form-select-sm">
-                                <option value="">Todas</option>
+                                <option value="">[[#{supervisor.filtro.todas}]]</option>
                                 <option th:each="u : ${ubicaciones}" th:value="${u}" th:text="${u}">Bodega central</option>
                             </select>
                         </div>
                         <div class="col-md-4 col-xl-2">
                             <label for="nivel">[[#{supervisor.inventario.nivelStock}]]</label>
                             <select id="nivel" th:field="*{nivel}" class="form-select form-select-sm">
-                                <option value="">[[#{supervisor.filtro.todas}]]</option>
+                                <option value="">[[#{supervisor.filtro.todos}]]</option>
                                 <option value="CRITICO">[[#{supervisor.stock.critico}]]</option>
                                 <option value="BAJO">[[#{supervisor.stock.bajo}]]</option>
                                 <option value="OPTIMO">[[#{supervisor.stock.optimo}]]</option>
@@ -131,7 +129,7 @@
                         <div>
                             <div class="kpi-valor"
                                  th:text="'₡' + ${#numbers.formatDecimal(reporte.valorTotal, 1, 'COMMA', 0, 'POINT')}">₡1,250,000</div>
-                            <div class="kpi-label" th:text="${reporte.unidadesTotales} + ' unidades en inventario'">101 [[#{supervisor.inventario.unidades}]]</div>
+                            <div class="kpi-label"><span class="text-capitalize">[[#{supervisor.inventario.unidades}]]</span>: [[${reporte.unidadesTotales}]]</div>
                         </div>
                     </div>
                 </div>
@@ -143,7 +141,7 @@
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
                         <div>
                             [[#{supervisor.inventario.detalle}]]
-                            <div class="sub" th:text="${reporte.totalProductos} + ' productos en el reporte'">8 [[#{supervisor.inventario.productosReporte}]]</div>
+                            <div class="sub"><span class="text-capitalize">[[#{supervisor.inventario.productosReporte}]]</span>: [[${reporte.totalProductos}]]</div>
                         </div>
                         <div class="small text-secondary d-flex gap-3">
                             <span><span class="dot bg-danger"></span> [[#{supervisor.stock.leyendaCritico}]]</span>
@@ -153,15 +151,15 @@
                     </div>
 
                     <div class="progress-stacked distribucion mt-3" th:if="${reporte.totalProductos > 0}">
-                        <div class="progress" role="progressbar" aria-label="Críticos"
+                        <div class="progress" role="progressbar" th:attr="aria-label=#{supervisor.stock.critico}"
                              th:style="'width: ' + ${reporte.porcentajeCriticos} + '%'">
                             <div class="progress-bar bg-danger"></div>
                         </div>
-                        <div class="progress" role="progressbar" aria-label="Stock bajo"
+                        <div class="progress" role="progressbar" th:attr="aria-label=#{supervisor.stock.bajo}"
                              th:style="'width: ' + ${reporte.porcentajeBajos} + '%'">
                             <div class="progress-bar bg-warning"></div>
                         </div>
-                        <div class="progress" role="progressbar" aria-label="Óptimos"
+                        <div class="progress" role="progressbar" th:attr="aria-label=#{supervisor.stock.optimo}"
                              th:style="'width: ' + ${reporte.porcentajeOptimos} + '%'">
                             <div class="progress-bar bg-success"></div>
                         </div>
@@ -200,9 +198,9 @@
                             <td>
                                 <span class="badge-estado"
                                       th:classappend="'bg-' + ${f.nivelColor} + '-subtle text-' + ${f.nivelColor} + '-emphasis'"
-                                      th:text="${f.nivelTexto}">Crítico</span>
+                                      th:text="${#messages.msg(f.nivelMensaje)}">Crítico</span>
                             </td>
-                            <td class="texto-sec" th:text="${#temporals.format(f.producto.fechaActualizacion, 'dd/MM/yyyy')}">28/10/2026</td>
+                            <td class="texto-sec" th:text="${#temporals.format(f.producto.fechaActualizacion, #messages.msg('formato.fecha'), #locale)}">28/10/2026</td>
                         </tr>
                         </tbody>
                     </table>
@@ -221,6 +219,5 @@
 </div>
 
 <th:block th:replace="~{supervisor/fragmentos :: scripts}"></th:block>
-<script th:src="@{/js/idioma.js}"></script>
 </body>
 </html>

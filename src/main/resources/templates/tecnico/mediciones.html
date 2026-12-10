@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:lang="${#locale.language}">
 
     <head>
+        <meta charset="UTF-8">
 
         <title>[[#{mediciones.titulo}]]</title>
 
@@ -69,7 +70,7 @@
 
                                             </select>
                                         </div>
-                                        <!Para asociar el equipo>
+                                        <!-- Para asociar el equipo -->
                                         <div class="col-md-6 mb-3">
 
                                             <label class="form-label">
@@ -100,13 +101,13 @@
                                             <label class="form-label">
                                                 [[#{tabla.equipo}]]
                                             </label>
-                                            <!Para asociar el equipo>
+                                            <!-- Para asociar el equipo -->
 
                                             <input type="text"
                                                    id="equipoDescripcion"
                                                    class="form-control"
                                                    th:field="*{equipoDescripcion}"
-                                                   placeholder="#{mediciones.place*olderEquipo}"
+                                                   th:placeholder="#{mediciones.placeholderEquipo}"
                                                    required>
                                         </div>
 
@@ -114,7 +115,7 @@
                                             <label class="form-label">
                                                 [[#{mediciones.numeroSerie}]]
                                             </label>
-                                            <!Para asociar el equipo>
+                                            <!-- Para asociar el equipo -->
 
                                             <input type="text"
                                                    id="numeroSerie"
@@ -221,7 +222,7 @@
                                             <th>[[#{certificados.serie}]]</th>
                                             <th>kVp</th>
                                             <th>mA</th>
-                                            <th>[[#{mediciones.tiempoTabla}]]</th>
+                                            <th>[[#{supervisor.cursosv.tiempo}]]</th>
                                             <th>[[#{certificados.dosis}]]</th>
                                             <th>[[#{mediciones.observaciones}]]</th>
                                         </tr>
@@ -266,7 +267,6 @@
             </main>
 
         </div>
-<script th:src="@{/js/idioma.js}"></script>
     </body>
 
 </html>

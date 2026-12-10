@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
 
 <head>
     <title>[[#{login.pagina.titulo}]]</title>
@@ -19,8 +19,8 @@
                 <h3>GROUP INTERNACIONAL</h3>
 
                 <div class="idioma-selector">
-                    <a th:href="@{/login(lang='es')}">ES</a> |
-                    <a th:href="@{/login(lang='en')}">EN</a>
+                    <a th:href="${param.bloqueado != null} ? @{/login(lang='es',bloqueado=1)} : (${param.error != null} ? @{/login(lang='es',error=1)} : @{/login(lang='es')})">ES</a> |
+                    <a th:href="${param.bloqueado != null} ? @{/login(lang='en',bloqueado=1)} : (${param.error != null} ? @{/login(lang='en',error=1)} : @{/login(lang='en')})">EN</a>
                 </div>
             </div>
 
@@ -34,7 +34,7 @@
             </p>
 
             <img th:src="@{/images/radiografia.jpg}"
-                 alt="Radiografía">
+                 th:alt="#{login.imagen}">
 
             <div class="direccion">
 

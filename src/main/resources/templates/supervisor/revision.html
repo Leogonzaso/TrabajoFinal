@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:lang="${#locale.language}">
 
     <head th:replace="~{supervisor/fragmentos :: head(#{supervisor.revision.titulo})}">
         <title>[[#{supervisor.revision.titulo}]]</title>
@@ -95,17 +95,17 @@
                                         <td>
                                             <div th:text="${c.medicion != null ? c.medicion.equipoDescripcion : #messages.msg('supervisor.revision.sinMedicion')}">Mamógrafo GE Senographe</div>
                                             <div class="texto-sec" th:if="${c.medicion != null}"
-                                                 th:text="'Serie ' + ${c.medicion.numeroSerie}">Serie GES-11902</div>
+                                                 th:text="#{certificados.serie} + ' ' + ${c.medicion.numeroSerie}">Serie GES-11902</div>
                                         </td>
-                                        <td th:text="${c.tipoCertificado}">Buen Funcionamiento</td>
-                                        <td th:text="${#temporals.format(c.fechaEmision, 'dd/MM/yyyy')}">30/10/2026</td>
-                                        <td th:text="${#temporals.format(c.fechaVencimiento, 'dd/MM/yyyy')}">30/10/2027</td>
+                                        <td th:text="${c.tipoCertificado == 'Buen Funcionamiento'} ? #{certificados.tipo.buenFuncionamiento} : ${c.tipoCertificado}">Buen Funcionamiento</td>
+                                        <td th:text="${#temporals.format(c.fechaEmision, #messages.msg('formato.fecha'), #locale)}">30/10/2026</td>
+                                        <td th:text="${#temporals.format(c.fechaVencimiento, #messages.msg('formato.fecha'), #locale)}">30/10/2027</td>
                                         <td>
                                             <span class="badge-estado"
                                                   th:classappend="${c.estado == 'APROBADO'} ? 'bg-success-subtle text-success-emphasis'
                                                   : (${c.estado == 'RECHAZADO'} ? 'bg-danger-subtle text-danger-emphasis'
                                                   : 'bg-warning-subtle text-warning-emphasis')"
-                                                  th:text="${c.estado}">PENDIENTE</span>
+                                                  th:text="${#messages.msgOrNull('certificados.' + #strings.toLowerCase(c.estado)) ?: c.estado}">PENDIENTE</span>
                                         </td>
                                         <td class="text-end">
                                             <a th:href="@{/supervisor/revision/{id}(id=${c.idCertificado})}"
@@ -135,6 +135,5 @@
         </div>
 
     <th:block th:replace="~{supervisor/fragmentos :: scripts}"></th:block>
-<script th:src="@{/js/idioma.js}"></script>
 </body>
 </html>

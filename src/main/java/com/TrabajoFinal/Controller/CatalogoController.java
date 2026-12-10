@@ -43,8 +43,8 @@ public class CatalogoController {
         try {
             ImagenSubida subida = catalogoService.cambiarImagen(id, imagen);
             redirect.addFlashAttribute("exito", subida.isEnFirebase()
-                    ? "Imagen subida a Firebase correctamente."
-                    : "Imagen guardada en el servidor (Firebase no respondió, se usó el respaldo local).");
+                    ? "catalogo.imagen.subida"
+                    : "catalogo.imagen.local");
         } catch (IllegalArgumentException | IllegalStateException e) {
             redirect.addFlashAttribute("error", e.getMessage());
         }
@@ -57,7 +57,7 @@ public class CatalogoController {
             RedirectAttributes redirect) {
         try {
             catalogoService.quitarImagen(id);
-            redirect.addFlashAttribute("exito", "Se quitó la imagen del producto.");
+            redirect.addFlashAttribute("exito", "catalogo.imagen.quitada");
         } catch (IllegalArgumentException e) {
             redirect.addFlashAttribute("error", e.getMessage());
         }

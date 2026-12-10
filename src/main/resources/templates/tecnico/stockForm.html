@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:lang="${#locale.language}">
 
     <head>
+        <meta charset="UTF-8">
 
         <title>[[#{stock.ajustar.titulo}]]</title>
 
@@ -54,9 +55,7 @@
                                     <div class="mb-3">
 
                                         <label class="form-label">
-                                            <label class="form-label">
-                                                [[#{tabla.producto}]]
-                                            </label>
+                                            [[#{tabla.producto}]]
                                         </label>
 
                                         <input type="text"
@@ -69,9 +68,7 @@
                                     <div class="mb-3">
 
                                         <label class="form-label">
-                                            <label class="form-label">
-                                                [[#{tabla.stockActual}]]
-                                            </label>
+                                            [[#{tabla.stockActual}]]
                                         </label>
 
                                         <input type="text"
@@ -84,9 +81,7 @@
                                     <div class="mb-3">
 
                                         <label class="form-label">
-                                            <label class="form-label">
-                                                [[#{stock.nuevo}]]
-                                            </label>
+                                            [[#{stock.nuevo}]]
                                         </label>
 
                                         <input type="number"
@@ -124,7 +119,6 @@
             </main>
 
         </div>
-<script th:src="@{/js/idioma.js}"></script>
     </body>
 
 </html>

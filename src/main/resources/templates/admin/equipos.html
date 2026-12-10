@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:lang="${#locale.language}">
 
     <head>
 
@@ -40,14 +40,14 @@
                         <div th:if="${exito}"
                              class="alert alert-success">
 
-                            <span th:text="${exito}"></span>
+                            <span th:text="#{${exito}}"></span>
 
                         </div>
 
                         <div th:if="${error}"
                              class="alert alert-danger">
 
-                            <span th:text="${error}"></span>
+                            <span th:text="#{${error}}"></span>
 
                         </div>
 
@@ -270,6 +270,5 @@
             </main>
 
         </div>
-<script th:src="@{/js/idioma.js}"></script>
     </body>
 </html>

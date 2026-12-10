@@ -16,6 +16,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.TrabajoFinal.Service.CursoService;
 import com.TrabajoFinal.Service.CatalogoService;
 import com.TrabajoFinal.Domain.Certificado;
+import java.util.Locale;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -93,14 +94,14 @@ public String cursos(@RequestParam(required = false) Long idCurso,
 }
     @GetMapping("/certificados/{idCertificado}/pdf")
     public ResponseEntity<byte[]> certificadoPdf(@PathVariable Long idCertificado,
-            Authentication auth) {
+            Authentication auth, Locale locale) {
         var usuario = usuarioRepository.findByCorreo(auth.getName());
         try {
             // 1. Buscar el certificado validando empresa y estado
             Certificado certificado = certificadoService.getCertificado(idCertificado, usuario.getEmpresa());
 
             // 2. Generar el PDF
-            byte[] archivo = certificadoService.pdf(certificado);
+            byte[] archivo = certificadoService.pdf(certificado, locale);
 
             // 3. Enviarlo al navegador
             return ResponseEntity.ok()
@@ -153,10 +154,14 @@ public String cuenta(){
             Authentication auth, RedirectAttributes redirectAttributes) {
         var usuario = usuarioRepository.findByCorreo(auth.getName());
         if (cantidad == null || cantidad < 1) {
-            redirectAttributes.addFlashAttribute("error", "La cantidad debe ser mayor a 0.");
+            redirectAttributes.addFlashAttribute("error", "cliente.cotizaciones.cantidadInvalida");
         } else {
-            cotizacionService.save(usuario.getEmpresa(), idItem, cantidad);
-            redirectAttributes.addFlashAttribute("exito", "Solicitud de cotización enviada.");
+            try {
+                cotizacionService.save(usuario.getEmpresa(), idItem, cantidad);
+                redirectAttributes.addFlashAttribute("exito", "cliente.cotizaciones.solicitudEnviada");
+            } catch (IllegalArgumentException e) {
+                redirectAttributes.addFlashAttribute("error", e.getMessage());
+            }
         }
         return "redirect:/cliente/cotizaciones";
     }
@@ -166,10 +171,14 @@ public String cuenta(){
             Authentication auth, RedirectAttributes redirectAttributes) {
         var usuario = usuarioRepository.findByCorreo(auth.getName());
         if (estado.equals("ACEPTADA") || estado.equals("RECHAZADA")) {
-            cotizacionService.cambiarEstado(idCotizacion, estado, usuario.getEmpresa());
-            redirectAttributes.addFlashAttribute("exito", "Tu decisión quedó registrada.");
+            try {
+                cotizacionService.cambiarEstado(idCotizacion, estado, usuario.getEmpresa());
+                redirectAttributes.addFlashAttribute("exito", "cliente.cotizaciones.decisionGuardada");
+            } catch (IllegalArgumentException e) {
+                redirectAttributes.addFlashAttribute("error", e.getMessage());
+            }
         } else {
-            redirectAttributes.addFlashAttribute("error", "Estado no válido.");
+            redirectAttributes.addFlashAttribute("error", "cliente.cotizaciones.estadoInvalido");
         }
         return "redirect:/cliente/cotizaciones";
     }
@@ -180,8 +189,8 @@ public String cuenta(){
         var usuario = usuarioRepository.findByCorreo(auth.getName());
         try {
             cotizacionService.delete(idCotizacion, usuario.getEmpresa());
-            redirectAttributes.addFlashAttribute("exito", "Cotización cancelada.");
-        } catch (IllegalStateException e) {
+            redirectAttributes.addFlashAttribute("exito", "cliente.cotizaciones.cancelada");
+        } catch (IllegalStateException | IllegalArgumentException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
         return "redirect:/cliente/cotizaciones";

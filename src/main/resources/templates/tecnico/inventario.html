@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="es" th:lang="${#locale.language}">
 
     <head>
+        <meta charset="UTF-8">
 
-        <title><title>[[#{inventario.alertas.titulo}]]</title></title>
+        <title>[[#{inventario.alertas.titulo}]]</title>
 
         <link rel="stylesheet"
               th:href="@{/css/menu.css}">
@@ -89,7 +90,7 @@
 
                                             <td th:text="${p.ubicacion}"></td>
 
-                                            <td th:text="${#temporals.format(p.fechaActualizacion,'dd/MM/yyyy HH:mm')}"></td>
+                                            <td th:text="${#temporals.format(p.fechaActualizacion,#messages.msg('formato.fechaHora'), #locale)}"></td>
 
                                             <td>
 
@@ -134,14 +135,16 @@
 
                                     <thead>
 
-                                    <th>[[#{tabla.codigo}]]</th>
-                                    <th>[[#{tabla.nombre}]]</th>
-                                    <th>[[#{tabla.categoria}]]</th>
-                                    <th>[[#{tabla.stock}]]</th>
-                                    <th>[[#{tabla.stockMinimo}]]</th>
-                                    <th>[[#{tabla.ubicacion}]]</th>
-                                    <th>[[#{tabla.estado}]]</th>
-                                    <th>[[#{tabla.ajuste}]]</th>
+                                        <tr>
+                                            <th>[[#{tabla.codigo}]]</th>
+                                            <th>[[#{tabla.nombre}]]</th>
+                                            <th>[[#{tabla.categoria}]]</th>
+                                            <th>[[#{tabla.stock}]]</th>
+                                            <th>[[#{tabla.stockMinimo}]]</th>
+                                            <th>[[#{tabla.ubicacion}]]</th>
+                                            <th>[[#{tabla.estado}]]</th>
+                                            <th>[[#{tabla.ajuste}]]</th>
+                                        </tr>
 
                                     </thead>
 
@@ -207,7 +210,6 @@
             </main>
 
         </div>
-<script th:src="@{/js/idioma.js}"></script>
     </body>
 
 </html>
