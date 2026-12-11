@@ -1,0 +1,439 @@
+CREATE TABLE rol(
+    id_rol INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE empresa(
+    id_empresa INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    cedula_juridica VARCHAR(50),
+    direccion VARCHAR(200),
+    telefono VARCHAR(30),
+    correo VARCHAR(100),
+    estado VARCHAR(20)
+);
+
+INSERT INTO empresa
+(nombre,cedula_juridica,direccion,telefono,correo,estado)
+VALUES
+
+('Clinica Central',
+'3101123456',
+'San Jose',
+'22223333',
+'central@test.com',
+'ACTIVA'),
+
+('Hospital del Valle',
+'3101654321',
+'Alajuela',
+'24445555',
+'valle@test.com',
+'ACTIVA');
+
+CREATE TABLE usuario(
+    id_usuario INT AUTO_INCREMENT PRIMARY KEY,
+    id_empresa INT,
+    nombre VARCHAR(100),
+    correo VARCHAR(100) UNIQUE,
+    password VARCHAR(255),
+    id_rol INT,
+
+    FOREIGN KEY(id_empresa)
+        REFERENCES empresa(id_empresa),
+
+    FOREIGN KEY(id_rol)
+        REFERENCES rol(id_rol)
+);
+
+INSERT INTO usuario
+(id_empresa,nombre,correo,password,id_rol)
+VALUES
+
+(1,'Administrador',
+'admin@test.com',
+'12345',
+1),
+
+(1,'Tecnico',
+'tecnico@test.com',
+'12345',
+2),
+
+(1,'Supervisor',
+'supervisor@test.com',
+'12345',
+3),
+
+(1,'Cliente',
+'usuario@test.com',
+'12345',
+4);
+
+CREATE TABLE tramite(
+    id_tramite INT AUTO_INCREMENT PRIMARY KEY,
+
+    id_empresa INT,
+
+    tipo_tramite VARCHAR(100),
+
+    fecha_creacion DATE,
+    fecha_vencimiento DATE,
+    fecha_finalizado DATE,
+
+    FOREIGN KEY(id_empresa)
+        REFERENCES empresa(id_empresa)
+);
+
+CREATE TABLE historial_tramite(
+    id_historial INT AUTO_INCREMENT PRIMARY KEY,
+
+    id_tramite INT,
+
+    estado_anterior VARCHAR(50),
+    estado_nuevo VARCHAR(50),
+
+    fecha_cambio DATETIME,
+
+    usuario_responsable VARCHAR(100),
+
+    FOREIGN KEY(id_tramite)
+        REFERENCES tramite(id_tramite)
+);
+
+
+CREATE TABLE certificado(
+    id_certificado INT AUTO_INCREMENT PRIMARY KEY,
+
+    id_empresa INT,
+
+    codigo_certificado VARCHAR(50),
+
+    tipo_certificado VARCHAR(100),
+
+    fecha_emision DATE,
+    fecha_vencimiento DATE,
+
+    archivo_pdf VARCHAR(200),
+
+    FOREIGN KEY(id_empresa)
+        REFERENCES empresa(id_empresa)
+);
+
+INSERT INTO certificado
+(id_empresa,codigo_certificado,
+tipo_certificado,fecha_emision,
+fecha_vencimiento,archivo_pdf)
+VALUES
+
+(1,
+'CERT-001',
+'Buen Funcionamiento',
+CURDATE(),
+DATE_ADD(CURDATE(),INTERVAL 1 YEAR),
+'certificado001.pdf');
+
+CREATE TABLE aprobacion_certificado(
+    id_aprobacion INT AUTO_INCREMENT PRIMARY KEY,
+
+    id_certificado INT,
+    id_usuario INT,
+
+    estado VARCHAR(50),
+
+    fecha_aprobacion DATETIME,
+
+    FOREIGN KEY(id_certificado)
+        REFERENCES certificado(id_certificado),
+
+    FOREIGN KEY(id_usuario)
+        REFERENCES usuario(id_usuario)
+);
+
+
+
+
+
+CREATE TABLE participante_curso(
+    id_participante INT AUTO_INCREMENT PRIMARY KEY,
+
+    id_curso INT,
+
+    nombre_participante VARCHAR(100),
+    correo VARCHAR(100),
+
+    fecha_emision DATE,
+    fecha_vencimiento DATE,
+
+    estado VARCHAR(30),
+
+    FOREIGN KEY(id_curso)
+        REFERENCES curso(id_curso)
+);
+
+
+CREATE TABLE item(
+    id_item INT AUTO_INCREMENT PRIMARY KEY,
+
+    codigo VARCHAR(50),
+
+    nombre VARCHAR(100),
+
+    descripcion VARCHAR(200),
+
+    tipo_item VARCHAR(50),
+
+    precio DECIMAL(12,2),
+
+    estado VARCHAR(20)
+);
+
+
+CREATE TABLE producto(
+    id_producto INT AUTO_INCREMENT PRIMARY KEY,
+
+    id_item INT,
+
+    stock_actual INT,
+
+    stock_minimo INT,
+
+    fecha_actualizacion DATETIME,
+
+    FOREIGN KEY(id_item)
+        REFERENCES item(id_item)
+);
+
+INSERT INTO producto
+(id_item,stock_actual,stock_minimo,fecha_actualizacion)
+VALUES
+
+(1,25,5,NOW());
+
+
+CREATE TABLE mov_inventario(
+    id_movimiento INT AUTO_INCREMENT PRIMARY KEY,
+
+    id_producto INT,
+
+    tipo_movimiento VARCHAR(30),
+
+    cantidad INT,
+
+    fecha_movimiento DATETIME,
+
+    usuario_responsable VARCHAR(100),
+
+    FOREIGN KEY(id_producto)
+        REFERENCES producto(id_producto)
+);
+
+
+CREATE TABLE cotizacion(
+    id_cotizacion INT AUTO_INCREMENT PRIMARY KEY,
+
+    id_empresa INT,
+
+    fecha_vencimiento DATE,
+
+    subtotal DECIMAL(12,2),
+
+    descuento_total DECIMAL(12,2),
+
+    impuesto DECIMAL(12,2),
+
+    total DECIMAL(12,2),
+
+    fecha_creacion DATE,
+
+    FOREIGN KEY(id_empresa)
+        REFERENCES empresa(id_empresa)
+);
+
+INSERT INTO cotizacion
+(id_empresa,fecha_vencimiento,
+subtotal,descuento_total,
+impuesto,total,
+fecha_creacion)
+VALUES
+(1,
+DATE_ADD(CURDATE(),INTERVAL 15 DAY),
+100000,
+0,
+13000,
+113000,
+CURDATE());
+
+INSERT INTO item
+(codigo,nombre,descripcion,tipo_item,precio,estado)
+VALUES
+
+('P001',
+'Dosimetro',
+'Dosimetro Personal',
+'PRODUCTO',
+15000,
+'ACTIVO'),
+
+('S001',
+'Inspeccion RX',
+'Servicio de inspeccion',
+'SERVICIO',
+45000,
+'ACTIVO'),
+
+('C001',
+'Curso Proteccion Radiologica',
+'Curso oficial',
+'CURSO',
+35000,
+'ACTIVO');
+
+CREATE TABLE detalle_cotizacion(
+    id_detalle INT AUTO_INCREMENT PRIMARY KEY,
+
+    id_cotizacion INT,
+
+    id_item INT,
+
+    cantidad INT,
+
+    precio_unitario DECIMAL(12,2),
+
+    descuento DECIMAL(12,2),
+
+    subtotal DECIMAL(12,2),
+
+    FOREIGN KEY(id_cotizacion)
+        REFERENCES cotizacion(id_cotizacion),
+
+    FOREIGN KEY(id_item)
+        REFERENCES item(id_item)
+);
+
+INSERT INTO detalle_cotizacion
+(id_cotizacion,id_item,cantidad,
+precio_unitario,descuento,subtotal)
+VALUES
+
+(1,1,2,15000,0,30000),
+
+(1,2,1,45000,0,45000);
+
+INSERT INTO rol(nombre)
+VALUES
+('ADMIN'),
+('TECNICO'),
+('SUPERVISOR'),
+('USUARIO');
+
+CREATE TABLE curso(
+
+    id_curso INT AUTO_INCREMENT PRIMARY KEY,
+
+    id_empresa INT NOT NULL,
+
+    id_responsable INT NOT NULL,
+
+    descripcion VARCHAR(200) NOT NULL,
+
+    vigencia_meses INT NOT NULL,
+
+    FOREIGN KEY(id_empresa)
+        REFERENCES empresa(id_empresa),
+
+    FOREIGN KEY(id_responsable)
+        REFERENCES usuario(id_usuario)
+
+);
+
+
+INSERT INTO curso
+(
+    id_empresa,
+    id_responsable,
+    descripcion,
+    vigencia_meses
+)
+VALUES
+
+(
+    1,
+    2,
+    'Proteccion Radiologica',
+    24
+),
+
+(
+    2,
+    3,
+    'Seguridad Nuclear',
+    24
+);
+
+CREATE TABLE participante_curso(
+
+    id_participante INT AUTO_INCREMENT PRIMARY KEY,
+
+    id_curso INT NOT NULL,
+
+    nombre_participante VARCHAR(100) NOT NULL,
+
+    correo VARCHAR(100) NOT NULL,
+
+    fecha_emision DATE,
+
+    fecha_vencimiento DATE,
+
+    estado VARCHAR(30),
+
+    FOREIGN KEY(id_curso)
+        REFERENCES curso(id_curso)
+
+);
+
+INSERT INTO participante_curso
+(
+    id_curso,
+    nombre_participante,
+    correo,
+    fecha_emision,
+    fecha_vencimiento,
+    estado
+)
+VALUES
+
+(
+    1,
+    'Juan Perez',
+    'juan@test.com',
+    CURDATE(),
+    DATE_ADD(CURDATE(), INTERVAL 24 MONTH),
+    'ACTIVO'
+),
+
+(
+    1,
+    'Maria Gonzalez',
+    'maria@test.com',
+    CURDATE(),
+    DATE_ADD(CURDATE(), INTERVAL 24 MONTH),
+    'ACTIVO'
+),
+
+(
+    2,
+    'Carlos Rojas',
+    'carlos@test.com',
+    CURDATE(),
+    DATE_ADD(CURDATE(), INTERVAL 24 MONTH),
+    'ACTIVO'
+);
+
+
+
+
+
+
+
+

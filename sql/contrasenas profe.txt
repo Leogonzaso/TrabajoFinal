@@ -1,0 +1,12 @@
+AllanTecnico@gmail.com
+Tecnico12345678
+
+AllanAdmin@gmail.com
+Admin12345678
+
+AllanCliente@gmail.com
+Cliente12345678
+
+AllanSupervisor@gmail.com
+
+Supervisor12345678
