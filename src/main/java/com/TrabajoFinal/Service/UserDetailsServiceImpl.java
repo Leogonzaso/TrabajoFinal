@@ -27,14 +27,14 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 
         if (usuario == null || !usuario.isActivo()) {
             throw new UsernameNotFoundException(
-                    "Usuario no encontrado");
+                    "login.usuario.no.encontrado");
         }
         //usuario bloqueado no puede ingresar
         if (usuario.getBloqueoHasta() != null
                 && usuario.getBloqueoHasta().isAfter(LocalDateTime.now())) {
 
             throw new UsernameNotFoundException(
-                    "Cuenta bloqueada temporalmente. Intente nuevamente más tarde.");
+                    "login.usuario.bloqueado.");
         }
 
         return new User(
